@@ -377,9 +377,10 @@
     },
     "sl_reviews": {
       "type": "sl-reviews",
+      "disabled": true,
       "settings": {
         "color_scheme": "light",
-        "eyebrow": "Loved by cats & their humans",
+        "eyebrow": "Reviews",
         "heading": "Customer reviews",
         "padding_top": 56,
         "padding_bottom": 56
