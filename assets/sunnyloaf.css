@@ -3916,3 +3916,36 @@ product-recommendations .text-block h2 {
     padding-block: 2px;
   }
 }
+
+/* ---------- Sunny glow on cream sections ----------
+   A faint warm light fading in from the top corner, like sun through a
+   window. Fades out well before the section edges, so stacked cream
+   sections don't show a seam. Every other cream section glows from the
+   opposite side. */
+.sl-section.sl-scheme--light:not(.sl-collection-hero) {
+  background-image:
+    radial-gradient(
+      ellipse 55% 60% at 100% 0%,
+      rgb(var(--sl-butter-rgb) / 0.16) 0%,
+      rgb(var(--sl-wheat-rgb) / 0.12) 35%,
+      transparent 70%
+    );
+  background-repeat: no-repeat;
+}
+
+.shopify-section:nth-child(even) > .sl-section.sl-scheme--light:not(.sl-collection-hero) {
+  background-image:
+    radial-gradient(
+      ellipse 55% 60% at 0% 0%,
+      rgb(var(--sl-butter-rgb) / 0.16) 0%,
+      rgb(var(--sl-wheat-rgb) / 0.12) 35%,
+      transparent 70%
+    );
+}
+
+@media screen and (max-width: 749px) {
+  .sl-section.sl-scheme--light:not(.sl-collection-hero),
+  .shopify-section:nth-child(even) > .sl-section.sl-scheme--light:not(.sl-collection-hero) {
+    background-size: 100% 520px;
+  }
+}
