@@ -21,7 +21,7 @@
   endif
 -%}
 {%- if note != blank -%}
-  <div class="sl-buy-note spacing-style" style="{% render 'spacing-style', settings: bs %}" {{ block.shopify_attributes }}>
+  <div data-dbg="{{ current_id }}-{{ id_1 }}-{{ id_2 }}" class="sl-buy-note spacing-style" style="{% render 'spacing-style', settings: bs %}" {{ block.shopify_attributes }}>
     {%- render 'sl-icon', name: 'paw' -%}
     <div>
       {%- if bs.heading != blank -%}<p class="sl-buy-note__heading">{{ bs.heading }}</p>{%- endif -%}
