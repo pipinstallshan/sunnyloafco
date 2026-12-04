@@ -13,6 +13,7 @@
       "type": "sl-hero",
       "settings": {
         "color_scheme": "dark",
+        "layout": "split",
         "eyebrow": "Sunny home goods for cats",
         "heading": "A warmer spot for the cat who loafs",
         "tagline": "Made for cats who loaf in the sun.",
@@ -27,6 +28,8 @@
         "feature_2_icon": "returns",
         "feature_3": "Tracking on every order",
         "feature_3_icon": "paw",
+        "product": "sunny-climb-cactus-cat-tree-floor-to-ceiling",
+        "product_image": 3,
         "overlay_opacity": 40,
         "show_glow": true,
         "focal_x": 70,
@@ -36,10 +39,7 @@
         "height_desktop": 74,
         "height_mobile": 82,
         "content_alignment": "left",
-        "vertical_alignment": "bottom",
-        "layout": "split",
-        "product": "sunny-climb-cactus-cat-tree-floor-to-ceiling",
-        "product_image": 3
+        "vertical_alignment": "bottom"
       }
     },
     "benefits": {
@@ -196,8 +196,6 @@
     },
     "testimonials": {
       "type": "sl-testimonials",
-      "blocks": {},
-      "block_order": [],
       "settings": {
         "color_scheme": "light",
         "eyebrow": "From the sunny side",
@@ -214,16 +212,16 @@
       "settings": {
         "color_scheme": "dark",
         "boxed": true,
+        "waves_top": true,
+        "waves_bottom": true,
+        "wave_height": 64,
         "eyebrow": "Join the sunny side",
         "heading": "Notes from the sunny window",
         "subhead": "The occasional email: new arrivals, sunny-spot tips, and the odd very good loaf. No spam, unsubscribe anytime.",
         "placeholder": "you@example.com",
         "button_label": "Keep me posted",
         "success_text": "You're on the list. See you on the sunny side ☀️",
-        "fineprint": "By subscribing you agree to receive marketing emails from Sunny Loaf Co.",
-        "waves_top": true,
-        "waves_bottom": true,
-        "wave_height": 64
+        "fineprint": "By subscribing you agree to receive marketing emails from Sunny Loaf Co."
       }
     },
     "faq": {
