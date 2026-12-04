@@ -3814,3 +3814,20 @@ product-recommendations .text-block h2 {
 .sl-story__divider-badge .sl-icon {
   color: var(--sl-butter);
 }
+
+/* Search popup header spacing: × sits as far from the right edge as the
+   search icon does from the left, and Clear sits 8px from ×. */
+.search-modal .predictive-search-form__header {
+  gap: 8px !important;
+  padding: 4px 14px 0 4px !important;
+}
+
+.search-modal .predictive-search__reset-button,
+.search-modal .predictive-search__close-modal-button {
+  margin: 0 !important;
+}
+
+.search-modal .predictive-search-form__header-inner {
+  padding-inline-end: 0 !important;
+  margin: 0 !important;
+}
