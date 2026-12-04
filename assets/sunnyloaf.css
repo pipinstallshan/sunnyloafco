@@ -3831,3 +3831,22 @@ product-recommendations .text-block h2 {
   padding-inline-end: 0 !important;
   margin: 0 !important;
 }
+
+/* Simple dividers above "You may also like" and "Customer reviews" on the
+   product page. Each only shows when its section has something in it. */
+.shopify-section:has(product-recommendations .resource-list__item)::before,
+.shopify-section:has(.jdgm-horizon-widget)::before {
+  content: '';
+  display: block;
+  width: calc(100% - 2 * var(--page-margin, 16px));
+  max-width: calc(var(--page-width, 1280px) - 2 * var(--page-margin, 16px));
+  height: 1px;
+  margin-inline: auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--sl-crust-rgb) / 0.22) 12%,
+    rgb(var(--sl-crust-rgb) / 0.22) 88%,
+    transparent
+  );
+}
