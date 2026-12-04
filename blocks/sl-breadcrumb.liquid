@@ -1,0 +1,36 @@
+{%- doc -%}
+  Small "Catalog / Collection" trail above the product title, so shoppers can
+  step back to where they came from.
+{%- enddoc -%}
+{%- liquid
+  assign bs = block.settings
+  assign p = closest.product
+  assign trail_collection = nil
+  for c in p.collections
+    if c.handle == 'frontpage' or c.handle == 'all'
+      continue
+    endif
+    assign trail_collection = c
+    break
+  endfor
+-%}
+<nav class="sl-breadcrumb spacing-style" aria-label="Breadcrumb" style="{% render 'spacing-style', settings: bs %}" {{ block.shopify_attributes }}>
+  <ol role="list">
+    <li><a href="{{ routes.all_products_collection_url }}">{{ bs.catalog_label }}</a></li>
+    {%- if trail_collection != nil -%}
+      <li><a href="{{ trail_collection.url }}">{{ trail_collection.title }}</a></li>
+    {%- endif -%}
+  </ol>
+</nav>
+
+{% schema %}
+{
+  "name": "Breadcrumb",
+  "settings": [
+    { "type": "text", "id": "catalog_label", "label": "First link", "default": "Catalog" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 0 }
+  ],
+  "presets": [{ "name": "Breadcrumb" }]
+}
+{% endschema %}

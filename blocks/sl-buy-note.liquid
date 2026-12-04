@@ -1,0 +1,45 @@
+{%- doc -%}
+  "Before you buy" note on the product page. Pick up to three products and
+  write a short note for each; the note only shows on that product's page.
+{%- enddoc -%}
+{%- liquid
+  assign bs = block.settings
+  assign p = closest.product
+  assign note = blank
+  if bs.product_1 != blank and bs.product_1.id == p.id
+    assign note = bs.note_1
+  elsif bs.product_2 != blank and bs.product_2.id == p.id
+    assign note = bs.note_2
+  elsif bs.product_3 != blank and bs.product_3.id == p.id
+    assign note = bs.note_3
+  endif
+-%}
+{%- if note != blank -%}
+  <div class="sl-buy-note spacing-style" style="{% render 'spacing-style', settings: bs %}" {{ block.shopify_attributes }}>
+    {%- render 'sl-icon', name: 'paw' -%}
+    <div>
+      {%- if bs.heading != blank -%}<p class="sl-buy-note__heading">{{ bs.heading }}</p>{%- endif -%}
+      <div class="sl-buy-note__text">{{ note }}</div>
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="sl-editor-note" {{ block.shopify_attributes }}>No "before you buy" note set for this product.</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Before you buy",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Before you buy" },
+    { "type": "product", "id": "product_1", "label": "Product 1" },
+    { "type": "richtext", "id": "note_1", "label": "Note for product 1" },
+    { "type": "product", "id": "product_2", "label": "Product 2" },
+    { "type": "richtext", "id": "note_2", "label": "Note for product 2" },
+    { "type": "product", "id": "product_3", "label": "Product 3" },
+    { "type": "richtext", "id": "note_3", "label": "Note for product 3" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 0 }
+  ],
+  "presets": [{ "name": "Before you buy" }]
+}
+{% endschema %}

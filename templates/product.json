@@ -34,20 +34,20 @@
           "type": "_product-media-gallery",
           "static": true,
           "settings": {
-            "media_presentation": "grid",
+            "media_presentation": "carousel",
             "media_columns": "two",
             "image_gap": 4,
             "large_first_image": false,
-            "icons_style": "arrow",
-            "slideshow_controls_style": "counter",
+            "icons_style": "chevron",
+            "slideshow_controls_style": "thumbnails",
             "slideshow_mobile_controls_style": "dots",
-            "thumbnail_position": "right",
-            "thumbnail_width": 44,
-            "thumbnail_radius": 0,
-            "aspect_ratio": "adapt",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 64,
+            "thumbnail_radius": 10,
+            "aspect_ratio": "1",
             "constrain_to_viewport": true,
-            "media_fit": "contain",
-            "media_radius": 0,
+            "media_fit": "cover",
+            "media_radius": 18,
             "extend_media": false,
             "zoom": true,
             "video_loop": false,
@@ -197,9 +197,19 @@
                     "padding-block-end": 0
                   },
                   "blocks": {}
+                },
+                "sl_breadcrumb_1": {
+                  "type": "sl-breadcrumb",
+                  "settings": {
+                    "catalog_label": "Catalog",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
+                "sl_breadcrumb_1",
                 "text_xpVMaM",
                 "sl_rating_1",
                 "price_tVjtKg",
@@ -348,6 +358,19 @@
                 "padding-block-end": 0
               },
               "blocks": {}
+            },
+            "sl_buy_note_1": {
+              "type": "sl-buy-note",
+              "settings": {
+                "heading": "Before you buy",
+                "product_1": "sunny-climb-cactus-cat-tree-floor-to-ceiling",
+                "note_1": "<p>Measure from floor to ceiling first. This tree fits rooms 225–255 cm high (about 7.4–8.4 ft).</p>",
+                "product_2": "sunny-lounge-raised-cat-sofa-bed",
+                "note_2": "<p>It's about 54.5 x 44 x 27 cm. Measure the spot you have in mind before you order.</p>",
+                "padding-block-start": 0,
+                "padding-block-end": 0
+              },
+              "blocks": {}
             }
           },
           "block_order": [
@@ -355,6 +378,7 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "sl_specs_1",
+            "sl_buy_note_1",
             "buy_buttons_eYQEYi",
             "sl_badges_1",
             "sl_tabs_1"
@@ -367,7 +391,7 @@
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
-        "equal_columns": false,
+        "equal_columns": true,
         "limit_details_width": false,
         "gap": 48,
         "enable_sticky_add_to_cart": true,
@@ -394,7 +418,7 @@
           "type": "text",
           "name": "t:names.header",
           "settings": {
-            "text": "<h2>You may also like </h2>",
+            "text": "<h2>You may also like</h2>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -438,12 +462,12 @@
               "type": "_product-card-gallery",
               "name": "t:names.product_card_media",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "portrait",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
                 "border_color": "",
-                "border_radius": 0,
+                "border_radius": 16,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -459,8 +483,8 @@
                 "max_width": "normal",
                 "alignment": "left",
                 "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
+                "font": "var(--font-heading--family)",
+                "font_size": "1.125rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
@@ -537,7 +561,8 @@
         "max_products": 4,
         "padding_top": 48,
         "padding_bottom": 56
-      }
+      },
+      "disabled": true
     },
     "17956285994f09856d": {
       "type": "_blocks",

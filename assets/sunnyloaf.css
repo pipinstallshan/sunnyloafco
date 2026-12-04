@@ -3149,3 +3149,146 @@ html.sl-menu-locked {
 .jdgm-horizon-widget .jm-button:not(.jm-button--primary) {
   border-radius: 100px !important;
 }
+
+/* ======================= Product page polish ======================= */
+
+/* Breadcrumb above the title. */
+.sl-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+.sl-breadcrumb li + li::before {
+  content: '/';
+  margin-right: 8px;
+  opacity: 0.45;
+}
+
+.sl-breadcrumb a {
+  color: rgb(var(--sl-charcoal-rgb) / 0.7);
+  text-decoration: none;
+}
+
+.sl-breadcrumb a:hover {
+  color: var(--sl-crust);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Bigger price in the heading font. */
+.product-details .group-block-content > product-price .price {
+  font-family: var(--font-heading--family);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--sl-crust);
+}
+
+/* Hide the "Buy with Shop" / "More payment options" buttons on the product
+   page; Shop Pay and other wallets are still offered at checkout. */
+.product-details .accelerated-checkout-block {
+  display: none !important;
+}
+
+/* Calmer trust badges: no filled boxes, smaller text. */
+.product-details .sl-badges {
+  gap: 10px 16px;
+  padding-top: 4px;
+}
+
+.product-details .sl-badges__item {
+  padding: 0;
+  background: none;
+  font-size: 0.8125rem;
+  opacity: 0.85;
+  --sl-icon-size: 18px;
+}
+
+/* "Before you buy" note. */
+.sl-buy-note {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--sl-radius-sm);
+  border: 1px dashed rgb(var(--sl-crust-rgb) / 0.35);
+  background: rgb(var(--sl-wheat-rgb) / 0.35);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.sl-buy-note > .sl-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: var(--sl-crust);
+}
+
+.sl-buy-note__heading {
+  margin: 0 0 2px;
+  font-weight: 600;
+}
+
+.sl-buy-note__text p {
+  margin: 0;
+}
+
+/* Gallery: rounded thumbnails with a clear active state. */
+.product-information .slideshow-controls__thumbnail,
+.product-information [class*='thumbnail'] img {
+  border-radius: 10px;
+}
+
+/* "You may also like": rounded cards, centred, matching the catalog. */
+product-recommendations .resource-list--grid {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 280px)) !important;
+  justify-content: center;
+}
+
+product-recommendations .product-card__content {
+  transition: translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: hover) {
+  product-recommendations .product-card:hover .product-card__content {
+    translate: 0 -4px;
+  }
+}
+
+product-recommendations .price {
+  color: var(--sl-crust);
+  font-weight: 600;
+}
+
+product-recommendations .text-block h2 {
+  font-family: var(--font-heading--family);
+}
+
+product-recommendations .section-resource-list > .text-block,
+product-recommendations .section-resource-list > div:first-child {
+  justify-self: center;
+  text-align: center;
+}
+
+/* Reviews: more room above, heading centred over the button. */
+.jdgm-horizon-widget {
+  padding-block: 56px 72px;
+}
+
+.jdgm-horizon-widget .jm-review-widget-minimal-header__title,
+.jdgm-horizon-widget [class*='header__title'] {
+  text-align: center !important;
+  width: 100%;
+}
+
+.jdgm-horizon-widget [class*='minimal-header'] {
+  justify-content: center !important;
+  text-align: center;
+}
