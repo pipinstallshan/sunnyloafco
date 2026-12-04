@@ -46,7 +46,8 @@
       <div class="sl-story__row{% if flip == 1 %} sl-story__row--flip{% endif %}" data-sl-reveal {{ block.shopify_attributes }}>
         <div class="sl-story__media">
           {%- if img != blank -%}
-            {{ img | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 990px) 560px, 92vw', alt: b.heading | strip_html | escape }}
+            {%- assign img_alt = img.alt | default: b.heading | strip_html | escape -%}
+            {{ img | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 990px) 560px, 92vw', alt: img_alt }}
           {%- else -%}
             <div class="sl-story__placeholder">{% render 'sl-icon', name: 'cat' %}</div>
           {%- endif -%}
