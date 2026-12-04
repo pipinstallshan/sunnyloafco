@@ -335,7 +335,7 @@
             "sl_tabs_1": {
               "type": "sl-product-tabs",
               "settings": {
-                "open_first": false,
+                "open_first": true,
                 "features_use_description": true,
                 "features_title": "Features",
                 "features": "<ul><li>Honest materials, described as they really are</li><li>Sized for real homes and real cats</li><li>Chosen to look good in the room</li></ul>",
