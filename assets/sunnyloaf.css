@@ -3949,3 +3949,96 @@ product-recommendations .text-block h2 {
     background-size: 100% 520px;
   }
 }
+
+/* ---------- Sticky "Add to cart" bar (product page) ---------- */
+.sticky-add-to-cart__bar {
+  width: min(640px, calc(100% - 32px));
+  gap: 14px;
+  padding: 8px 8px 8px 8px;
+  border-radius: 100px;
+  box-shadow:
+    0 18px 40px -18px rgb(var(--sl-charcoal-rgb) / 0.45),
+    0 2px 6px -2px rgb(var(--sl-crust-rgb) / 0.18);
+}
+
+.sticky-add-to-cart__bar::before {
+  --border: 1px !important;
+  background:
+    linear-gradient(rgb(255 252 245 / 0.96) 0 100%),
+    linear-gradient(rgb(var(--sl-crust-rgb) / 0.16) 0 100%) !important;
+  background-clip: content-box, border-box !important;
+}
+
+.sticky-add-to-cart__image {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgb(var(--sl-butter-rgb) / 0.55);
+}
+
+.sticky-add-to-cart__title {
+  font-family: var(--font-heading--family);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--sl-charcoal);
+}
+
+.sticky-add-to-cart__price {
+  font-family: var(--font-heading--family);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--sl-crust);
+  white-space: nowrap;
+}
+
+.sticky-add-to-cart__button {
+  height: 52px;
+  padding-inline: 26px;
+  border-radius: 100px !important;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: translate 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.sticky-add-to-cart__button:not([disabled]):hover {
+  translate: 0 -1px;
+  box-shadow: 0 10px 22px -10px rgb(var(--sl-crust-rgb) / 0.7);
+}
+
+@media screen and (max-width: 749px) {
+  .sticky-add-to-cart__bar {
+    width: 100%;
+    gap: 12px;
+    padding: 10px 14px calc(10px + var(--safe-area-inset-bottom, 0px));
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -10px 30px -16px rgb(var(--sl-charcoal-rgb) / 0.4);
+  }
+
+  .sticky-add-to-cart__image {
+    width: 44px;
+    height: 44px;
+  }
+
+  .sticky-add-to-cart__title {
+    font-size: 0.9375rem;
+  }
+
+  .sticky-add-to-cart__price {
+    font-size: 1rem;
+  }
+
+  .sticky-add-to-cart__button {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-add-to-cart__button {
+    transition: none;
+  }
+}
