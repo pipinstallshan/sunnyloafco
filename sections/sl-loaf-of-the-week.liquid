@@ -12,6 +12,7 @@
     <div class="sl-lotw__grid{% if s.image_position == 'right' %} sl-lotw--image-right{% endif %}">
       <div class="sl-lotw__media">
         <span class="sl-lotw__glow" aria-hidden="true"></span>
+        <span class="sl-lotw__backdrop" aria-hidden="true"></span>
         <div class="sl-lotw__frame">
           {%- if s.badge_text != blank -%}
             <span class="sl-lotw__badge">{% render 'sl-icon', name: 'sun' %}{{ s.badge_text }}</span>
@@ -22,7 +23,7 @@
               | image_url: width: 1200
               | image_tag:
                 loading: 'lazy',
-                sizes: '(min-width: 750px) 55vw, 100vw',
+                sizes: '(min-width: 750px) 440px, 82vw',
                 widths: '500, 700, 900, 1200',
                 alt: product.featured_media.alt | default: product.title | escape
             }}
@@ -72,6 +73,7 @@
             {%- endif -%}
           </p>
 
+          <div class="sl-lotw__actions">
           <div class="sl-lotw__buy">
             <product-form-component
               data-section-id="{{ section.id }}"
@@ -97,11 +99,31 @@
           </div>
 
           {%- if s.show_link -%}
-            <a class="sl-lotw__link" href="{{ product.url }}">{{ s.link_text }} &rarr;</a>
+            <a class="sl-lotw__link" href="{{ product.url }}">{{ s.link_text }}<span aria-hidden="true">&rarr;</span></a>
           {%- endif -%}
+          </div>
 
           {%- if s.reassurance != blank -%}
-            <p class="sl-lotw__reassure">{% render 'sl-icon', name: 'shipping' %}<span>{{ s.reassurance }}</span></p>
+            {%- comment -%} Split "A · B" into separate items, each with its own icon. {%- endcomment -%}
+            {%- assign reassure_items = s.reassurance | split: '·' -%}
+            <ul class="sl-lotw__reassure" role="list">
+              {%- for item in reassure_items -%}
+                {%- assign item_text = item | strip -%}
+                {%- if item_text == blank -%}{%- continue -%}{%- endif -%}
+                {%- liquid
+                  assign icon = 'paw'
+                  assign lower = item_text | downcase
+                  if lower contains 'ship' or lower contains 'deliver'
+                    assign icon = 'shipping'
+                  elsif lower contains 'return'
+                    assign icon = 'returns'
+                  elsif lower contains 'secure' or lower contains 'checkout'
+                    assign icon = 'secure'
+                  endif
+                -%}
+                <li>{% render 'sl-icon', name: icon %}<span>{{ item_text }}</span></li>
+              {%- endfor -%}
+            </ul>
           {%- endif -%}
         {%- else -%}
           <div class="sl-editor-note">Pick a product in the theme editor to feature it here.</div>
