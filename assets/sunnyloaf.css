@@ -3292,3 +3292,8 @@ product-recommendations .section-resource-list > div:first-child {
   justify-content: center !important;
   text-align: center;
 }
+
+/* Judge.me stars in butter instead of the app's teal. */
+.jdgm-horizon-widget .jm-star-rating__font-icon {
+  color: var(--sl-butter) !important;
+}
