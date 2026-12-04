@@ -2081,7 +2081,7 @@ a.sl-contact__method:hover {
   align-items: center;
   gap: 10px;
   margin: 0;
-  padding: 8px 6px 8px 0;
+  padding: 8px 8px 8px 0;
   border: 0;
   background: none;
   color: inherit;
@@ -2100,22 +2100,6 @@ a.sl-contact__method:hover {
   height: 1.6px;
   border-radius: 2px;
   background: currentColor;
-  transition: width 0.25s ease;
-}
-
-.sl-menu-toggle__bars span:nth-child(2) {
-  width: 70%;
-}
-
-.sl-menu-toggle:hover .sl-menu-toggle__bars span:nth-child(2) {
-  width: 100%;
-}
-
-.sl-menu-toggle__label {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .sl-menu-toggle:focus-visible,
@@ -2453,10 +2437,6 @@ html.sl-menu-locked {
 .sl-menu.is-open .sl-menu__card:nth-child(n + 3) { transition-delay: 0.24s; }
 
 @media screen and (max-width: 749px) {
-  .sl-menu-toggle__label {
-    display: none;
-  }
-
   .sl-menu__top {
     grid-template-columns: auto 1fr;
     row-gap: 18px;
