@@ -3748,3 +3748,24 @@ product-recommendations .text-block h2 {
     rotate: none;
   }
 }
+
+/* "Clear" next to Recently viewed: same soft pill, not shouty caps. */
+.search-modal .predictive-search-results__clear {
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 100px;
+  background: rgb(var(--sl-wheat-rgb) / 0.55);
+  color: var(--sl-charcoal);
+  font-family: var(--font-body--family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  opacity: 1;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.search-modal .predictive-search-results__clear:hover {
+  background: var(--sl-wheat);
+  color: var(--sl-crust);
+}
