@@ -3661,3 +3661,8 @@ product-recommendations .text-block h2 {
   border-radius: 12px;
   background: rgb(var(--sl-wheat-rgb) / 0.45);
 }
+
+/* The results section shows its own "No matches" box; drop the theme's duplicate line. */
+.search-page__header .search-results__no-results {
+  display: none;
+}
