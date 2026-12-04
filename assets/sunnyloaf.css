@@ -3052,3 +3052,42 @@ html.sl-menu-locked {
 .shopify-section:has(> .sl-scheme--dark) + .shopify-section > .sl-section.sl-scheme--dark:not([style*='--sl-pad-top']) {
   padding-top: calc(var(--sl-section-space) * 0.4);
 }
+
+/* ---------- Footer signup on phones ----------
+   One rounded field with the button tucked inside on the right, instead of a
+   full-width input stacked over a boxy button. */
+@media screen and (max-width: 749px) {
+  .shopify-section-group-footer-group .email-signup__input-group {
+    position: relative;
+    display: block;
+  }
+
+  .shopify-section-group-footer-group .email-signup__input {
+    width: 100%;
+    min-height: 54px;
+    padding-inline: 20px 150px;
+    border-radius: 100px;
+  }
+
+  .shopify-section-group-footer-group .email-signup__input:focus-visible {
+    outline: 2px solid var(--sl-butter);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  .shopify-section-group-footer-group .email-signup__button {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    bottom: 5px;
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0 18px;
+    border-radius: 100px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
