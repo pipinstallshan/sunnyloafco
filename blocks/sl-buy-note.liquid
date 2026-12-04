@@ -4,7 +4,8 @@
 {%- enddoc -%}
 {%- liquid
   assign bs = block.settings
-  assign p = closest.product | default: product
+  # Not closest.product: that would resolve to this block's own product settings.
+  assign p = product
   assign current_id = p.id | append: ''
   assign id_1 = bs.product_1.id | append: ''
   assign id_2 = bs.product_2.id | append: ''
@@ -21,7 +22,7 @@
   endif
 -%}
 {%- if note != blank -%}
-  <div data-dbg="{{ current_id }}-{{ id_1 }}-{{ id_2 }}" class="sl-buy-note spacing-style" style="{% render 'spacing-style', settings: bs %}" {{ block.shopify_attributes }}>
+  <div class="sl-buy-note spacing-style" style="{% render 'spacing-style', settings: bs %}" {{ block.shopify_attributes }}>
     {%- render 'sl-icon', name: 'paw' -%}
     <div>
       {%- if bs.heading != blank -%}<p class="sl-buy-note__heading">{{ bs.heading }}</p>{%- endif -%}
