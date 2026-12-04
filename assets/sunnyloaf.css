@@ -2295,13 +2295,18 @@ html.sl-menu-locked {
   display: inline-flex;
   align-items: flex-start;
   gap: 6px;
-  padding: 8px 0;
+  padding: 7px 0;
   color: inherit;
   text-decoration: none;
-  font-size: 1.0625rem;
+  font-size: 0.875rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.sl-menu__link--all {
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
 .sl-menu__link:hover {
