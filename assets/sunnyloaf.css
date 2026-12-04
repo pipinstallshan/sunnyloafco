@@ -3850,3 +3850,69 @@ product-recommendations .text-block h2 {
     transparent
   );
 }
+
+/* ======================= Homepage on phones ======================= */
+@media screen and (max-width: 749px) {
+  /* Hero: a smaller photo so the headline shows on the first screen. */
+  .sl-hero--split .sl-hero__visual {
+    width: min(64%, 260px);
+  }
+
+  /* "Why cats love it": one card per row, icon beside the words. */
+  .sl-benefits__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .sl-benefit {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 4px;
+    align-items: start;
+    padding: 18px;
+  }
+
+  .sl-benefit > .sl-icon {
+    grid-row: span 2;
+    margin: 0;
+  }
+
+  .sl-benefit__title {
+    font-size: 1.125rem;
+    align-self: end;
+  }
+
+  .sl-benefit__text {
+    grid-column: 2;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  /* Email signup: full-width field and button. */
+  .sl-signup__form-row {
+    flex-direction: column;
+  }
+
+  .sl-signup__form-row .sl-input,
+  .sl-signup__form-row .button {
+    flex: none;
+    width: 100%;
+  }
+
+  /* Footer: the two link lists side by side instead of one long column. */
+  .shopify-section-group-footer-group .footer-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 28px;
+  }
+
+  .shopify-section-group-footer-group .footer-content > .group-block {
+    grid-column: 1 / -1;
+  }
+
+  .shopify-section-group-footer-group .footer-content .menu__item,
+  .shopify-section-group-footer-group .footer-content .menu li {
+    padding-block: 2px;
+  }
+}
