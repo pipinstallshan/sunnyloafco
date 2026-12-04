@@ -141,6 +141,9 @@
     const open = () => {
       const dialog = getDialog();
       if (!dialog || dialog.open) return;
+      // Always reopen on the first tab.
+      const firstTab = dialog.querySelector('[data-sl-menu-tab]');
+      if (firstTab) selectTab(firstTab, false);
       dialog.showModal();
       document.documentElement.classList.add('sl-menu-locked');
       requestAnimationFrame(() => dialog.classList.add('is-open'));

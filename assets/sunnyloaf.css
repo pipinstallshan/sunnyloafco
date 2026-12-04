@@ -2282,6 +2282,8 @@ html.sl-menu-locked {
 .sl-menu__cards {
   min-height: 0;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(42 35 28 / 0.25) transparent;
   overscroll-behavior: contain;
   padding-block: 24px 48px;
 }
@@ -2304,10 +2306,10 @@ html.sl-menu-locked {
   display: inline-flex;
   align-items: flex-start;
   gap: 6px;
-  padding: 7px 0;
+  padding: 8px 0;
   color: inherit;
   text-decoration: none;
-  font-size: 1rem;
+  font-size: 1.0625rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   transition: color 0.2s ease, transform 0.2s ease;

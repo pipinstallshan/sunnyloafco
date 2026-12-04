@@ -158,7 +158,7 @@
         "type": "checkbox",
         "id": "sl_menu_show_counts",
         "label": "Show product counts",
-        "default": true
+        "default": false
       },
       {
         "type": "checkbox",
