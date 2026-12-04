@@ -2989,11 +2989,11 @@ html.sl-menu-locked {
 }
 
 /* ---------- Product grid cards (collection pages) ---------- */
-/* Centre the cards at a comfortable size instead of a sparse left-aligned row. */
+/* Cards at a comfortable size, listed from the left. */
 @media screen and (min-width: 750px) {
   .product-grid--grid[product-grid-view='default'] {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 320px));
-    justify-content: center;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 320px));
+    justify-content: start;
   }
 }
 
@@ -3246,10 +3246,10 @@ html.sl-menu-locked {
   border-radius: 10px;
 }
 
-/* "You may also like": rounded cards, centred, matching the catalog. */
+/* "You may also like": rounded cards, listed from the left like the catalog. */
 product-recommendations .resource-list--grid {
-  grid-template-columns: repeat(auto-fit, minmax(200px, 280px)) !important;
-  justify-content: center;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 280px)) !important;
+  justify-content: start;
 }
 
 product-recommendations .product-card__content {
@@ -3271,11 +3271,7 @@ product-recommendations .text-block h2 {
   font-family: var(--font-heading--family);
 }
 
-product-recommendations .section-resource-list > .text-block,
-product-recommendations .section-resource-list > div:first-child {
-  justify-self: center;
-  text-align: center;
-}
+
 
 /* Reviews: more room above, heading centred over the button. */
 .jdgm-horizon-widget {
