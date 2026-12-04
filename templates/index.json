@@ -220,7 +220,10 @@
         "placeholder": "you@example.com",
         "button_label": "Keep me posted",
         "success_text": "You're on the list. See you on the sunny side ☀️",
-        "fineprint": "By subscribing you agree to receive marketing emails from Sunny Loaf Co."
+        "fineprint": "By subscribing you agree to receive marketing emails from Sunny Loaf Co.",
+        "waves_top": true,
+        "waves_bottom": true,
+        "wave_height": 64
       }
     },
     "faq": {

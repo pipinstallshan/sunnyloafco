@@ -1,7 +1,8 @@
 {%- liquid
   assign s = section.settings
 -%}
-<section class="sl-section sl-scheme--{{ s.color_scheme }}" {{ section.shopify_attributes }}>
+<section class="sl-section sl-scheme--{{ s.color_scheme }}{% if s.waves_top or s.waves_bottom %} sl-has-waves{% endif %}" {{ section.shopify_attributes }}>
+  {%- if s.waves_top -%}{%- render 'sl-waves', height: s.wave_height, position: 'top' -%}{%- endif -%}
   <div class="sl-container">
     <div class="sl-signup{% if s.boxed %} sl-signup--boxed{% endif %}">
       <div class="sl-signup__inner">
@@ -43,6 +44,7 @@
       </div>
     </div>
   </div>
+  {%- if s.waves_bottom -%}{%- render 'sl-waves', height: s.wave_height, position: 'bottom' -%}{%- endif -%}
 </section>
 
 {% schema %}
@@ -63,6 +65,10 @@
       "default": "dark"
     },
     { "type": "checkbox", "id": "boxed", "label": "Show as a boxed card", "default": true },
+    { "type": "header", "content": "Waves" },
+    { "type": "checkbox", "id": "waves_top", "label": "Animated waves at top", "info": "Rises into the section above, in this section's colour.", "default": true },
+    { "type": "checkbox", "id": "waves_bottom", "label": "Animated waves at bottom", "info": "Hangs into the section below, in this section's colour.", "default": true },
+    { "type": "range", "id": "wave_height", "label": "Wave height", "min": 40, "max": 120, "step": 8, "unit": "px", "default": 64 },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Join the sunny side" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Notes from the sunny window" },
     {

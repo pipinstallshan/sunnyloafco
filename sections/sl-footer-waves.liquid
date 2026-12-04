@@ -1,89 +1,18 @@
 {%- comment -%}
-  Animated waves that lead into the footer. Three layered wave shapes drift
-  sideways at different speeds; the front layer matches the footer color so
-  it blends straight into it. Motion stops for visitors who prefer reduced motion.
-  Each wave path covers two identical periods, so sliding it by half loops seamlessly.
+  Animated waves that lead into the footer. The front layer matches the
+  footer colour so it blends straight into it. Wave markup and styles are
+  shared via snippets/sl-waves.liquid.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign wave_back = 'M0 30 C480 0 960 60 1440 30 C1920 0 2400 60 2880 30 L2880 100 L0 100 Z'
-  assign wave_mid = 'M0 45 C360 5 1080 85 1440 45 C1800 5 2520 85 2880 45 L2880 100 L0 100 Z'
-  assign wave_front = 'M0 65 C480 30 960 100 1440 65 C1920 30 2400 100 2880 65 L2880 100 L0 100 Z'
 -%}
 <div
   class="sl-footer-waves"
-  style="--slfw-color: {{ s.wave_color }}; --slfw-height: {{ s.height }}px; --slfw-height-mobile: {{ s.height | times: 0.6 | round }}px;{% if s.background_color != blank %} --slfw-bg: {{ s.background_color }};{% endif %}"
-  aria-hidden="true"
+  {% if s.background_color != blank %}style="background: {{ s.background_color }};"{% endif %}
   {{ section.shopify_attributes }}
 >
-  <div class="sl-footer-waves__layer sl-footer-waves__layer--back">
-    <svg viewBox="0 0 2880 100" preserveAspectRatio="none" focusable="false"><path d="{{ wave_back }}"/></svg>
-  </div>
-  <div class="sl-footer-waves__layer sl-footer-waves__layer--mid">
-    <svg viewBox="0 0 2880 100" preserveAspectRatio="none" focusable="false"><path d="{{ wave_mid }}"/></svg>
-  </div>
-  <div class="sl-footer-waves__layer sl-footer-waves__layer--front">
-    <svg viewBox="0 0 2880 100" preserveAspectRatio="none" focusable="false"><path d="{{ wave_front }}"/></svg>
-  </div>
+  {%- render 'sl-waves', color: s.wave_color, height: s.height, position: 'static' -%}
 </div>
-
-{% stylesheet %}
-  .sl-footer-waves {
-    position: relative;
-    height: var(--slfw-height);
-    overflow: hidden;
-    background: var(--slfw-bg, transparent);
-    /* Overlap the footer by 1px so no hairline shows between them. */
-    margin-bottom: -1px;
-  }
-
-  .sl-footer-waves__layer {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 200%;
-    will-change: transform;
-    animation: sl-footer-waves-drift var(--slfw-speed) linear infinite;
-  }
-
-  .sl-footer-waves__layer svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    fill: var(--slfw-color);
-  }
-
-  .sl-footer-waves__layer--back {
-    --slfw-speed: 34s;
-    opacity: 0.25;
-    animation-direction: reverse;
-  }
-
-  .sl-footer-waves__layer--mid {
-    --slfw-speed: 24s;
-    opacity: 0.5;
-  }
-
-  .sl-footer-waves__layer--front {
-    --slfw-speed: 18s;
-  }
-
-  @keyframes sl-footer-waves-drift {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(-50%, 0, 0); }
-  }
-
-  @media screen and (max-width: 749px) {
-    .sl-footer-waves {
-      height: var(--slfw-height-mobile);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .sl-footer-waves__layer {
-      animation: none;
-    }
-  }
-{% endstylesheet %}
 
 {% schema %}
 {

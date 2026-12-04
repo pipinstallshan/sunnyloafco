@@ -1,0 +1,30 @@
+{%- doc -%}
+  Animated layered waves (three shapes drifting at different speeds).
+  Styles live in assets/sunnyloaf.css under "Waves".
+
+  @param {string} [color] - Wave fill colour. Defaults to the surrounding section's background.
+  @param {number} [height] - Wave height in px on desktop (60% on mobile). Defaults to 64.
+  @param {string} [position] - 'static' (in normal flow), 'top' (rises above the parent
+    into the section before it) or 'bottom' (hangs below the parent into the section after it).
+    The parent needs position: relative for 'top' and 'bottom'. Defaults to 'static'.
+{%- enddoc -%}
+{%- liquid
+  assign wave_height = height | default: 64
+  assign wave_position = position | default: 'static'
+  assign wave_height_mobile = wave_height | times: 0.6 | round
+-%}
+<div
+  class="sl-waves sl-waves--{{ wave_position }}"
+  style="--slw-height: {{ wave_height }}px; --slw-height-mobile: {{ wave_height_mobile }}px;{% if color != blank %} --slw-color: {{ color }};{% endif %}"
+  aria-hidden="true"
+>
+  <div class="sl-waves__layer sl-waves__layer--back">
+    <svg viewBox="0 0 2880 100" preserveAspectRatio="none" focusable="false"><path d="M0 30 C480 0 960 60 1440 30 C1920 0 2400 60 2880 30 L2880 100 L0 100 Z"/></svg>
+  </div>
+  <div class="sl-waves__layer sl-waves__layer--mid">
+    <svg viewBox="0 0 2880 100" preserveAspectRatio="none" focusable="false"><path d="M0 45 C360 5 1080 85 1440 45 C1800 5 2520 85 2880 45 L2880 100 L0 100 Z"/></svg>
+  </div>
+  <div class="sl-waves__layer sl-waves__layer--front">
+    <svg viewBox="0 0 2880 100" preserveAspectRatio="none" focusable="false"><path d="M0 65 C480 30 960 100 1440 65 C1920 30 2400 100 2880 65 L2880 100 L0 100 Z"/></svg>
+  </div>
+</div>
