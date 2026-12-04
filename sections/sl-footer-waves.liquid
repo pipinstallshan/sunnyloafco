@@ -6,8 +6,9 @@
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign wave_path = 'M0 40 C360 0 1080 80 1440 40 C1800 0 2520 80 2880 40 L2880 100 L0 100 Z'
-  assign wave_path_alt = 'M0 55 C480 20 960 85 1440 55 C1920 20 2400 85 2880 55 L2880 100 L0 100 Z'
+  assign wave_back = 'M0 30 C480 0 960 60 1440 30 C1920 0 2400 60 2880 30 L2880 100 L0 100 Z'
+  assign wave_mid = 'M0 45 C360 5 1080 85 1440 45 C1800 5 2520 85 2880 45 L2880 100 L0 100 Z'
+  assign wave_front = 'M0 65 C480 30 960 100 1440 65 C1920 30 2400 100 2880 65 L2880 100 L0 100 Z'
 -%}
 <div
   class="sl-footer-waves"
@@ -16,13 +17,13 @@
   {{ section.shopify_attributes }}
 >
   <div class="sl-footer-waves__layer sl-footer-waves__layer--back">
-    <svg viewBox="0 0 2880 100" preserveAspectRatio="none" focusable="false"><path d="{{ wave_path_alt }}"/></svg>
+    <svg viewBox="0 0 2880 100" preserveAspectRatio="none" focusable="false"><path d="{{ wave_back }}"/></svg>
   </div>
   <div class="sl-footer-waves__layer sl-footer-waves__layer--mid">
-    <svg viewBox="0 0 2880 100" preserveAspectRatio="none" focusable="false"><path d="{{ wave_path }}"/></svg>
+    <svg viewBox="0 0 2880 100" preserveAspectRatio="none" focusable="false"><path d="{{ wave_mid }}"/></svg>
   </div>
   <div class="sl-footer-waves__layer sl-footer-waves__layer--front">
-    <svg viewBox="0 0 2880 100" preserveAspectRatio="none" focusable="false"><path d="{{ wave_path_alt }}"/></svg>
+    <svg viewBox="0 0 2880 100" preserveAspectRatio="none" focusable="false"><path d="{{ wave_front }}"/></svg>
   </div>
 </div>
 
@@ -59,13 +60,11 @@
 
   .sl-footer-waves__layer--mid {
     --slfw-speed: 24s;
-    opacity: 0.45;
-    top: 12%;
+    opacity: 0.5;
   }
 
   .sl-footer-waves__layer--front {
     --slfw-speed: 18s;
-    top: 28%;
   }
 
   @keyframes sl-footer-waves-drift {
@@ -118,7 +117,7 @@
       "max": 120,
       "step": 8,
       "unit": "px",
-      "default": 72
+      "default": 96
     }
   ],
   "presets": [
