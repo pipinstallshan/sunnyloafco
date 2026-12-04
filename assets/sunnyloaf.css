@@ -3121,3 +3121,31 @@ html.sl-menu-locked {
 .jdgm-widget .jdgm-star {
   color: var(--sl-butter) !important;
 }
+
+/* Judge.me "Horizon" widget (jm-* classes). */
+.jdgm-horizon-widget .jm-review-widget-minimal-header__title,
+.jdgm-horizon-widget [class*='header__title'] {
+  font-family: var(--font-heading--family) !important;
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  color: var(--sl-charcoal) !important;
+}
+
+.jdgm-horizon-widget .jm-button--primary {
+  background: var(--sl-crust) !important;
+  border-color: var(--sl-crust) !important;
+  border-radius: 100px !important;
+  color: #fff !important;
+  padding: 12px 26px !important;
+  font-weight: 600 !important;
+}
+
+.jdgm-horizon-widget .jm-button--primary:hover {
+  background: var(--sl-charcoal) !important;
+  border-color: var(--sl-charcoal) !important;
+}
+
+.jdgm-horizon-widget .jm-button:not(.jm-button--primary) {
+  border-radius: 100px !important;
+}
