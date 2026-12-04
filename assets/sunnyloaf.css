@@ -3092,7 +3092,7 @@ html.sl-menu-locked {
   }
 }
 
-/* ---------- Judge.me review widget: match the brand ---------- */
+/* ---------- Judge.me review widget: match the brand (heading, buttons, stars) ---------- */
 .jdgm-widget .jdgm-rev-widg__title {
   font-family: var(--font-heading--family) !important;
   font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem) !important;
