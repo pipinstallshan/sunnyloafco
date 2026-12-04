@@ -3372,3 +3372,125 @@ product-recommendations .section-resource-list > div:first-child {
     padding: 9px;
   }
 }
+
+/* ---------- Story rows (photo + centred copy, alternating) ---------- */
+.sl-story__list {
+  display: grid;
+  gap: clamp(40px, 7vw, 96px);
+}
+
+.sl-story__row {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+
+@media screen and (min-width: 750px) {
+  .sl-story__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 88px);
+  }
+
+  .sl-story__row--flip .sl-story__media {
+    order: 2;
+  }
+}
+
+.sl-story__media {
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: var(--sl-radius-lg);
+  background: var(--sl-wheat);
+  box-shadow: 0 24px 48px -28px rgb(var(--sl-crust-rgb) / 0.45);
+}
+
+.sl-story__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .sl-story__row:hover .sl-story__media img {
+    scale: 1.03;
+  }
+}
+
+.sl-story__placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: rgb(var(--sl-crust-rgb) / 0.5);
+  --sl-icon-size: 56px;
+}
+
+.sl-story__copy {
+  max-width: 480px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.sl-story__heading {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.625rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.sl-story__emoji {
+  display: inline-block;
+  font-size: 0.85em;
+}
+
+.sl-story__text {
+  margin-top: 18px;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+.sl-story__text p {
+  margin: 0;
+}
+
+.sl-story__text p + p {
+  margin-top: 12px;
+}
+
+@media screen and (max-width: 749px) {
+  .sl-story__copy {
+    padding-inline: 8px;
+  }
+
+  .sl-story__text {
+    font-size: 1rem;
+  }
+}
+
+/* Scroll-in: photo slides up, copy fades in just after. */
+[data-sl-reveal].sl-story__row.is-armed .sl-story__media,
+[data-sl-reveal].sl-story__row.is-armed .sl-story__copy {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-sl-reveal].sl-story__row.is-armed .sl-story__copy {
+  transition-delay: 0.12s;
+}
+
+[data-sl-reveal].sl-story__row.is-inview .sl-story__media,
+[data-sl-reveal].sl-story__row.is-inview .sl-story__copy {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-story__media img,
+  [data-sl-reveal].sl-story__row .sl-story__media,
+  [data-sl-reveal].sl-story__row .sl-story__copy {
+    transition: none;
+  }
+}

@@ -639,10 +639,68 @@
         "padding-block-start": 0,
         "padding-block-end": 0
       }
+    },
+    "sl_story": {
+      "type": "sl-story-rows",
+      "blocks": {
+        "tree_1": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-climb-cactus-cat-tree-floor-to-ceiling",
+            "product_image_number": 3,
+            "heading": "Somewhere to climb that isn't your bookshelf.",
+            "emoji": "🌵",
+            "text": "<p>Sisal posts for scratching, perches to stop on, and a hammock near the top. Indoor cats get a whole climbing spot from the floor up to the ceiling.</p>"
+          }
+        },
+        "tree_2": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-climb-cactus-cat-tree-floor-to-ceiling",
+            "product_image_number": 2,
+            "heading": "Fits your ceiling, snug and steady.",
+            "emoji": "📏",
+            "text": "<p>The pole adjusts from 225 to 255 cm (about 7.4–8.4 ft) and presses up against the ceiling. Measure your room first and it'll sit snug in the space you have.</p>"
+          }
+        },
+        "sofa_1": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-lounge-raised-cat-sofa-bed",
+            "product_image_number": 7,
+            "heading": "A little lift off the cold floor.",
+            "emoji": "☀️",
+            "text": "<p>Wooden legs raise it just enough to keep naps off the floor, and the shaggy top is soft enough to knead for ages. Put it by a window and see how fast it gets claimed.</p>"
+          }
+        },
+        "sofa_2": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-lounge-raised-cat-sofa-bed",
+            "product_image_number": 5,
+            "heading": "Easy to keep fresh.",
+            "emoji": "🧺",
+            "text": "<p>The shaggy cover lifts off, so you can wash it whenever it needs it. The frame stays put and nothing needs taking apart.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "tree_1",
+        "tree_2",
+        "sofa_1",
+        "sofa_2"
+      ],
+      "settings": {
+        "color_scheme": "light",
+        "start_side": "left",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
     }
   },
   "order": [
     "main",
+    "sl_story",
     "sl_reviews",
     "product_recommendations_qggXJq",
     "sl_recently_viewed",

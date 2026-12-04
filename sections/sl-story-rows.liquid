@@ -1,0 +1,171 @@
+{%- comment -%}
+  Product story rows: big photo on one side, centred heading + short text on
+  the other, alternating sides row by row. Each row can be limited to one
+  product, so a single product template can tell a different story per product.
+  With no uploaded image, a row falls back to one of the product's own photos.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign rows = ''
+  for block in section.blocks
+    assign show = true
+    if block.settings.only_product != blank
+      assign show = false
+      if product != blank and block.settings.only_product.id == product.id
+        assign show = true
+      endif
+    endif
+    if show
+      assign rows = rows | append: block.id | append: ','
+    endif
+  endfor
+-%}
+{%- if rows != '' or request.design_mode -%}
+<section class="sl-section sl-story sl-scheme--{{ s.color_scheme }}" style="--sl-pad-top: {{ s.padding_top }}px; --sl-pad-bottom: {{ s.padding_bottom }}px;" {{ section.shopify_attributes }}>
+  <div class="sl-container sl-story__list">
+    {%- assign shown = 0 -%}
+    {%- for block in section.blocks -%}
+      {%- assign key = block.id | append: ',' -%}
+      {%- unless rows contains key -%}{%- continue -%}{%- endunless -%}
+      {%- liquid
+        assign b = block.settings
+        assign img = b.image
+        if img == blank and product != blank
+          assign idx = b.product_image_number | minus: 1
+          assign img = product.images[idx]
+          if img == blank
+            assign img = product.featured_image
+          endif
+        endif
+        assign flip = shown | modulo: 2
+        if s.start_side == 'right'
+          assign flip = shown | plus: 1 | modulo: 2
+        endif
+        assign shown = shown | plus: 1
+      -%}
+      <div class="sl-story__row{% if flip == 1 %} sl-story__row--flip{% endif %}" data-sl-reveal {{ block.shopify_attributes }}>
+        <div class="sl-story__media">
+          {%- if img != blank -%}
+            {{ img | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 990px) 560px, 92vw', alt: b.heading | strip_html | escape }}
+          {%- else -%}
+            <div class="sl-story__placeholder">{% render 'sl-icon', name: 'cat' %}</div>
+          {%- endif -%}
+        </div>
+        <div class="sl-story__copy">
+          {%- if b.heading != blank -%}
+            <h2 class="sl-heading sl-story__heading">{{ b.heading }}{% if b.emoji != blank %} <span class="sl-story__emoji" aria-hidden="true">{{ b.emoji }}</span>{% endif %}</h2>
+          {%- endif -%}
+          {%- if b.text != blank -%}<div class="sl-story__text">{{ b.text }}</div>{%- endif -%}
+        </div>
+      </div>
+    {%- else -%}
+      <div class="sl-editor-note">Add rows in the theme editor.</div>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+<script>
+  /* Scroll-in animation: arm sections marked data-sl-reveal, then play once
+     when they come into view. Without JS (or with reduced motion) content
+     simply shows. */
+  (() => {
+    if (window.slRevealInit) return window.slRevealInit();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const io =
+      'IntersectionObserver' in window
+        ? new IntersectionObserver(
+            (entries) => {
+              entries.forEach((e) => {
+                if (!e.isIntersecting) return;
+                e.target.classList.add('is-inview');
+                io.unobserve(e.target);
+              });
+            },
+            { threshold: 0.2, rootMargin: '0px 0px -8% 0px' }
+          )
+        : null;
+    window.slRevealInit = () => {
+      document.querySelectorAll('[data-sl-reveal]:not(.is-armed)').forEach((el) => {
+        if (!io || reduce.matches || window.Shopify?.designMode) return el.classList.add('is-armed', 'is-inview');
+        el.classList.add('is-armed');
+        io.observe(el);
+      });
+    };
+    window.slRevealInit();
+    document.addEventListener('shopify:section:load', window.slRevealInit);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Story rows",
+  "tag": "div",
+  "class": "sl-story-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "light", "label": "Light (Warm Milk)" },
+        { "value": "accent", "label": "Accent (Wheatfield)" },
+        { "value": "dark", "label": "Dark (Charcoal)" }
+      ],
+      "default": "light"
+    },
+    {
+      "type": "select",
+      "id": "start_side",
+      "label": "First photo on",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "product",
+          "id": "only_product",
+          "label": "Only show on this product",
+          "info": "Leave empty to show on every product page."
+        },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "range",
+          "id": "product_image_number",
+          "label": "If no image: use product photo number",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 1
+        },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Made for long, sunny naps." },
+        { "type": "text", "id": "emoji", "label": "Emoji after heading", "default": "☀️" },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>A short, honest line about why cats like it and why it works in a real home.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Story rows",
+      "category": "Sunny Loaf",
+      "blocks": [{ "type": "row" }, { "type": "row" }]
+    }
+  ]
+}
+{% endschema %}
