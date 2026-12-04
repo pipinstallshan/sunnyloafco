@@ -1976,20 +1976,23 @@ a.sl-contact__method:hover {
   margin-bottom: -1px;
 }
 
+/* Top/bottom waves sit inside the parent section's own padding, so they never
+   cover a neighbour. The area behind them takes the neighbouring section's
+   colour (--slw-bg, set by the script in sl-waves.liquid). */
 .sl-waves--top,
 .sl-waves--bottom {
   position: absolute;
   left: 0;
   right: 0;
-  z-index: 1;
+  background: var(--slw-bg, transparent);
 }
 
 .sl-waves--top {
-  bottom: calc(100% - 1px);
+  top: -1px;
 }
 
 .sl-waves--bottom {
-  top: calc(100% - 1px);
+  bottom: -1px;
   transform: scaleY(-1);
 }
 
@@ -2049,7 +2052,25 @@ a.sl-contact__method:hover {
   }
 }
 
-/* Sections that carry top/bottom waves */
-.sl-has-waves {
+/* Sections that carry top/bottom waves: keep at least the wave height plus
+   breathing room as padding so the waves never touch the content. */
+.sl-has-waves--top,
+.sl-has-waves--bottom {
   position: relative;
+  --sl-wave-room: calc(var(--sl-wave-h) + 32px);
+}
+
+.sl-has-waves--top {
+  padding-top: max(var(--sl-pad-top, var(--sl-section-space)), var(--sl-wave-room));
+}
+
+.sl-has-waves--bottom {
+  padding-bottom: max(var(--sl-pad-bottom, var(--sl-section-space)), var(--sl-wave-room));
+}
+
+@media screen and (max-width: 749px) {
+  .sl-has-waves--top,
+  .sl-has-waves--bottom {
+    --sl-wave-room: calc(var(--sl-wave-h-mobile) + 24px);
+  }
 }

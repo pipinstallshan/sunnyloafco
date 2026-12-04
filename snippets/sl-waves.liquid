@@ -4,9 +4,10 @@
 
   @param {string} [color] - Wave fill colour. Defaults to the surrounding section's background.
   @param {number} [height] - Wave height in px on desktop (60% on mobile). Defaults to 64.
-  @param {string} [position] - 'static' (in normal flow), 'top' (rises above the parent
-    into the section before it) or 'bottom' (hangs below the parent into the section after it).
-    The parent needs position: relative for 'top' and 'bottom'. Defaults to 'static'.
+  @param {string} [position] - 'static' (in normal flow), 'top' or 'bottom' (pinned inside the
+    parent's top/bottom padding, with the neighbouring section's colour behind the waves).
+    The parent needs position: relative and padding at least as tall as the waves.
+    Defaults to 'static'.
 {%- enddoc -%}
 {%- liquid
   assign wave_height = height | default: 64
@@ -28,3 +29,36 @@
     <svg viewBox="0 0 2880 100" preserveAspectRatio="none" focusable="false"><path d="M0 65 C480 30 960 100 1440 65 C1920 30 2400 100 2880 65 L2880 100 L0 100 Z"/></svg>
   </div>
 </div>
+{%- unless wave_position == 'static' -%}
+  <script>
+    (() => {
+      if (window.slWavesInit) return window.slWavesInit();
+      const isClear = (c) => !c || c === 'transparent' || /rgba\(.*,\s*0\)$/.test(c);
+      // Background of the nearest visible section before/after this one.
+      const neighbourBg = (section, dir) => {
+        let el = section.closest('.shopify-section') || section;
+        while ((el = el[dir])) {
+          if (!el.offsetHeight) continue;
+          for (const node of [el, ...el.querySelectorAll('*')]) {
+            if (node.offsetHeight < el.offsetHeight * 0.9) continue;
+            const bg = getComputedStyle(node).backgroundColor;
+            if (!isClear(bg)) return bg;
+          }
+          break;
+        }
+        return getComputedStyle(document.body).backgroundColor;
+      };
+      window.slWavesInit = () => {
+        document.querySelectorAll('.sl-waves--top, .sl-waves--bottom').forEach((w) => {
+          const dir = w.classList.contains('sl-waves--top') ? 'previousElementSibling' : 'nextElementSibling';
+          w.style.setProperty('--slw-bg', neighbourBg(w.parentElement, dir));
+        });
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', window.slWavesInit);
+      else window.slWavesInit();
+      ['shopify:section:load', 'shopify:section:reorder', 'shopify:section:unload'].forEach((e) =>
+        document.addEventListener(e, () => setTimeout(window.slWavesInit, 50))
+      );
+    })();
+  </script>
+{%- endunless -%}
