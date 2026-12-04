@@ -2672,3 +2672,84 @@ html.sl-menu-locked {
     display: none;
   }
 }
+
+/* ---------- Scroll-in reveal (sections with data-sl-reveal) ----------
+   Uses the individual translate/scale/rotate properties so card hover
+   transforms keep working. */
+[data-sl-reveal].is-armed .sl-section-head > *,
+[data-sl-reveal].is-armed .sl-benefit {
+  opacity: 0;
+  translate: 0 28px;
+}
+
+[data-sl-reveal].is-armed .sl-benefit {
+  scale: 0.97;
+}
+
+[data-sl-reveal].is-armed .sl-benefit .sl-icon {
+  opacity: 0;
+  scale: 0.5;
+  rotate: -14deg;
+}
+
+[data-sl-reveal].is-inview .sl-section-head > *,
+[data-sl-reveal].is-inview .sl-benefit,
+[data-sl-reveal].is-inview .sl-benefit .sl-icon {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  rotate: 0deg;
+}
+
+[data-sl-reveal] .sl-section-head > * {
+  transition: opacity 0.6s ease, translate 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+[data-sl-reveal] .sl-section-head > :nth-child(2) { transition-delay: 0.08s; }
+[data-sl-reveal] .sl-section-head > :nth-child(3) { transition-delay: 0.16s; }
+
+[data-sl-reveal] .sl-benefit {
+  transition:
+    opacity 0.6s ease calc(0.25s + var(--sl-i, 0) * 0.12s),
+    translate 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) calc(0.25s + var(--sl-i, 0) * 0.12s),
+    scale 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) calc(0.25s + var(--sl-i, 0) * 0.12s),
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Icon pops in (slight overshoot) just after its card lands. */
+[data-sl-reveal] .sl-benefit .sl-icon {
+  transition:
+    opacity 0.4s ease calc(0.6s + var(--sl-i, 0) * 0.12s),
+    scale 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.6s + var(--sl-i, 0) * 0.12s),
+    rotate 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.6s + var(--sl-i, 0) * 0.12s);
+}
+
+/* A small wiggle on hover once revealed. */
+@media (hover: hover) {
+  .sl-benefit:hover .sl-icon {
+    animation: sl-icon-wiggle 0.5s ease;
+  }
+}
+
+@keyframes sl-icon-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-10deg) scale(1.06); }
+  65% { transform: rotate(6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sl-reveal] .sl-section-head > *,
+  [data-sl-reveal] .sl-benefit,
+  [data-sl-reveal] .sl-benefit .sl-icon {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+    transition: none !important;
+  }
+
+  .sl-benefit:hover .sl-icon {
+    animation: none;
+  }
+}
