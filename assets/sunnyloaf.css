@@ -3042,3 +3042,13 @@ html.sl-menu-locked {
     transition: none;
   }
 }
+
+/* ---------- Same-colour neighbours ----------
+   Two sections with the same background read as one block, so the full
+   padding on both sides leaves a big empty band. Halve the top padding of the
+   second one (only when it uses the default spacing). */
+.shopify-section:has(> .sl-scheme--light) + .shopify-section > .sl-section.sl-scheme--light:not([style*='--sl-pad-top']),
+.shopify-section:has(> .sl-scheme--accent) + .shopify-section > .sl-section.sl-scheme--accent:not([style*='--sl-pad-top']),
+.shopify-section:has(> .sl-scheme--dark) + .shopify-section > .sl-section.sl-scheme--dark:not([style*='--sl-pad-top']) {
+  padding-top: calc(var(--sl-section-space) * 0.4);
+}
