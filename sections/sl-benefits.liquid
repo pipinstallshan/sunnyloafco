@@ -60,7 +60,7 @@
         : null;
     window.slRevealInit = () => {
       document.querySelectorAll('[data-sl-reveal]:not(.is-armed)').forEach((el) => {
-        if (!io || reduce.matches || Shopify.designMode) return el.classList.add('is-armed', 'is-inview');
+        if (!io || reduce.matches || window.Shopify?.designMode) return el.classList.add('is-armed', 'is-inview');
         el.classList.add('is-armed');
         io.observe(el);
       });
