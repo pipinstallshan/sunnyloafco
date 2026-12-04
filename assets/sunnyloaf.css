@@ -3666,3 +3666,85 @@ product-recommendations .text-block h2 {
 .search-page__header .search-results__no-results {
   display: none;
 }
+
+/* Search popup header: soft "Clear" pill + round close button, no divider line. */
+.search-modal .predictive-search-form__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 4px;
+}
+
+.search-modal .predictive-search-form__header::before {
+  display: none;
+}
+
+.search-modal .predictive-search-form__header-inner {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-modal .predictive-search__reset-button {
+  width: auto;
+  height: 30px;
+  min-width: 0;
+  padding: 0 12px;
+  border-radius: 100px;
+  background: rgb(var(--sl-wheat-rgb) / 0.55);
+  color: var(--sl-charcoal);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.search-modal .predictive-search__reset-button:hover {
+  background: var(--sl-wheat);
+  color: var(--sl-crust);
+}
+
+.search-modal .predictive-search__reset-button:focus-visible,
+.search-modal .predictive-search__close-modal-button:focus-visible {
+  outline: 2px solid var(--sl-butter);
+  outline-offset: 2px;
+}
+
+.search-modal .predictive-search__close-modal-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid rgb(var(--sl-crust-rgb) / 0.18);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sl-charcoal);
+  box-shadow: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, rotate 0.25s ease;
+}
+
+.search-modal .predictive-search__close-modal-button:hover {
+  background: var(--sl-charcoal);
+  border-color: var(--sl-charcoal);
+  color: var(--sl-butter);
+  rotate: 90deg;
+}
+
+.search-modal .predictive-search__close-modal-button .svg-wrapper,
+.search-modal .predictive-search__close-modal-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-modal .predictive-search__close-modal-button {
+    transition: none;
+  }
+
+  .search-modal .predictive-search__close-modal-button:hover {
+    rotate: none;
+  }
+}
