@@ -1,0 +1,130 @@
+{%- comment -%}
+  Animated waves that lead into the footer. Three layered wave shapes drift
+  sideways at different speeds; the front layer matches the footer color so
+  it blends straight into it. Motion stops for visitors who prefer reduced motion.
+  Each wave path covers two identical periods, so sliding it by half loops seamlessly.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign wave_path = 'M0 40 C360 0 1080 80 1440 40 C1800 0 2520 80 2880 40 L2880 100 L0 100 Z'
+  assign wave_path_alt = 'M0 55 C480 20 960 85 1440 55 C1920 20 2400 85 2880 55 L2880 100 L0 100 Z'
+-%}
+<div
+  class="sl-footer-waves"
+  style="--slfw-color: {{ s.wave_color }}; --slfw-height: {{ s.height }}px; --slfw-height-mobile: {{ s.height | times: 0.6 | round }}px;{% if s.background_color != blank %} --slfw-bg: {{ s.background_color }};{% endif %}"
+  aria-hidden="true"
+  {{ section.shopify_attributes }}
+>
+  <div class="sl-footer-waves__layer sl-footer-waves__layer--back">
+    <svg viewBox="0 0 2880 100" preserveAspectRatio="none" focusable="false"><path d="{{ wave_path_alt }}"/></svg>
+  </div>
+  <div class="sl-footer-waves__layer sl-footer-waves__layer--mid">
+    <svg viewBox="0 0 2880 100" preserveAspectRatio="none" focusable="false"><path d="{{ wave_path }}"/></svg>
+  </div>
+  <div class="sl-footer-waves__layer sl-footer-waves__layer--front">
+    <svg viewBox="0 0 2880 100" preserveAspectRatio="none" focusable="false"><path d="{{ wave_path_alt }}"/></svg>
+  </div>
+</div>
+
+{% stylesheet %}
+  .sl-footer-waves {
+    position: relative;
+    height: var(--slfw-height);
+    overflow: hidden;
+    background: var(--slfw-bg, transparent);
+    /* Overlap the footer by 1px so no hairline shows between them. */
+    margin-bottom: -1px;
+  }
+
+  .sl-footer-waves__layer {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 200%;
+    will-change: transform;
+    animation: sl-footer-waves-drift var(--slfw-speed) linear infinite;
+  }
+
+  .sl-footer-waves__layer svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: var(--slfw-color);
+  }
+
+  .sl-footer-waves__layer--back {
+    --slfw-speed: 34s;
+    opacity: 0.25;
+    animation-direction: reverse;
+  }
+
+  .sl-footer-waves__layer--mid {
+    --slfw-speed: 24s;
+    opacity: 0.45;
+    top: 12%;
+  }
+
+  .sl-footer-waves__layer--front {
+    --slfw-speed: 18s;
+    top: 28%;
+  }
+
+  @keyframes sl-footer-waves-drift {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+
+  @media screen and (max-width: 749px) {
+    .sl-footer-waves {
+      height: var(--slfw-height-mobile);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sl-footer-waves__layer {
+      animation: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Footer waves",
+  "tag": "div",
+  "class": "sl-footer-waves-section",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Animated waves that lead into the footer. Place this section first in the footer."
+    },
+    {
+      "type": "color",
+      "id": "wave_color",
+      "label": "Wave color",
+      "info": "Match the footer background so the waves blend into it.",
+      "default": "#2A231C"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background behind waves",
+      "info": "Leave empty to show the page background."
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Wave height",
+      "min": 40,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "default": 72
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer waves"
+    }
+  ]
+}
+{% endschema %}

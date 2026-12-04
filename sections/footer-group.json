@@ -341,10 +341,29 @@
         "padding-block-start": 12,
         "padding-block-end": 16
       }
+    },
+    "waves": {
+      "type": "sl-footer-waves",
+      "settings": {
+        "wave_color": "#2A231C",
+        "background_color": "",
+        "height": 72
+      }
+    },
+    "payments": {
+      "type": "sl-footer-payments",
+      "settings": {
+        "background_color": "#2A231C",
+        "icon_height": 26,
+        "padding_top": 8,
+        "padding_bottom": 28
+      }
     }
   },
   "order": [
+    "waves",
     "footer",
-    "utilities"
+    "utilities",
+    "payments"
   ]
 }
