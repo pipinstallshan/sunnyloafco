@@ -1,0 +1,210 @@
+{%- doc -%}
+  Sunny Loaf menu: a "Menu" button that opens a full-height side panel with
+  Shop / Help tabs, a "Shop by category" list, a highlighted link and
+  collection photo cards. Replaces the theme's own mobile drawer and is
+  shown on every screen size. Content is set in Theme settings → Sunny Loaf.
+  Styles: assets/sunnyloaf.css ("Menu drawer"). Behaviour: inline script below.
+{%- enddoc -%}
+{%- liquid
+  assign heading = settings.sl_menu_heading | default: 'Shop by category'
+  assign help_label = settings.sl_menu_help_label | default: 'Help'
+  assign help_menu = settings.sl_menu_help_menu
+  if help_menu == blank
+    assign help_menu = linklists.footer
+  endif
+
+  # Chosen collections, or every collection except the hidden home-page one.
+  if settings.sl_menu_collections != blank
+    assign menu_collections = settings.sl_menu_collections
+  else
+    assign menu_collections = collections
+  endif
+
+  assign all_url = routes.all_products_collection_url
+  assign current_url = request.path
+-%}
+
+<button
+  type="button"
+  class="sl-menu-toggle"
+  aria-haspopup="dialog"
+  aria-controls="SlMenuDrawer"
+  aria-expanded="false"
+  data-sl-menu-open
+>
+  <span class="sl-menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+  <span class="sl-menu-toggle__label">Menu</span>
+</button>
+
+<dialog id="SlMenuDrawer" class="sl-menu" aria-label="Menu" data-sl-menu>
+  <div class="sl-menu__panel">
+    <div class="sl-menu__top">
+      <button type="button" class="sl-menu__close" aria-label="Close menu" data-sl-menu-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <a href="{{ routes.root_url }}" class="sl-menu__logo">
+        {%- if settings.logo != blank -%}
+          {{ settings.logo | image_url: width: 300 | image_tag: alt: shop.name, height: 36, loading: 'lazy' }}
+        {%- else -%}
+          {{ shop.name }}
+        {%- endif -%}
+      </a>
+      <div class="sl-menu__tabs" role="tablist" aria-label="Menu sections">
+        <button type="button" class="sl-menu__tab" role="tab" id="SlMenuTabShop" aria-controls="SlMenuPanelShop" aria-selected="true" data-sl-menu-tab>Shop</button>
+        {%- if help_menu.links.size > 0 -%}
+          <button type="button" class="sl-menu__tab" role="tab" id="SlMenuTabHelp" aria-controls="SlMenuPanelHelp" aria-selected="false" tabindex="-1" data-sl-menu-tab>{{ help_label }}</button>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="sl-menu__body">
+      <div class="sl-menu__main">
+        <div class="sl-menu__tabpanel" role="tabpanel" id="SlMenuPanelShop" aria-labelledby="SlMenuTabShop">
+          <p class="sl-menu__heading">{{ heading }}</p>
+          <ul class="sl-menu__list" role="list">
+            <li>
+              <a href="{{ all_url }}" class="sl-menu__link"{% if current_url == all_url %} aria-current="page"{% endif %}>
+                View all
+              </a>
+            </li>
+            {%- for c in menu_collections -%}
+              {%- if c.handle == 'frontpage' -%}{%- continue -%}{%- endif -%}
+              <li>
+                <a href="{{ c.url }}" class="sl-menu__link"{% if current_url == c.url %} aria-current="page"{% endif %}>
+                  {{ c.title }}
+                  {%- if settings.sl_menu_show_counts and c.all_products_count > 0 -%}
+                    <span class="sl-menu__count">{{ c.all_products_count }}</span>
+                  {%- endif -%}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          {%- if settings.sl_menu_highlight_label != blank and settings.sl_menu_highlight_link != blank -%}
+            <a href="{{ settings.sl_menu_highlight_link }}" class="sl-menu__highlight">
+              <span class="sl-menu__highlight-plus" aria-hidden="true">+</span>
+              {{ settings.sl_menu_highlight_label }}
+            </a>
+          {%- endif -%}
+        </div>
+
+        {%- if help_menu.links.size > 0 -%}
+          <div class="sl-menu__tabpanel" role="tabpanel" id="SlMenuPanelHelp" aria-labelledby="SlMenuTabHelp" hidden>
+            <p class="sl-menu__heading">{{ help_label }}</p>
+            <ul class="sl-menu__list" role="list">
+              {%- for link in help_menu.links -%}
+                <li>
+                  <a href="{{ link.url }}" class="sl-menu__link"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if settings.sl_menu_note != blank -%}
+          <p class="sl-menu__note">{%- render 'sl-icon', name: 'shipping' -%}{{ settings.sl_menu_note }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if settings.sl_menu_show_cards -%}
+        <ul class="sl-menu__cards" role="list">
+          {%- for c in menu_collections -%}
+            {%- if c.handle == 'frontpage' -%}{%- continue -%}{%- endif -%}
+            {%- assign card_image = c.featured_image -%}
+            {%- if card_image != blank -%}
+              <li class="sl-menu__card">
+                <a href="{{ c.url }}" class="sl-menu__card-link" tabindex="-1">
+                  <span class="sl-menu__card-media">
+                    {{ card_image | image_url: width: 640 | image_tag: loading: 'lazy', alt: '', widths: '320, 480, 640', sizes: '(min-width: 990px) 240px, 60vw' }}
+                  </span>
+                  <span class="sl-menu__card-title">{{ c.title }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</dialog>
+
+<script>
+  (() => {
+    if (window.slMenuInit) return;
+    window.slMenuInit = true;
+
+    const CLOSE_MS = 320;
+    const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const getDialog = () => document.getElementById('SlMenuDrawer');
+    const toggles = () => document.querySelectorAll('[data-sl-menu-open]');
+
+    const open = () => {
+      const dialog = getDialog();
+      if (!dialog || dialog.open) return;
+      dialog.showModal();
+      document.documentElement.classList.add('sl-menu-locked');
+      requestAnimationFrame(() => dialog.classList.add('is-open'));
+      toggles().forEach((b) => b.setAttribute('aria-expanded', 'true'));
+    };
+
+    const close = () => {
+      const dialog = getDialog();
+      if (!dialog || !dialog.open || dialog.classList.contains('is-closing')) return;
+      dialog.classList.remove('is-open');
+      dialog.classList.add('is-closing');
+      const finish = () => {
+        dialog.classList.remove('is-closing');
+        dialog.close();
+        document.documentElement.classList.remove('sl-menu-locked');
+        toggles().forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      };
+      if (reduceMotion()) finish();
+      else setTimeout(finish, CLOSE_MS);
+    };
+
+    const selectTab = (tab, focus) => {
+      const tabs = [...tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]')];
+      tabs.forEach((t) => {
+        const selected = t === tab;
+        t.setAttribute('aria-selected', String(selected));
+        t.tabIndex = selected ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !selected;
+      });
+      if (focus) tab.focus();
+    };
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-sl-menu-open]')) return open();
+      if (e.target.closest('[data-sl-menu-close]')) return close();
+      const tab = e.target.closest('[data-sl-menu-tab]');
+      if (tab) return selectTab(tab, false);
+      // Click on the dimmed backdrop (outside the panel) closes the menu.
+      const dialog = getDialog();
+      if (dialog && e.target === dialog) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const tab = e.target.closest && e.target.closest('[data-sl-menu-tab]');
+      if (tab && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        const tabs = [...tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]')];
+        const i = tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : -1);
+        selectTab(tabs[(i + tabs.length) % tabs.length], true);
+      }
+    });
+
+    // Esc: animate the close instead of the dialog's instant default.
+    document.addEventListener('cancel', (e) => {
+      if (e.target === getDialog()) {
+        e.preventDefault();
+        close();
+      }
+    }, true);
+
+    // Close after following an in-page (#) link so the target is visible.
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('.sl-menu a[href]');
+      if (link && link.getAttribute('href').includes('#')) close();
+    });
+  })();
+</script>

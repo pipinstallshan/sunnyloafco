@@ -155,7 +155,14 @@
       "color2": "#F3D89A",
       "color3": "#E5B33A",
       "color4": "#FFFBF3"
-    }
+    },
+    "sl_menu_heading": "Shop by category",
+    "sl_menu_show_counts": true,
+    "sl_menu_show_cards": true,
+    "sl_menu_highlight_label": "Loaf of the week",
+    "sl_menu_highlight_link": "shopify://products/sunny-lounge-raised-cat-sofa-bed",
+    "sl_menu_help_label": "Help",
+    "sl_menu_note": "Free US shipping on orders over $49"
   },
   "presets": {
     "Default": {

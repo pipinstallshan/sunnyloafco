@@ -86,8 +86,12 @@
     content_for 'block', type: '_header-menu', id: 'header-menu'
   endcapture
 
+  # Sunny Loaf: our own menu drawer replaces the theme's mobile drawer and shows
+  # on every screen size. The wrapper keeps the ref header.js requires.
   capture drawer_menu
-    content_for 'block', type: '_header-menu', id: 'header-menu', variant: 'mobile'
+    echo '<div class="sl-menu-trigger" ref="headerDrawerContainer">'
+    render 'sl-menu-drawer'
+    echo '</div>'
   endcapture
 
   capture navigation_bar

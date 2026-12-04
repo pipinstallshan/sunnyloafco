@@ -132,6 +132,69 @@
         "label": "Upsell products",
         "info": "Leave empty to hide the upsell.",
         "limit": 4
+      },
+      {
+        "type": "header",
+        "content": "Menu drawer"
+      },
+      {
+        "type": "paragraph",
+        "content": "The \"Menu\" button in the header opens a side panel with your categories, a highlighted link and collection photos."
+      },
+      {
+        "type": "text",
+        "id": "sl_menu_heading",
+        "label": "Category heading",
+        "default": "Shop by category"
+      },
+      {
+        "type": "collection_list",
+        "id": "sl_menu_collections",
+        "label": "Categories",
+        "info": "Leave empty to list every collection.",
+        "limit": 12
+      },
+      {
+        "type": "checkbox",
+        "id": "sl_menu_show_counts",
+        "label": "Show product counts",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "sl_menu_show_cards",
+        "label": "Show collection photos",
+        "info": "Uses each collection’s image, or its first product’s image.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "sl_menu_highlight_label",
+        "label": "Highlighted link text",
+        "default": "Loaf of the week"
+      },
+      {
+        "type": "url",
+        "id": "sl_menu_highlight_link",
+        "label": "Highlighted link"
+      },
+      {
+        "type": "text",
+        "id": "sl_menu_help_label",
+        "label": "Second tab name",
+        "default": "Help"
+      },
+      {
+        "type": "link_list",
+        "id": "sl_menu_help_menu",
+        "label": "Second tab menu",
+        "info": "Defaults to your footer menu."
+      },
+      {
+        "type": "text",
+        "id": "sl_menu_note",
+        "label": "Note under the menu",
+        "default": "Free US shipping on orders over $49"
       }
     ]
   },
