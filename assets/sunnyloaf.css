@@ -3564,7 +3564,7 @@ product-recommendations .text-block h2 {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.7;
+  color: rgb(var(--sl-charcoal-rgb) / 0.7);
 }
 
 /* Product results as compact rows (thumbnail, name, price) instead of big cards. */
@@ -3751,6 +3751,8 @@ product-recommendations .text-block h2 {
 
 /* "Clear" next to Recently viewed: same soft pill, not shouty caps. */
 .search-modal .predictive-search-results__clear {
+  width: auto;
+  min-width: max-content;
   height: 26px;
   padding: 0 11px;
   border-radius: 100px;
