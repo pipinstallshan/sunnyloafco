@@ -2080,8 +2080,11 @@ a.sl-contact__method:hover {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin: 0;
-  padding: 8px 8px 8px 0;
+  justify-content: center;
+  /* Equal padding keeps the lines centred in the focus ring; the negative
+     margin keeps the icon lined up with the page edge. */
+  margin: 0 0 0 -9px;
+  padding: 9px;
   border: 0;
   background: none;
   color: inherit;
