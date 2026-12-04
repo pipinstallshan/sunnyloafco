@@ -2509,3 +2509,9 @@ html.sl-menu-locked {
     transition: none;
   }
 }
+
+/* Header: no inline links; navigation lives in the Sunny Loaf menu drawer.
+   (Kept in the DOM because header.js requires the headerMenu ref.) */
+#header-component .header-menu {
+  display: none !important;
+}
