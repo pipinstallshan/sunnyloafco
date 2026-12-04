@@ -338,8 +338,8 @@
         "gap": 24,
         "background_color": "#2A231C",
         "divider_thickness": 1,
-        "padding-block-start": 12,
-        "padding-block-end": 16
+        "padding-block-start": 16,
+        "padding-block-end": 28
       }
     },
     "waves": {
@@ -355,8 +355,8 @@
       "settings": {
         "background_color": "#2A231C",
         "icon_height": 26,
-        "padding_top": 8,
-        "padding_bottom": 28
+        "padding_top": 4,
+        "padding_bottom": 24
       }
     }
   },
