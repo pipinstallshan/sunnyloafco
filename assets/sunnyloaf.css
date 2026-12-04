@@ -2154,7 +2154,7 @@ html.sl-menu-locked {
   inset: 0 auto 0 0;
   display: flex;
   flex-direction: column;
-  width: min(1000px, 100%);
+  width: min(620px, 100%);
   background: #f8f1e3;
   box-shadow: 12px 0 40px rgb(42 35 28 / 0.18);
   transform: translateX(-100%);
@@ -2169,8 +2169,8 @@ html.sl-menu-locked {
   display: grid;
   grid-template-columns: auto auto 1fr;
   align-items: center;
-  gap: clamp(20px, 3vw, 40px);
-  padding: 28px clamp(20px, 4vw, 48px) 20px;
+  gap: 20px;
+  padding: 24px 32px 16px;
 }
 
 .sl-menu__close {
@@ -2198,6 +2198,11 @@ html.sl-menu-locked {
   transform: rotate(90deg);
 }
 
+/* The panel takes focus on open (so the close button isn't ringed by default). */
+.sl-menu__panel:focus {
+  outline: none;
+}
+
 .sl-menu__logo {
   display: flex;
   align-items: center;
@@ -2215,8 +2220,8 @@ html.sl-menu-locked {
 
 .sl-menu__tabs {
   display: flex;
-  gap: clamp(20px, 4vw, 56px);
-  justify-self: center;
+  gap: 28px;
+  justify-self: end;
 }
 
 .sl-menu__tab {
@@ -2257,9 +2262,9 @@ html.sl-menu-locked {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: clamp(24px, 4vw, 64px);
-  padding: 0 clamp(20px, 4vw, 48px);
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 28px;
+  padding: 0 32px;
 }
 
 .sl-menu__main,
