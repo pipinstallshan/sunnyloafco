@@ -4,7 +4,7 @@
 {%- enddoc -%}
 {%- liquid
   assign bs = block.settings
-  assign p = closest.product
+  assign p = closest.product | default: product
   assign trail_collection = nil
   for c in p.collections
     if c.handle == 'frontpage' or c.handle == 'all'

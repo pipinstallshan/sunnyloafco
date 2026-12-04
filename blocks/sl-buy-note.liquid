@@ -4,14 +4,20 @@
 {%- enddoc -%}
 {%- liquid
   assign bs = block.settings
-  assign p = closest.product
+  assign p = closest.product | default: product
+  assign current_id = p.id | append: ''
+  assign id_1 = bs.product_1.id | append: ''
+  assign id_2 = bs.product_2.id | append: ''
+  assign id_3 = bs.product_3.id | append: ''
   assign note = blank
-  if bs.product_1 != blank and bs.product_1.id == p.id
-    assign note = bs.note_1
-  elsif bs.product_2 != blank and bs.product_2.id == p.id
-    assign note = bs.note_2
-  elsif bs.product_3 != blank and bs.product_3.id == p.id
-    assign note = bs.note_3
+  if current_id != ''
+    if id_1 == current_id
+      assign note = bs.note_1
+    elsif id_2 == current_id
+      assign note = bs.note_2
+    elsif id_3 == current_id
+      assign note = bs.note_3
+    endif
   endif
 -%}
 {%- if note != blank -%}
