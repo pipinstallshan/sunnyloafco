@@ -3754,7 +3754,7 @@ product-recommendations .text-block h2 {
   width: auto;
   min-width: max-content;
   height: 26px;
-  padding: 0 11px;
+  padding: 0 11px !important;
   border-radius: 100px;
   background: rgb(var(--sl-wheat-rgb) / 0.55);
   color: var(--sl-charcoal);
@@ -3763,7 +3763,7 @@ product-recommendations .text-block h2 {
   font-weight: 600;
   letter-spacing: 0.01em;
   text-transform: none;
-  opacity: 1;
+  opacity: 1 !important;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
