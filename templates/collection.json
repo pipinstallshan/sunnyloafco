@@ -288,8 +288,9 @@
       "settings": {
         "color_scheme": "accent",
         "heading": "",
-        "padding_top": 40,
-        "padding_bottom": 40
+        "padding_top": 16,
+        "padding_bottom": 64,
+        "style": "card"
       }
     }
   },

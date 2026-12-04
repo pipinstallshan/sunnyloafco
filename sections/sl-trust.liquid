@@ -8,14 +8,14 @@
     assign columns = 1
   endif
 -%}
-<section class="sl-section sl-scheme--{{ s.color_scheme }}" style="--sl-pad-top: {{ s.padding_top }}px; --sl-pad-bottom: {{ s.padding_bottom }}px;" {{ section.shopify_attributes }}>
+<section class="sl-section sl-trust {% if s.style == 'card' %}sl-trust--card{% else %}sl-scheme--{{ s.color_scheme }}{% endif %}" style="--sl-pad-top: {{ s.padding_top }}px; --sl-pad-bottom: {{ s.padding_bottom }}px;" {{ section.shopify_attributes }}>
   <div class="sl-container">
     {%- if s.heading != blank -%}
       <div class="sl-section-head sl-section-head--center">
         <h2 class="sl-heading">{{ s.heading }}</h2>
       </div>
     {%- endif -%}
-    <ul class="sl-trust__list sl-trust--compact" style="--sl-columns: {{ columns }};">
+    <ul class="sl-trust__list sl-trust--compact{% if s.style == 'card' %} sl-scheme--{{ s.color_scheme }}{% endif %}" style="--sl-columns: {{ columns }};">
       {%- for block in section.blocks -%}
         <li class="sl-trust__item" {{ block.shopify_attributes }}>
           {%- if block.settings.icon != 'none' -%}
@@ -49,6 +49,16 @@
         { "value": "dark", "label": "Dark (Charcoal)" }
       ],
       "default": "accent"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "band", "label": "Full-width band" },
+        { "value": "card", "label": "Rounded card" }
+      ],
+      "default": "band"
     },
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "range", "id": "padding_top", "label": "Top padding", "min": 16, "max": 120, "step": 4, "unit": "px", "default": 40 },

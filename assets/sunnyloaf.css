@@ -3297,3 +3297,78 @@ product-recommendations .section-resource-list > div:first-child {
 .jdgm-horizon-widget .jm-star-rating__font-icon {
   color: var(--sl-butter) !important;
 }
+
+/* ---------- Trust strip: rounded card style ---------- */
+.sl-trust--card .sl-trust__list {
+  gap: 0;
+  padding: 8px;
+  border-radius: var(--sl-radius-lg);
+}
+
+.sl-trust--card .sl-trust__item {
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  --sl-icon-size: 22px;
+}
+
+.sl-trust--card .sl-trust__item > .sl-icon {
+  flex: none;
+  box-sizing: content-box;
+  width: 22px;
+  height: 22px;
+  padding: 11px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.6);
+}
+
+.sl-trust--card .sl-trust__title {
+  font-size: 0.9375rem;
+}
+
+.sl-trust--card .sl-trust__text {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+/* Desktop: four columns with thin dividers. */
+@media screen and (min-width: 990px) {
+  .sl-trust--card .sl-trust__item + .sl-trust__item {
+    border-left: 1px solid rgb(var(--sl-crust-rgb) / 0.14);
+  }
+}
+
+/* Tablet: 2 x 2. */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .sl-trust--card .sl-trust__item:nth-child(even) {
+    border-left: 1px solid rgb(var(--sl-crust-rgb) / 0.14);
+  }
+
+  .sl-trust--card .sl-trust__item:nth-child(n + 3) {
+    border-top: 1px solid rgb(var(--sl-crust-rgb) / 0.14);
+  }
+}
+
+/* Phones: one tidy list, icon on the left. */
+@media screen and (max-width: 749px) {
+  .sl-trust--card .sl-trust__list {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 4px 4px;
+  }
+
+  .sl-trust--card.sl-section .sl-trust__item,
+  .sl-trust--card .sl-trust--compact .sl-trust__item {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    padding: 14px 16px;
+  }
+
+  .sl-trust--card .sl-trust__item + .sl-trust__item {
+    border-top: 1px solid rgb(var(--sl-crust-rgb) / 0.14);
+  }
+
+  .sl-trust--card .sl-trust__item > .sl-icon {
+    padding: 9px;
+  }
+}
