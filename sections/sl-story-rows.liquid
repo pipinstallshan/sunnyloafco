@@ -22,6 +22,16 @@
 -%}
 {%- if rows != '' or request.design_mode -%}
 <section class="sl-section sl-story sl-scheme--{{ s.color_scheme }}" style="--sl-pad-top: {{ s.padding_top }}px; --sl-pad-bottom: {{ s.padding_bottom }}px;" {{ section.shopify_attributes }}>
+  {%- if s.show_divider -%}
+    <div class="sl-container">
+      <div class="sl-story__divider" role="separator">
+        <span class="sl-story__divider-badge">
+          {%- render 'sl-icon', name: 'sun' -%}
+          {%- if s.divider_label != blank -%}<span>{{ s.divider_label }}</span>{%- endif -%}
+        </span>
+      </div>
+    </div>
+  {%- endif -%}
   <div class="sl-container sl-story__list">
     {%- assign shown = 0 -%}
     {%- for block in section.blocks -%}
@@ -132,6 +142,8 @@
       ],
       "default": "left"
     },
+    { "type": "checkbox", "id": "show_divider", "label": "Show divider above the rows", "default": true },
+    { "type": "text", "id": "divider_label", "label": "Divider label", "default": "A closer look" },
     { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
   ],

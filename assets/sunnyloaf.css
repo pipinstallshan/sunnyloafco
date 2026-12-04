@@ -3771,3 +3771,46 @@ product-recommendations .text-block h2 {
   background: var(--sl-wheat);
   color: var(--sl-crust);
 }
+
+/* Divider between the main product area and the story rows. */
+.sl-story__divider {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+.sl-story__divider::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--sl-crust-rgb) / 0.25) 15%,
+    rgb(var(--sl-crust-rgb) / 0.25) 85%,
+    transparent
+  );
+}
+
+.sl-story__divider-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px 8px 14px;
+  border: 1px solid rgb(var(--sl-crust-rgb) / 0.2);
+  border-radius: 100px;
+  background: var(--color-background, var(--sl-warm-white));
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  --sl-icon-size: 18px;
+}
+
+.sl-story__divider-badge .sl-icon {
+  color: var(--sl-butter);
+}
