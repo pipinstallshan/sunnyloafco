@@ -30,7 +30,11 @@
       {%- liquid
         assign b = block.settings
         assign img = b.image
-        if img == blank and product != blank
+        assign theme_img = blank
+        if img == blank and b.theme_image != blank
+          assign theme_img = b.theme_image | asset_url
+        endif
+        if img == blank and theme_img == blank and product != blank
           assign idx = b.product_image_number | minus: 1
           assign img = product.images[idx]
           if img == blank
@@ -45,7 +49,9 @@
       -%}
       <div class="sl-story__row{% if flip == 1 %} sl-story__row--flip{% endif %}" data-sl-reveal {{ block.shopify_attributes }}>
         <div class="sl-story__media">
-          {%- if img != blank -%}
+          {%- if theme_img != blank -%}
+            <img src="{{ theme_img }}" alt="{{ b.heading | strip_html | escape }}" width="1400" height="1400" loading="lazy">
+          {%- elsif img != blank -%}
             {%- assign img_alt = img.alt | default: b.heading | strip_html | escape -%}
             {{ img | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 990px) 560px, 92vw', alt: img_alt }}
           {%- else -%}
@@ -141,6 +147,12 @@
           "info": "Leave empty to show on every product page."
         },
         { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "text",
+          "id": "theme_image",
+          "label": "Or: image file in the theme",
+          "info": "File name from the theme's assets folder, e.g. sl-story-tree-1.jpg. Used when no image is picked above."
+        },
         {
           "type": "range",
           "id": "product_image_number",
