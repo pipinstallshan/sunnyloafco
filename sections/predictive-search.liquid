@@ -65,9 +65,29 @@
         {%- if search_results_count > 0 -%}
           {% if predictive_search.resources.products.size > 0 %}
             {%- liquid
-              assign title = 'content.search_results_resource_products' | t
+              comment
+                Sunny Loaf: only list products that contain every search word;
+                if none do, say so and offer the rest as suggestions.
+              endcomment
+              assign sl_hits = 0
+              for p in predictive_search.resources.products
+                capture hit
+                  render 'sl-search-match', product: p, terms: predictive_search.terms
+                endcapture
+                if hit == '1'
+                  assign sl_hits = sl_hits | plus: 1
+                endif
+              endfor
               assign products = predictive_search.resources.products
-              render 'predictive-search-products-list', title: title, products: products
+              if sl_hits > 0
+                assign title = 'content.search_results_resource_products' | t
+                render 'predictive-search-products-list', title: title, products: products, match_terms: predictive_search.terms
+              else
+                echo '<p class="predictive-search-results__no-results sl-search-nomatch">No matches for &ldquo;'
+                echo predictive_search.terms | escape
+                echo '&rdquo;. You might like:</p>'
+                render 'predictive-search-products-list', title: 'You might like', products: products
+              endif
             -%}
           {% endif %}
 
