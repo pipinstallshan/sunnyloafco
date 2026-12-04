@@ -113,12 +113,13 @@
           {%- if hero_img != blank -%}
             {{
               hero_img
-              | image_url: width: 1400
+              | image_url: width: 840
               | image_tag:
                 loading: 'eager',
                 fetchpriority: 'high',
-                sizes: '(min-width: 900px) 48vw, 100vw',
-                widths: '500, 750, 1000, 1400',
+                preload: true,
+                sizes: '(min-width: 900px) 420px, (min-width: 750px) 320px, 260px',
+                widths: '260, 320, 420, 520, 640, 840',
                 alt: hero_alt
             }}
           {%- else -%}
