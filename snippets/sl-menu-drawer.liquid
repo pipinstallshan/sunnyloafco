@@ -101,9 +101,6 @@
           </div>
         {%- endif -%}
 
-        {%- if settings.sl_menu_note != blank -%}
-          <p class="sl-menu__note">{%- render 'sl-icon', name: 'shipping' -%}{{ settings.sl_menu_note }}</p>
-        {%- endif -%}
       </div>
 
       {%- if settings.sl_menu_show_cards -%}
@@ -125,6 +122,10 @@
         </ul>
       {%- endif -%}
     </div>
+
+    {%- if settings.sl_menu_note != blank -%}
+      <p class="sl-menu__note">{%- render 'sl-icon', name: 'shipping' -%}{{ settings.sl_menu_note }}</p>
+    {%- endif -%}
   </div>
 </dialog>
 

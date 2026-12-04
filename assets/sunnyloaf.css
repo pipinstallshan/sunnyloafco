@@ -2357,11 +2357,15 @@ html.sl-menu-locked {
   transform: rotate(90deg);
 }
 
+/* Pinned to the bottom of the panel. */
 .sl-menu__note {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 40px 0 0;
+  margin: 0;
+  padding: 16px 32px;
+  border-top: 1px solid rgb(42 35 28 / 0.1);
   font-size: 0.8125rem;
   color: rgb(42 35 28 / 0.7);
 }
@@ -2477,7 +2481,7 @@ html.sl-menu-locked {
   }
 
   .sl-menu__note {
-    margin-top: 28px;
+    padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
   }
 
   .sl-menu__cards {
