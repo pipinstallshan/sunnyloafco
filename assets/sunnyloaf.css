@@ -4042,3 +4042,9 @@ sticky-add-to-cart .sticky-add-to-cart__button:not([disabled]):hover {
     transition: none;
   }
 }
+
+/* "Shop by spot" cards line up from the left, under the left-aligned heading. */
+.sl-bento,
+.sl-bento[class*='sl-bento--count-'] {
+  justify-content: start;
+}
