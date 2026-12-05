@@ -12,23 +12,42 @@
     "main": {
       "type": "product-information",
       "blocks": {
+        "disclosures": {
+          "type": "disclosures",
+          "settings": {
+            "heading": "Disclosures",
+            "heading_preset": "h4",
+            "open_by_default": false,
+            "icon": "caret",
+            "disclosure_heading_preset": "h5",
+            "text_color": "",
+            "dividers": true,
+            "divider_color": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
         "media-gallery": {
           "type": "_product-media-gallery",
           "static": true,
           "settings": {
-            "media_presentation": "grid",
+            "media_presentation": "carousel",
             "media_columns": "two",
             "image_gap": 4,
             "large_first_image": false,
-            "icons_style": "arrow",
-            "slideshow_controls_style": "counter",
+            "icons_style": "chevron",
+            "slideshow_controls_style": "thumbnails",
             "slideshow_mobile_controls_style": "dots",
-            "thumbnail_position": "right",
-            "thumbnail_width": 44,
-            "aspect_ratio": "adapt",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 64,
+            "thumbnail_radius": 10,
+            "aspect_ratio": "1",
             "constrain_to_viewport": true,
-            "media_fit": "contain",
-            "media_radius": 0,
+            "media_fit": "cover",
+            "media_radius": 18,
             "extend_media": false,
             "zoom": true,
             "video_loop": false,
@@ -53,11 +72,13 @@
             "gap": 28,
             "sticky_details_desktop": true,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 24,
             "padding-block-end": 24,
@@ -84,6 +105,7 @@
                 "height": "fit",
                 "custom_height": 100,
                 "background_media": "none",
+                "background_color": "",
                 "video_position": "cover",
                 "background_image_position": "cover",
                 "toggle_overlay": false,
@@ -93,6 +115,7 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 0,
                 "link": "",
                 "open_in_new_tab": false,
@@ -118,6 +141,7 @@
                     "letter_spacing": "normal",
                     "case": "none",
                     "wrap": "pretty",
+                    "text_color": "",
                     "background": false,
                     "background_color": "#00000026",
                     "corner_radius": 0,
@@ -128,12 +152,21 @@
                   },
                   "blocks": {}
                 },
+                "sl_rating_1": {
+                  "type": "sl-rating",
+                  "settings": {
+                    "show_manual_fallback": true,
+                    "padding-block-start": 4,
+                    "padding-block-end": 0
+                  },
+                  "blocks": {}
+                },
                 "price_tVjtKg": {
                   "type": "price",
                   "settings": {
                     "show_sale_price_first": true,
                     "show_installments": true,
-                    "show_tax_info": true,
+                    "show_tax_info": false,
                     "type_preset": "paragraph",
                     "width": "100%",
                     "alignment": "left",
@@ -142,17 +175,45 @@
                     "line_height": "normal",
                     "letter_spacing": "normal",
                     "case": "none",
+                    "text_color": "",
                     "padding-block-start": 4,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
                   },
                   "blocks": {}
+                },
+                "sl_delivery_1": {
+                  "type": "sl-delivery",
+                  "settings": {
+                    "shipping_text": "Free US shipping on orders over $49",
+                    "show_window": true,
+                    "window_prefix": "Arrives about",
+                    "processing_min": 1,
+                    "processing_max": 3,
+                    "transit_min": 5,
+                    "transit_max": 10,
+                    "padding-block-start": 4,
+                    "padding-block-end": 0
+                  },
+                  "blocks": {}
+                },
+                "sl_breadcrumb_1": {
+                  "type": "sl-breadcrumb",
+                  "settings": {
+                    "catalog_label": "Catalog",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
+                "sl_breadcrumb_1",
                 "text_xpVMaM",
-                "price_tVjtKg"
+                "sl_rating_1",
+                "price_tVjtKg",
+                "sl_delivery_1"
               ]
             },
             "divider_VJhene": {
@@ -173,6 +234,15 @@
               "settings": {
                 "variant_style": "buttons",
                 "show_swatches": false,
+                "option_label_text_color": "",
+                "variant_style_class": "default",
+                "custom_variant_background": "{{ settings.color_palette.background }}",
+                "custom_variant_text": "{{ settings.color_palette.foreground }}",
+                "custom_variant_border": "{{ settings.color_palette.foreground }}",
+                "selected_variant_style_class": "default",
+                "custom_selected_variant_background": "{{ settings.color_palette.foreground }}",
+                "custom_selected_variant_text": "{{ settings.color_palette.background }}",
+                "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
                 "alignment": "left",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
@@ -181,12 +251,42 @@
               },
               "blocks": {}
             },
+            "sl_specs_1": {
+              "type": "sl-spec-strip",
+              "settings": {
+                "heading": "Dimensions",
+                "label_width": "Width",
+                "label_height": "Height",
+                "label_length": "Length",
+                "label_capacity": "Holds up to",
+                "label_material": "Material",
+                "padding-block-start": 4,
+                "padding-block-end": 4
+              },
+              "blocks": {}
+            },
             "buy_buttons_eYQEYi": {
               "type": "buy-buttons",
               "settings": {
                 "stacking": true,
+                "text_color": "",
                 "show_pickup_availability": false,
+                "show_physical_stores": true,
                 "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -196,14 +296,24 @@
                 "quantity": {
                   "type": "quantity",
                   "static": true,
-                  "settings": {},
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
                   "blocks": {}
                 },
                 "add-to-cart": {
                   "type": "add-to-cart",
                   "static": true,
                   "settings": {
-                    "style_class": "button"
+                    "style_class": "button",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}"
                   },
                   "blocks": {}
                 },
@@ -216,28 +326,51 @@
               },
               "block_order": []
             },
-            "text_aEtTtq": {
-              "type": "text",
-              "name": "t:names.product_description",
+            "sl_badges_1": {
+              "type": "sl-trust-badges",
               "settings": {
-                "text": "{{ closest.product.description }}",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
+                "columns": 2,
+                "icon_1": "shipping",
+                "badge_1": "Ships from the US with tracking",
+                "icon_2": "returns",
+                "badge_2": "30-day returns",
+                "icon_3": "secure",
+                "badge_3": "Secure checkout",
+                "icon_4": "support",
+                "badge_4": "Friendly email support",
+                "padding-block-start": 8,
+                "padding-block-end": 0
+              },
+              "blocks": {}
+            },
+            "sl_tabs_1": {
+              "type": "sl-product-tabs",
+              "settings": {
+                "open_first": true,
+                "features_use_description": true,
+                "features_title": "Features",
+                "features": "<ul><li>Honest materials, described as they really are</li><li>Sized for real homes and real cats</li><li>Chosen to look good in the room</li></ul>",
+                "details_title": "Details & care",
+                "details": "<p>Wipe clean with a damp cloth. Check weight limits before use and supervise the first few visits. Edit this with care instructions for this product.</p>",
+                "shipping_title": "Shipping & returns",
+                "shipping": "<p>Ships from the US with tracking. Please allow 1&ndash;3 business days to process and typically 5&ndash;10 business days for delivery. 30-day returns in original condition. Edit this to match your real policies.</p>",
+                "padding-block-start": 8,
+                "padding-block-end": 0
+              },
+              "blocks": {}
+            },
+            "sl_buy_note_1": {
+              "type": "sl-buy-note",
+              "settings": {
+                "heading": "Before you buy",
+                "product_1": "sunny-climb-cactus-cat-tree-floor-to-ceiling",
+                "note_1": "<p>Measure from floor to ceiling first. This tree fits rooms 225–255 cm high (about 7.4–8.4 ft).</p>",
+                "product_2": "sunny-lounge-raised-cat-sofa-bed",
+                "note_2": "<p>It's about 54.5 x 44 x 27 cm. Measure the spot you have in mind before you order.</p>",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "product_3": "sunny-kick-crinkle-fish-kicker-toys-3-pack",
+                "note_3": "<p>Each fish is about 25 × 10 cm. They're filled with catnip and crinkle paper, so tidy them away after play and replace any that get torn.</p>"
               },
               "blocks": {}
             }
@@ -246,17 +379,12 @@
             "group_icgrde",
             "divider_VJhene",
             "variant_picker_R3rGDr",
+            "sl_specs_1",
+            "sl_buy_note_1",
             "buy_buttons_eYQEYi",
-            "text_aEtTtq"
+            "sl_badges_1",
+            "sl_tabs_1"
           ]
-        },
-        "disclosures": {
-          "type": "disclosures",
-          "settings": {
-            "padding-block-start": 0,
-            "padding-block-end": 0
-          },
-          "blocks": {}
         }
       },
       "block_order": [
@@ -265,11 +393,24 @@
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
-        "equal_columns": false,
+        "equal_columns": true,
         "limit_details_width": false,
         "gap": 48,
+        "enable_sticky_add_to_cart": true,
+        "background_color": "",
         "padding-block-start": 0,
         "padding-block-end": 0
+      }
+    },
+    "sl_reviews": {
+      "type": "sl-reviews",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "light",
+        "eyebrow": "Reviews",
+        "heading": "Customer reviews",
+        "padding_top": 56,
+        "padding_bottom": 56
       }
     },
     "product_recommendations_qggXJq": {
@@ -279,7 +420,7 @@
           "type": "text",
           "name": "t:names.header",
           "settings": {
-            "text": "<h2>You may also like </h2>",
+            "text": "<h2>You may also like</h2>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -290,6 +431,7 @@
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
+            "text_color": "",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -306,9 +448,11 @@
           "static": true,
           "settings": {
             "product_card_gap": 8,
+            "background_color": "",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 8,
@@ -320,11 +464,12 @@
               "type": "_product-card-gallery",
               "name": "t:names.product_card_media",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "portrait",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
-                "border_radius": 0,
+                "border_color": "",
+                "border_radius": 16,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -340,12 +485,13 @@
                 "max_width": "normal",
                 "alignment": "left",
                 "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
+                "font": "var(--font-heading--family)",
+                "font_size": "1.125rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -370,6 +516,7 @@
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
+                "text_color": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -403,13 +550,191 @@
         "icons_shape": "none",
         "section_width": "page-width",
         "gap": 28,
+        "background_color": "",
         "padding-block-start": 48,
         "padding-block-end": 48
+      }
+    },
+    "sl_recently_viewed": {
+      "type": "sl-recently-viewed",
+      "settings": {
+        "color_scheme": "light",
+        "heading": "Recently loafed on",
+        "max_products": 4,
+        "padding_top": 48,
+        "padding_bottom": 56
+      },
+      "disabled": true
+    },
+    "17956285994f09856d": {
+      "type": "_blocks",
+      "blocks": {
+        "judge_me_reviews_review_widget_x3GtWr": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_x3GtWr"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "1796416665eaa6de99": {
+      "type": "_blocks",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "sl_story": {
+      "type": "sl-story-rows",
+      "blocks": {
+        "tree_1": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-climb-cactus-cat-tree-floor-to-ceiling",
+            "product_image_number": 3,
+            "heading": "Somewhere to climb that isn't your bookshelf.",
+            "emoji": "🌵",
+            "text": "<p>Sisal posts for scratching, perches to stop on, and a hammock near the top. Indoor cats get a whole climbing spot from the floor up to the ceiling.</p>",
+            "theme_image": "sl-story-tree-1.jpg"
+          }
+        },
+        "tree_2": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-climb-cactus-cat-tree-floor-to-ceiling",
+            "product_image_number": 2,
+            "heading": "Fits your ceiling, snug and steady.",
+            "emoji": "📏",
+            "text": "<p>The pole adjusts from 225 to 255 cm (about 7.4–8.4 ft) and presses up against the ceiling. Measure your room first and it'll sit snug in the space you have.</p>",
+            "theme_image": "sl-story-tree-2.jpg"
+          }
+        },
+        "sofa_1": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-lounge-raised-cat-sofa-bed",
+            "product_image_number": 7,
+            "heading": "A little lift off the cold floor.",
+            "emoji": "☀️",
+            "text": "<p>Wooden legs raise it just enough to keep naps off the floor, and the shaggy top is soft enough to knead for ages. Put it by a window and see how fast it gets claimed.</p>",
+            "theme_image": "sl-story-sofa-1.jpg"
+          }
+        },
+        "sofa_2": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-lounge-raised-cat-sofa-bed",
+            "product_image_number": 5,
+            "heading": "Easy to keep fresh.",
+            "emoji": "🧺",
+            "text": "<p>The shaggy cover lifts off, so you can wash it whenever it needs it. The frame stays put and nothing needs taking apart.</p>",
+            "theme_image": "sl-story-sofa-2.jpg"
+          }
+        },
+        "fish_1": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-kick-crinkle-fish-kicker-toys-3-pack",
+            "product_image_number": 1,
+            "theme_image": "sl-story-fish-1.jpg",
+            "heading": "Grab, hug, kick, repeat.",
+            "emoji": "🐟",
+            "text": "<p>A plush fish long enough to wrap their paws around and give a proper bunny kick. The crinkle paper inside rustles with every pounce, and the catnip keeps them coming back for more.</p>"
+          }
+        },
+        "fish_2": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-kick-crinkle-fish-kicker-toys-3-pack",
+            "product_image_number": 2,
+            "theme_image": "sl-story-fish-2.jpg",
+            "heading": "One of each colour.",
+            "emoji": "🎨",
+            "text": "<p>Red, yellow and green, each about 25 × 10 cm. Leave one out and tuck two away, then swap them in when the first one stops being exciting.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "tree_1",
+        "tree_2",
+        "sofa_1",
+        "sofa_2",
+        "fish_1",
+        "fish_2"
+      ],
+      "settings": {
+        "color_scheme": "light",
+        "start_side": "left",
+        "padding_top": 56,
+        "padding_bottom": 56
       }
     }
   },
   "order": [
     "main",
-    "product_recommendations_qggXJq"
+    "sl_story",
+    "sl_reviews",
+    "product_recommendations_qggXJq",
+    "sl_recently_viewed",
+    "17956285994f09856d",
+    "1796416665eaa6de99"
   ]
 }

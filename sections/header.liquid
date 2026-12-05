@@ -82,12 +82,31 @@
     content_for 'block', type: '_header-logo', id: 'header-logo'
   endcapture
 
+  # Sunny Loaf: the theme menu stays in the DOM (header.js needs it) but is
+  # hidden in CSS; the header shows just Home and Catalog as text links.
   capture menu
     content_for 'block', type: '_header-menu', id: 'header-menu'
+    assign catalog_url = routes.all_products_collection_url
+    echo '<nav class="sl-header-links" aria-label="Primary">'
+    echo '<a href="' | append: routes.root_url | append: '"'
+    if request.page_type == 'index'
+      echo ' aria-current="page"'
+    endif
+    echo '>Home</a>'
+    echo '<a href="' | append: catalog_url | append: '"'
+    if request.path == catalog_url
+      echo ' aria-current="page"'
+    endif
+    echo '>Catalog</a>'
+    echo '</nav>'
   endcapture
 
+  # Sunny Loaf: our own menu drawer replaces the theme's mobile drawer and shows
+  # on every screen size. The wrapper keeps the ref header.js requires.
   capture drawer_menu
-    content_for 'block', type: '_header-menu', id: 'header-menu', variant: 'mobile'
+    echo '<div class="sl-menu-trigger" ref="headerDrawerContainer">'
+    render 'sl-menu-drawer'
+    echo '</div>'
   endcapture
 
   capture navigation_bar

@@ -1,0 +1,100 @@
+{%- comment -%}
+  Collection / catalog header: eyebrow, title, intro, product count and a row
+  of category chips (the current one highlighted). On the all-products page it
+  uses the "Catalog" title and intro from the settings; on a real collection it
+  uses that collection's own title and description.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign c = collection
+  assign is_all = false
+  if c.handle == 'all' or c == blank
+    assign is_all = true
+  endif
+
+  if is_all
+    assign eyebrow = s.all_eyebrow
+    assign title = s.all_title
+    assign intro = s.all_intro
+  else
+    assign eyebrow = s.eyebrow
+    assign title = c.title
+    assign intro = c.description | strip_html | strip
+    if intro == blank
+      assign intro = s.fallback_intro
+    endif
+  endif
+
+  if settings.sl_menu_collections != blank
+    assign chip_collections = settings.sl_menu_collections
+  else
+    assign chip_collections = collections
+  endif
+
+  assign count = c.products_count
+-%}
+
+<section class="sl-section sl-collection-hero" style="--sl-pad-top: {{ s.padding_top }}px; --sl-pad-bottom: {{ s.padding_bottom }}px;" {{ section.shopify_attributes }}>
+  <span class="sl-collection-hero__glow" aria-hidden="true"></span>
+  <div class="sl-container sl-collection-hero__inner">
+    {%- if eyebrow != blank -%}<p class="sl-eyebrow">{{ eyebrow }}</p>{%- endif -%}
+    <h1 class="sl-heading sl-collection-hero__title">{{ title }}</h1>
+    {%- if intro != blank -%}<p class="sl-subheading sl-collection-hero__intro">{{ intro }}</p>{%- endif -%}
+
+    {%- if s.show_count and count > 0 -%}
+      <p class="sl-collection-hero__count">
+        {{ count }} {% if count == 1 %}product{% else %}products{% endif %}
+      </p>
+    {%- endif -%}
+
+    {%- if s.show_chips -%}
+      <nav class="sl-collection-hero__chips" aria-label="Categories">
+        <a href="{{ routes.all_products_collection_url }}" class="sl-chip"{% if is_all %} aria-current="page"{% endif %}>All</a>
+        {%- for chip in chip_collections -%}
+          {%- if chip.handle == 'frontpage' or chip.handle == 'all' -%}{%- continue -%}{%- endif -%}
+          <a href="{{ chip.url }}" class="sl-chip"{% if chip.handle == c.handle %} aria-current="page"{% endif %}>{{ chip.title }}</a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection header",
+  "tag": "div",
+  "class": "sl-collection-hero-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "header", "content": "All products page" },
+    { "type": "text", "id": "all_eyebrow", "label": "Eyebrow", "default": "Catalog" },
+    { "type": "text", "id": "all_title", "label": "Title", "default": "Everything for sunny loafs" },
+    {
+      "type": "textarea",
+      "id": "all_intro",
+      "label": "Intro",
+      "default": "Trees to climb, beds to sink into, and perches by the window. Picked for cats who follow the sun."
+    },
+    { "type": "header", "content": "Other collections" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop by spot" },
+    {
+      "type": "textarea",
+      "id": "fallback_intro",
+      "label": "Intro when a collection has no description",
+      "default": "Cosy, sturdy pieces for cats who like a good spot."
+    },
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "show_count", "label": "Show product count", "default": true },
+    {
+      "type": "checkbox",
+      "id": "show_chips",
+      "label": "Show category buttons",
+      "info": "Uses the categories from Theme settings > Sunny Loaf > Menu drawer.",
+      "default": true
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 16, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 8, "max": 80, "step": 4, "unit": "px", "default": 28 }
+  ],
+  "presets": [{ "name": "Collection header", "category": "Sunny Loaf" }]
+}
+{% endschema %}
