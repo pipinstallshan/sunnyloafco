@@ -368,7 +368,9 @@
                 "product_2": "sunny-lounge-raised-cat-sofa-bed",
                 "note_2": "<p>It's about 54.5 x 44 x 27 cm. Measure the spot you have in mind before you order.</p>",
                 "padding-block-start": 0,
-                "padding-block-end": 0
+                "padding-block-end": 0,
+                "product_3": "sunny-kick-crinkle-fish-kicker-toys-3-pack",
+                "note_3": "<p>Each fish is about 25 × 10 cm. They're filled with catnip and crinkle paper, so tidy them away after play and replace any that get torn.</p>"
               },
               "blocks": {}
             }
@@ -686,13 +688,37 @@
             "text": "<p>The shaggy cover lifts off, so you can wash it whenever it needs it. The frame stays put and nothing needs taking apart.</p>",
             "theme_image": "sl-story-sofa-2.jpg"
           }
+        },
+        "fish_1": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-kick-crinkle-fish-kicker-toys-3-pack",
+            "product_image_number": 1,
+            "theme_image": "sl-story-fish-1.jpg",
+            "heading": "Grab, hug, kick, repeat.",
+            "emoji": "🐟",
+            "text": "<p>A plush fish long enough to wrap their paws around and give a proper bunny kick. The crinkle paper inside rustles with every pounce, and the catnip keeps them coming back for more.</p>"
+          }
+        },
+        "fish_2": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-kick-crinkle-fish-kicker-toys-3-pack",
+            "product_image_number": 2,
+            "theme_image": "sl-story-fish-2.jpg",
+            "heading": "One of each colour.",
+            "emoji": "🎨",
+            "text": "<p>Red, yellow and green, each about 25 × 10 cm. Leave one out and tuck two away, then swap them in when the first one stops being exciting.</p>"
+          }
         }
       },
       "block_order": [
         "tree_1",
         "tree_2",
         "sofa_1",
-        "sofa_2"
+        "sofa_2",
+        "fish_1",
+        "fish_2"
       ],
       "settings": {
         "color_scheme": "light",

@@ -17,7 +17,7 @@
         "eyebrow": "Sunny home goods for cats",
         "heading": "A warmer spot for the cat who loafs",
         "tagline": "Made for cats who loaf in the sun.",
-        "subhead": "A floor-to-ceiling cactus tree and a raised plush sofa bed, for cats who follow the sun around the house.",
+        "subhead": "A floor-to-ceiling cactus tree, a raised plush sofa bed and crinkly fish kickers, for cats who follow the sun around the house.",
         "button_label": "Shop cat trees",
         "button_link": "shopify://collections/cat-trees",
         "button_label_2": "Shop cat beds",
@@ -114,17 +114,29 @@
             "show_count": false,
             "link": ""
           }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "collection": "cat-toys",
+            "heading": "Cat toys",
+            "subtitle": "Crinkle, pounce and kick",
+            "show_count": false,
+            "link": "",
+            "theme_image": "sl-story-fish-2.jpg"
+          }
         }
       },
       "block_order": [
         "c1",
-        "c2"
+        "c2",
+        "c3"
       ],
       "settings": {
         "color_scheme": "light",
         "eyebrow": "Shop by spot",
         "heading": "Find their next favorite place",
-        "subhead": "Somewhere to climb, somewhere to loaf. Pick their spot."
+        "subhead": "Somewhere to climb, somewhere to loaf, something to kick. Pick their spot."
       }
     },
     "loaf_of_week": {
@@ -247,7 +259,7 @@
           "type": "qa",
           "settings": {
             "question": "Will it fit my space and my cat?",
-            "answer": "<p>Each product page lists its size. The cactus tree adjusts from 225 to 255 cm (about 7.4 to 8.4 ft), so measure your ceiling first. The sofa bed is about 54.5 x 44 x 27 cm. Not sure? Email us your measurements and we'll help.</p>",
+            "answer": "<p>Each product page lists its size. The cactus tree adjusts from 225 to 255 cm (about 7.4 to 8.4 ft), so measure your ceiling first. The sofa bed is about 54.5 x 44 x 27 cm, and each fish kicker is about 25 x 10 cm. Not sure? Email us your measurements and we'll help.</p>",
             "open": false
           }
         },
