@@ -710,6 +710,28 @@
             "emoji": "🎨",
             "text": "<p>Red, yellow and green, each about 25 × 10 cm. Leave one out and tuck two away, then swap them in when the first one stops being exciting.</p>"
           }
+        },
+        "mat_1": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-step-double-layer-honeycomb-litter-mat",
+            "product_image_number": 1,
+            "theme_image": "sl-story-mat-1.jpg",
+            "heading": "Litter stays by the box.",
+            "emoji": "🐾",
+            "text": "<p>Cats carry litter out between their toes. The honeycomb top catches it as they step off, so it ends up in the mat instead of down the hallway. The soft foam is easy on paws and won't slide about.</p>"
+          }
+        },
+        "mat_2": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-step-double-layer-honeycomb-litter-mat",
+            "product_image_number": 2,
+            "theme_image": "sl-story-mat-2.jpg",
+            "heading": "Fold it, pour it back.",
+            "emoji": "🧹",
+            "text": "<p>Litter falls through the holes and sits on the solid layer underneath. Fold the mat in half over the box and tip it back in. When it needs a proper clean, rinse it off and let it dry.</p>"
+          }
         }
       },
       "block_order": [
@@ -718,7 +740,9 @@
         "sofa_1",
         "sofa_2",
         "fish_1",
-        "fish_2"
+        "fish_2",
+        "mat_1",
+        "mat_2"
       ],
       "settings": {
         "color_scheme": "light",
