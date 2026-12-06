@@ -125,18 +125,30 @@
             "link": "",
             "theme_image": "sl-story-fish-2.jpg"
           }
+        },
+        "c4": {
+          "type": "card",
+          "settings": {
+            "collection": "cat-litter-cleaning",
+            "heading": "Litter corner",
+            "subtitle": "Keep litter by the box",
+            "show_count": false,
+            "link": "",
+            "theme_image": "sl-story-mat-1.jpg"
+          }
         }
       },
       "block_order": [
         "c1",
         "c2",
-        "c3"
+        "c3",
+        "c4"
       ],
       "settings": {
         "color_scheme": "light",
         "eyebrow": "Shop by spot",
         "heading": "Find their next favorite place",
-        "subhead": "Somewhere to climb, somewhere to loaf, something to kick. Pick their spot."
+        "subhead": "Somewhere to climb, somewhere to loaf, something to kick, and a tidier litter corner. Pick their spot."
       }
     },
     "loaf_of_week": {
