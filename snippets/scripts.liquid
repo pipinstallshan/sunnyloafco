@@ -318,3 +318,7 @@
     },
   };
 </script>
+
+{% render 'sl-variant-prices' %}
+{{ 'sl-color-swatches.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sl-instant-price.js' | asset_url }}" defer="defer"></script>
