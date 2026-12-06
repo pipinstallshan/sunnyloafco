@@ -370,7 +370,13 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "product_3": "sunny-kick-crinkle-fish-kicker-toys-3-pack",
-                "note_3": "<p>Each fish is about 25 × 10 cm. They're filled with catnip and crinkle paper, so tidy them away after play and replace any that get torn.</p>"
+                "note_3": "<p>Each fish is about 25 × 10 cm. They're filled with catnip and crinkle paper, so tidy them away after play and replace any that get torn.</p>",
+                "product_4": "sunny-step-double-layer-honeycomb-litter-mat",
+                "note_4": "<p>Measure the floor in front of the litter box and pick the size that covers where your cat steps out. The litter box and litter aren't included.</p>",
+                "product_5": "sunny-kick-catnip-cactus-toys-5-pack",
+                "note_5": "<p>The cacti range from about 9 to 16 cm. They're filled with catnip, not cotton, so put them away between games to keep the scent fresh.</p>",
+                "product_6": "sunny-kick-catnip-plush-mice-6-pack",
+                "note_6": "<p>Each mouse is about 11 cm long including the tail. Colours are mixed and can vary. Check the rope tails now and then and replace any mouse that's coming apart.</p>"
               },
               "blocks": {}
             }
@@ -732,6 +738,50 @@
             "emoji": "🧹",
             "text": "<p>Litter falls through the holes and sits on the solid layer underneath. Fold the mat in half over the box and tip it back in. When it needs a proper clean, rinse it off and let it dry.</p>"
           }
+        },
+        "cactus_1": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-kick-catnip-cactus-toys-5-pack",
+            "product_image_number": 2,
+            "theme_image": "sl-story-cactus-1.jpg",
+            "heading": "Hug it, kick it, nap on it.",
+            "emoji": "🌵",
+            "text": "<p>Each cactus is soft enough to hug and just the right size for a good bunny kick. They're filled with catnip instead of cotton, so the smell is what gets them going.</p>"
+          }
+        },
+        "cactus_2": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-kick-catnip-cactus-toys-5-pack",
+            "product_image_number": 3,
+            "theme_image": "sl-story-cactus-2.jpg",
+            "heading": "Five to choose from.",
+            "emoji": "🧡",
+            "text": "<p>Dark green, green, light green, orange and yellow, from about 9 to 16 cm. Line them up, toss one across the floor, or leave a couple out and save the rest for later.</p>"
+          }
+        },
+        "mice_1": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-kick-catnip-plush-mice-6-pack",
+            "product_image_number": 2,
+            "theme_image": "sl-story-mice-1.jpg",
+            "heading": "The classic chase.",
+            "emoji": "🐭",
+            "text": "<p>Small enough to bat across the floor and chase down the hall. The braided rope tail gives them something to grab, and the catnip inside keeps the game going.</p>"
+          }
+        },
+        "mice_2": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-kick-catnip-plush-mice-6-pack",
+            "product_image_number": 3,
+            "theme_image": "sl-story-mice-2.jpg",
+            "heading": "Six mice, mixed colours.",
+            "emoji": "🧺",
+            "text": "<p>Beige, grey, cream and blue, each about 11 cm with the tail. Keep a few in a basket and hand out a fresh one when the old favourite goes under the sofa.</p>"
+          }
         }
       },
       "block_order": [
@@ -742,7 +792,11 @@
         "fish_1",
         "fish_2",
         "mat_1",
-        "mat_2"
+        "mat_2",
+        "cactus_1",
+        "cactus_2",
+        "mice_1",
+        "mice_2"
       ],
       "settings": {
         "color_scheme": "light",

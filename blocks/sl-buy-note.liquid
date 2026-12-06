@@ -1,5 +1,5 @@
 {%- doc -%}
-  "Before you buy" note on the product page. Pick up to three products and
+  "Before you buy" note on the product page. Pick up to eight products and
   write a short note for each; the note only shows on that product's page.
 {%- enddoc -%}
 {%- liquid
@@ -7,18 +7,17 @@
   # Not closest.product: that would resolve to this block's own product settings.
   assign p = product
   assign current_id = p.id | append: ''
-  assign id_1 = bs.product_1.id | append: ''
-  assign id_2 = bs.product_2.id | append: ''
-  assign id_3 = bs.product_3.id | append: ''
   assign note = blank
   if current_id != ''
-    if id_1 == current_id
-      assign note = bs.note_1
-    elsif id_2 == current_id
-      assign note = bs.note_2
-    elsif id_3 == current_id
-      assign note = bs.note_3
-    endif
+    for i in (1..8)
+      assign pk = 'product_' | append: i
+      assign nk = 'note_' | append: i
+      assign pid = bs[pk].id | append: ''
+      if pid == current_id
+        assign note = bs[nk]
+        break
+      endif
+    endfor
   endif
 -%}
 {%- if note != blank -%}
@@ -44,6 +43,16 @@
     { "type": "richtext", "id": "note_2", "label": "Note for product 2" },
     { "type": "product", "id": "product_3", "label": "Product 3" },
     { "type": "richtext", "id": "note_3", "label": "Note for product 3" },
+    { "type": "product", "id": "product_4", "label": "Product 4" },
+    { "type": "richtext", "id": "note_4", "label": "Note for product 4" },
+    { "type": "product", "id": "product_5", "label": "Product 5" },
+    { "type": "richtext", "id": "note_5", "label": "Note for product 5" },
+    { "type": "product", "id": "product_6", "label": "Product 6" },
+    { "type": "richtext", "id": "note_6", "label": "Note for product 6" },
+    { "type": "product", "id": "product_7", "label": "Product 7" },
+    { "type": "richtext", "id": "note_7", "label": "Note for product 7" },
+    { "type": "product", "id": "product_8", "label": "Product 8" },
+    { "type": "richtext", "id": "note_8", "label": "Note for product 8" },
     { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 0 },
     { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 0 }
   ],
