@@ -95,19 +95,27 @@
   document.addEventListener('change', onChange, true);
 
   const observer = new MutationObserver(() => {
-    if (!expectedPrice) return;
-    document.querySelectorAll(PRICE_SEL).forEach((n) => {
-      if (n.textContent !== expectedPrice) n.textContent = expectedPrice;
-    });
-    if (expectedCompare) {
-      document.querySelectorAll(COMPARE_SEL).forEach((n) => {
-        if (n.textContent !== expectedCompare) n.textContent = expectedCompare;
+    if (expectedPrice) {
+      document.querySelectorAll(PRICE_SEL).forEach((n) => {
+        if (n.textContent !== expectedPrice) n.textContent = expectedPrice;
       });
+      if (expectedCompare) {
+        document.querySelectorAll(COMPARE_SEL).forEach((n) => {
+          if (n.textContent !== expectedCompare) n.textContent = expectedCompare;
+        });
+      }
     }
+    refreshLegends();
   });
 
+  function refreshLegends() {
+    document.querySelectorAll('variant-picker').forEach((picker) => {
+      updateColorLegend(picker, selectedOptions(picker));
+    });
+  }
+
   function watchPrices() {
-    document.querySelectorAll('product-price, .sticky-add-to-cart__price').forEach((el) => {
+    document.querySelectorAll('product-price, .sticky-add-to-cart__price, variant-picker').forEach((el) => {
       observer.observe(el, { subtree: true, childList: true, characterData: true });
     });
   }
