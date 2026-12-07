@@ -14,10 +14,10 @@
       "settings": {
         "color_scheme": "dark",
         "layout": "split",
-        "eyebrow": "Sunny home goods for cats",
-        "heading": "A warmer spot for the cat who loafs",
-        "tagline": "Made for cats who loaf in the sun.",
-        "subhead": "A floor-to-ceiling cactus tree, a raised plush sofa bed and crinkly fish kickers, for cats who follow the sun around the house.",
+        "eyebrow": "",
+        "heading": "A better spot to climb and nap",
+        "tagline": "",
+        "subhead": "Floor-to-ceiling cactus cat trees, a raised plush sofa, and toys for everyday play.",
         "button_label": "Shop cat trees",
         "button_link": "shopify://collections/cat-trees",
         "button_label_2": "Shop cat beds",
@@ -29,7 +29,7 @@
         "feature_3": "Tracking on every order",
         "feature_3_icon": "paw",
         "product": "sunny-climb-cactus-cat-tree-floor-to-ceiling",
-        "product_image": 3, "theme_image": "sl-hero-tree-loaf.jpg", "theme_image_alt": "A grey and white cat loafing on a platform of a green cactus cat tree in warm window light",
+        "product_image": 3, "theme_image": "sl-hero-tree-loaf.jpg", "theme_image_alt": "A grey and white cat sitting on a platform of a green cactus cat tree in warm window light",
         "overlay_opacity": 40,
         "show_glow": true,
         "focal_x": 70,
@@ -50,7 +50,7 @@
           "settings": {
             "icon": "sun",
             "title": "Room to climb",
-            "text": "The cactus tree runs floor to ceiling, adjusting from 225 to 255 cm, with a hammock and condo on the way up."
+            "text": "Cactus-style posts with hammocks and platforms. Some models include a condo and a ramp. Each product page lists the height range, so measure your ceiling first."
           }
         },
         "b2": {
@@ -73,7 +73,7 @@
           "type": "benefit",
           "settings": {
             "icon": "window",
-            "title": "Easy to say yes",
+            "title": "Shipping and returns",
             "text": "Free US shipping over $49, tracking on every order, and 30-day returns."
           }
         }
@@ -86,9 +86,9 @@
       ],
       "settings": {
         "color_scheme": "light",
-        "eyebrow": "Why cats love it",
-        "heading": "Built around the way cats actually live",
-        "subhead": "Sunny windows, soft landings, and a spot that is unmistakably theirs.",
+        "eyebrow": "",
+        "heading": "What you’ll find here",
+        "subhead": "Trees that reach the ceiling, a sofa off the floor, and toys you can toss in with an order.",
         "center_heading": true
       }
     },
@@ -100,7 +100,7 @@
           "settings": {
             "collection": "cat-trees",
             "heading": "Cat trees",
-            "subtitle": "Climb up to the sunniest spot",
+            "subtitle": "Floor-to-ceiling cactus trees",
             "show_count": false,
             "link": ""
           }
@@ -110,7 +110,7 @@
           "settings": {
             "collection": "cat-beds-comfort",
             "heading": "Cat beds",
-            "subtitle": "Soft landings for serious loafs",
+            "subtitle": "Raised sofas and soft beds",
             "show_count": false,
             "link": ""
           }
@@ -120,7 +120,7 @@
           "settings": {
             "collection": "cat-toys",
             "heading": "Cat toys",
-            "subtitle": "Crinkle, pounce and kick",
+            "subtitle": "Kickers, mice, and cactus toys",
             "show_count": false,
             "link": "",
             "theme_image": "sl-story-fish-2.jpg"
@@ -147,8 +147,8 @@
       "settings": {
         "color_scheme": "light",
         "eyebrow": "Shop by spot",
-        "heading": "Find their next favorite place",
-        "subhead": "Somewhere to climb, somewhere to loaf, something to kick, and a tidier litter corner. Pick their spot."
+        "heading": "Shop the collections",
+        "subhead": "Cat trees, beds, toys, and a mat for the litter box."
       }
     },
     "loaf_of_week": {
@@ -156,8 +156,8 @@
       "settings": {
         "color_scheme": "accent",
         "product": "sunny-lounge-raised-cat-sofa-bed",
-        "eyebrow": "Loaf of the week",
-        "badge_text": "Loaf of the week",
+        "eyebrow": "Featured",
+        "badge_text": "Featured",
         "blurb": "A raised, shaggy sofa for cats who like their naps a little off the floor.",
         "feature_1": "Wooden legs lift it just off the floor",
         "feature_2": "Shaggy cover lifts off to wash",
@@ -222,11 +222,11 @@
       "type": "sl-testimonials",
       "settings": {
         "color_scheme": "light",
-        "eyebrow": "From the sunny side",
-        "heading": "Loved by cats, chosen by cat people",
+        "eyebrow": "",
+        "heading": "Say hello on Instagram",
         "subhead": "",
         "ugc_enabled": true,
-        "ugc_heading": "Tag @sunnyloafco to be featured",
+        "ugc_heading": "Tag @sunnyloafco",
         "ugc_link": "https://instagram.com/sunnyloafco",
         "ugc_link_text": "Follow on Instagram"
       }
@@ -239,12 +239,12 @@
         "waves_top": true,
         "waves_bottom": true,
         "wave_height": 64,
-        "eyebrow": "Join the sunny side",
-        "heading": "Notes from the sunny window",
-        "subhead": "The occasional email: new arrivals, sunny-spot tips, and the odd very good loaf. No spam, unsubscribe anytime.",
+        "eyebrow": "",
+        "heading": "The occasional email",
+        "subhead": "Now and then, when we add something new. Unsubscribe anytime.",
         "placeholder": "you@example.com",
         "button_label": "Keep me posted",
-        "success_text": "You're on the list. See you on the sunny side ☀️",
+        "success_text": "You're on the list.",
         "fineprint": "By subscribing you agree to receive marketing emails from Sunny Loaf Co."
       }
     },
@@ -271,7 +271,7 @@
           "type": "qa",
           "settings": {
             "question": "Will it fit my space and my cat?",
-            "answer": "<p>Each product page lists its size. The cactus tree adjusts from 225 to 255 cm (about 7.4 to 8.4 ft), so measure your ceiling first. The sofa bed is about 54.5 x 44 x 27 cm, and each fish kicker is about 25 x 10 cm. Not sure? Email us your measurements and we'll help.</p>",
+            "answer": "<p>Each product page lists the size. The cactus trees have different height ranges, so measure your ceiling before you order. The sofa bed is about 54.5 x 44 x 27 cm, and each fish kicker is about 25 x 10 cm. Not sure? Email us your measurements and we'll help.</p>",
             "open": false
           }
         },

@@ -233,8 +233,8 @@
       "type": "sl-collection-hero",
       "settings": {
         "all_eyebrow": "Catalog",
-        "all_title": "Everything for sunny loafs",
-        "all_intro": "Trees to climb, beds to sink into, toys to kick about and a mat for the litter box. Picked for cats who follow the sun.",
+        "all_title": "Everything in the shop",
+        "all_intro": "Cat trees, beds, toys, and a mat for the litter box.",
         "eyebrow": "Shop by spot",
         "fallback_intro": "Cosy, sturdy pieces for cats who like a good spot.",
         "show_count": true,

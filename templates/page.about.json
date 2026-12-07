@@ -1,16 +1,25 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "about": {
       "type": "sl-about",
       "settings": {
         "color_scheme": "light",
-        "eyebrow": "Our story",
-        "heading": "A sunny little home brand for cats",
+        "eyebrow": "About",
+        "heading": "A small shop for indoor cats",
         "term": "loaf",
         "pronunciation": "noun, cat slang",
-        "definition": "A cat sitting tucked up with its paws hidden under its chest, like it plans to stay until the sun moves. That is the whole warmth of our name.",
-        "body": "<p>Sunny Loaf Co. picks a small number of pieces for cats who follow the sun around the house: a floor-to-ceiling cactus tree for climbing, and a raised plush sofa bed for the long nap after.</p><p>We list real sizes, describe every product honestly, and send tracking with every order. If something isn't right, email hello@sunnyloafco.com and we'll make it right.</p>",
-        "button_label": "Shop cat trees & beds",
+        "definition": "A cat sitting tucked up with its paws hidden under its chest. That is the warmth in our name.",
+        "body": "<p>We sell a short list of cat trees, beds, and toys that fit a real room. Sizes are on every product page, and every order goes out with tracking. If something isn't right, email hello@sunnyloafco.com.</p>",
+        "button_label": "Shop the collection",
         "button_link": "shopify://collections/all"
       }
     },
@@ -21,7 +30,7 @@
         "f2": { "type": "qa", "settings": { "question": "How can I reach you?", "answer": "<p>Email hello@sunnyloafco.com and we'll reply within one business day.</p>", "open": false } }
       },
       "block_order": ["f1", "f2"],
-      "settings": { "color_scheme": "accent", "eyebrow": "Good to know", "heading": "A few common questions", "subhead": "" }
+      "settings": { "color_scheme": "accent", "eyebrow": "Good to know", "heading": "A few questions", "subhead": "" }
     }
   },
   "order": ["about", "faq"]

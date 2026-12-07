@@ -14,8 +14,8 @@
       "settings": {
         "color_scheme": "light",
         "show_icon": true,
-        "heading": "This page wandered off to find a sun patch.",
-        "text": "The link may be wrong, or the page has moved. Let's get you back to the warm spots.",
+        "heading": "We can’t find that page.",
+        "text": "The link may be wrong, or the page has moved.",
         "show_search": true,
         "search_placeholder": "Search for perches, beds, toys…",
         "button_label": "Shop everything",
@@ -60,7 +60,7 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<p>While you're here, a few sunny favorites</p>",
+                "text": "<p>While you're here, a few things from the shop</p>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",

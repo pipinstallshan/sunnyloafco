@@ -349,7 +349,7 @@
                 "open_first": true,
                 "features_use_description": true,
                 "features_title": "Features",
-                "features": "<ul><li>Honest materials, described as they really are</li><li>Sized for real homes and real cats</li><li>Chosen to look good in the room</li></ul>",
+                "features": "<ul><li>Materials, sizes, and what's included are listed in the description</li><li>Measure the spot in your home before you order</li><li>Questions? Email hello@sunnyloafco.com</li></ul>",
                 "details_title": "Details & care",
                 "details": "<p>Care depends on the product. The description lists anything specific, such as a washable cover. If it does not, spot-clean with a damp cloth and let it dry fully before use.</p><p>Sizes are approximate. Questions about a product or its care? Email <a href=\"mailto:hello@sunnyloafco.com\">hello@sunnyloafco.com</a>.</p>",
                 "shipping_title": "Shipping & returns",
@@ -571,7 +571,7 @@
       "type": "sl-recently-viewed",
       "settings": {
         "color_scheme": "light",
-        "heading": "Recently loafed on",
+        "heading": "Recently viewed",
         "max_products": 4,
         "padding_top": 48,
         "padding_bottom": 56
@@ -662,7 +662,7 @@
           "settings": {
             "only_product": "sunny-climb-cactus-cat-tree-floor-to-ceiling",
             "product_image_number": 3,
-            "heading": "Somewhere to climb that isn't your bookshelf.",
+            "heading": "A climbing post, floor to ceiling",
             "emoji": "🌵",
             "text": "<p>Sisal posts for scratching, a hammock, a condo, and a ramp. Indoor cats get a whole climbing spot from the floor up to the ceiling.</p>",
             "theme_image": "sl-story-tree-1.jpg"
@@ -684,9 +684,9 @@
           "settings": {
             "only_product": "sunny-lounge-raised-cat-sofa-bed",
             "product_image_number": 7,
-            "heading": "A little lift off the cold floor.",
+            "heading": "Raised off the floor",
             "emoji": "☀️",
-            "text": "<p>Wooden legs raise it just enough to keep naps off the floor, and the shaggy top is soft enough to knead for ages. Put it by a window and see how fast it gets claimed.</p>",
+            "text": "<p>Wooden legs raise it just off the floor, and the shaggy cover is soft to knead. The cover lifts off to wash.</p>",
             "theme_image": "sl-story-sofa-1.jpg"
           }
         },
@@ -707,9 +707,9 @@
             "only_product": "sunny-kick-crinkle-fish-kicker-toys-3-pack",
             "product_image_number": 1,
             "theme_image": "sl-story-fish-1.jpg",
-            "heading": "Grab, hug, kick, repeat.",
+            "heading": "Made for bunny kicks",
             "emoji": "🐟",
-            "text": "<p>A plush fish long enough to wrap their paws around and give a proper bunny kick. The crinkle paper inside rustles with every pounce, and the catnip keeps them coming back for more.</p>"
+            "text": "<p>A plush fish long enough to wrap their paws around and give a proper bunny kick. Crinkle paper rustles inside, and each one is filled with catnip.</p>"
           }
         },
         "fish_2": {
@@ -751,9 +751,9 @@
             "only_product": "sunny-kick-catnip-cactus-toys-5-pack",
             "product_image_number": 2,
             "theme_image": "sl-story-cactus-1.jpg",
-            "heading": "Hug it, kick it, nap on it.",
+            "heading": "Soft enough to kick and carry",
             "emoji": "🌵",
-            "text": "<p>Each cactus is soft enough to hug and just the right size for a good bunny kick. They're filled with catnip instead of cotton, so the smell is what gets them going.</p>"
+            "text": "<p>Each cactus is soft enough to hug and sized for a bunny kick. They're filled with catnip, not cotton.</p>"
           }
         },
         "cactus_2": {
@@ -789,11 +789,11 @@
             "text": "<p>Beige, grey, cream and blue, each about 11 cm with the tail. Keep a few in a basket and hand out a fresh one when the old favourite goes under the sofa.</p>"
           }
         },
-        "twinplant_1": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-twin-post-plant", "product_image_number": 1, "theme_image": "sl-story-twinplant-1.jpg", "heading": "A hammock for every nap.", "emoji": "😴", "text": "<p>Two woven hammocks, one up high and one halfway, so the sleepy cat and the nosy cat both get a spot in the sun.</p>"}},
+        "twinplant_1": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-twin-post-plant", "product_image_number": 1, "theme_image": "sl-story-twinplant-1.jpg", "heading": "A hammock for every nap.", "emoji": "😴", "text": "<p>Two woven hammocks, one up high and one halfway, so two cats don't have to share a seat.</p>"}},
         "twinplant_2": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-twin-post-plant", "product_image_number": 1, "theme_image": "sl-story-twinplant-2.jpg", "heading": "Scratch here, not the sofa.", "emoji": "🐾", "text": "<p>Sisal wraps run up both posts, and there's a scratching ramp at the bottom with the condo right above it for a hideaway.</p>"}},
         "twincondo_1": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-twin-post-condo", "product_image_number": 1, "theme_image": "sl-story-twincondo-1.jpg", "heading": "A hideaway halfway up.", "emoji": "🌵", "text": "<p>The soft condo sits in the middle of the tree, high enough to feel safe and low enough for older cats to reach.</p>"}},
         "twincondo_2": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-twin-post-condo", "product_image_number": 1, "theme_image": "sl-story-twincondo-2.jpg", "heading": "Room for two.", "emoji": "🧡", "text": "<p>Two posts, two hammocks and plenty of platforms, so cats who share a home don't have to share a perch.</p>"}},
-        "hammock_1": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-single-hammock", "product_image_number": 1, "theme_image": "sl-story-hammock-1.jpg", "heading": "The best seat by the window.", "emoji": "☀️", "text": "<p>A woven hammock right at the top, where the light comes in. Most cats claim it on day one.</p>"}},
+        "hammock_1": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-single-hammock", "product_image_number": 1, "theme_image": "sl-story-hammock-1.jpg", "heading": "The best seat by the window.", "emoji": "☀️", "text": "<p>A woven hammock near the top of the post, next to the upper platforms.</p>"}},
         "hammock_2": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-single-hammock", "product_image_number": 1, "theme_image": "sl-story-hammock-2.jpg", "heading": "Something to bat at.", "emoji": "🧶", "text": "<p>A pom-pom toy hangs from one of the platforms for a quick game between naps. The single post fits a small corner.</p>"}}
       },
       "block_order": [

@@ -55,7 +55,7 @@
               "type": "text",
               "name": "t:names.heading",
               "settings": {
-                "text": "<h2>Join the sunny side</h2>",
+                "text": "<h2>The occasional email</h2>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -80,7 +80,7 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<p>Notes from the sunny window: new arrivals and sunny-spot tips. No spam, unsubscribe anytime.</p>",
+                "text": "<p>Now and then, when we add something new. Unsubscribe anytime.</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",

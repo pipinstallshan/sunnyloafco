@@ -15,10 +15,10 @@
     "sl_warm_shadows": true,
     "sl_free_shipping_enabled": true,
     "sl_free_shipping_threshold": 49,
-    "sl_free_shipping_progress_text": "You're [amount] away from free US shipping ☀️",
-    "sl_free_shipping_success_text": "You've unlocked free US shipping ☀️",
+    "sl_free_shipping_progress_text": "You're [amount] away from free US shipping",
+    "sl_free_shipping_success_text": "You've unlocked free US shipping",
     "sl_cart_upsell_enabled": true,
-    "sl_cart_upsell_heading": "Pairs well with a sunny afternoon",
+    "sl_cart_upsell_heading": "You might also like",
     "page_text_color": "#2A231C",
     "type_body_font": "figtree_n4",
     "type_subheading_font": "figtree_n6",
@@ -159,7 +159,7 @@
     "sl_menu_heading": "Shop by category",
     "sl_menu_show_counts": false,
     "sl_menu_show_cards": true,
-    "sl_menu_highlight_label": "Loaf of the week",
+    "sl_menu_highlight_label": "Featured",
     "sl_menu_highlight_link": "shopify://products/sunny-lounge-raised-cat-sofa-bed",
     "sl_menu_help_label": "Help",
     "sl_menu_note": "Free US shipping on orders over $49",
@@ -307,10 +307,10 @@
       "sl_warm_shadows": true,
       "sl_free_shipping_enabled": true,
       "sl_free_shipping_threshold": 49,
-      "sl_free_shipping_progress_text": "You're [amount] away from free US shipping ☀️",
-      "sl_free_shipping_success_text": "You've unlocked free US shipping ☀️",
+      "sl_free_shipping_progress_text": "You're [amount] away from free US shipping",
+      "sl_free_shipping_success_text": "You've unlocked free US shipping",
       "sl_cart_upsell_enabled": true,
-      "sl_cart_upsell_heading": "Pairs well with a sunny afternoon"
+      "sl_cart_upsell_heading": "You might also like"
     }
   }
 }
