@@ -162,6 +162,22 @@
   else
     assign sorted_media = selected_product.media
   endif
+
+  # Sunny Loaf: the product's short clip goes second, right after the main photo.
+  assign sl_first = sorted_media | first
+  assign sl_video = sorted_media | where: 'media_type', 'video' | first
+  if sl_video and sorted_media.size > 2 and sl_first.media_type != 'video'
+    assign sl_video_arr = sorted_media | where: 'id', sl_video.id
+    assign sl_resorted = sorted_media | where: 'id', sl_first.id | concat: sl_video_arr
+    for sl_m in sorted_media
+      if sl_m.id == sl_first.id or sl_m.id == sl_video.id
+        continue
+      endif
+      assign sl_one = sorted_media | where: 'id', sl_m.id
+      assign sl_resorted = sl_resorted | concat: sl_one
+    endfor
+    assign sorted_media = sl_resorted
+  endif
   assign has_image_drop = sorted_media | has: 'media_type', 'image'
 
   # Determine if we're in single column mode (carousel or grid with one column)
