@@ -72,5 +72,21 @@
       <div class="sl-card-dots">{{ sl_dots_trim }}</div>
     {%- endif -%}
     {%- if product.price_varies -%}<span class="sl-card-from" hidden></span>{%- endif -%}
+    {%- comment -%}
+      Bundle deals. Keep in step with the automatic discounts in Shopify admin
+      and the "Bundle offer" block on the product page. Format: handle|qty|total.
+    {%- endcomment -%}
+    {%- assign sl_bundles = 'sunny-climb-cactus-cat-tree-floor-to-ceiling|2|169.99' | split: ',' -%}
+    {%- for sl_b in sl_bundles -%}
+      {%- assign sl_bp = sl_b | split: '|' -%}
+      {%- if sl_bp[0] == product.handle -%}
+        {%- assign sl_bq = sl_bp[1] | plus: 0 -%}
+        {%- assign sl_bt = sl_bp[2] | times: 100 | round -%}
+        {%- assign sl_bw = product.price | times: sl_bq -%}
+        {%- if sl_bw > sl_bt -%}
+          <p class="sl-card-bundle">Buy {{ sl_bq }}: <strong>{{ sl_bt | money }}</strong> <s>{{ sl_bw | money }}</s></p>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
   </div>
 {%- endif -%}
