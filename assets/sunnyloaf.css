@@ -3867,9 +3867,10 @@ product-recommendations .text-block h2 {
 
 /* ======================= Homepage on phones ======================= */
 @media screen and (max-width: 749px) {
-  /* Hero: a smaller photo so the headline shows on the first screen. */
+  /* Hero: the photo spans the screen; the 4:4.4 frame (set above) keeps the
+     headline on the first screen. */
   .sl-hero--split .sl-hero__visual {
-    width: min(64%, 260px);
+    width: 100%;
   }
 
   /* "Why cats love it": one card per row, icon beside the words. */
