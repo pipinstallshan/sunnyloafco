@@ -2677,8 +2677,12 @@ html.sl-menu-locked {
    first screen (4:5 frame, so width = available height x 0.8). */
 @media screen and (min-width: 900px) {
   .sl-hero--split .sl-hero__visual {
-    width: min(100%, 640px, calc((100svh - 190px) * 0.8));
+    width: min(100%, 640px, calc((100svh - 230px) * 0.8));
     min-width: min(100%, 420px);
+  }
+
+  .sl-hero--split {
+    padding-block: clamp(28px, 4vw, 56px);
   }
 }
 
