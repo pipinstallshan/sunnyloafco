@@ -208,3 +208,15 @@
   margin-left: 4px;
   color: rgb(42 35 28 / 0.5);
 }
+
+/* Phones: cards are narrow, so the bundle tag shortens to "2+: $84.99". */
+@media screen and (max-width: 749px) {
+  .product-card__content .sl-card-bundle {
+    padding: 2px 7px;
+    font-size: 11px;
+  }
+
+  .product-card__content .sl-card-bundle__long {
+    display: none;
+  }
+}

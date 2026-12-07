@@ -84,7 +84,7 @@
         {%- assign sl_bt = sl_bp[2] | times: 100 | round -%}
         {%- assign sl_bw = product.price | times: sl_bq -%}
         {%- if sl_bw > sl_bt -%}
-          {%- assign sl_each = sl_bt | divided_by: sl_bq -%}<p class="sl-card-bundle">Buy {{ sl_bq }}+: <strong>{{ sl_each | money }}</strong> each</p>
+          {%- assign sl_each = sl_bt | divided_by: sl_bq -%}<p class="sl-card-bundle"><span class="sl-card-bundle__long">Buy </span>{{ sl_bq }}+: <strong>{{ sl_each | money }}</strong><span class="sl-card-bundle__long"> each</span></p>
         {%- endif -%}
       {%- endif -%}
     {%- endfor -%}
