@@ -33,7 +33,7 @@
       <span class="sl-bundle__now">{{ bundle_total | money }}</span>
       <s class="sl-bundle__was"><span class="visually-hidden">Regular price </span>{{ regular_total | money }}</s>
     </p>
-    <p class="sl-bundle__note">{{ each | money }} each. {{ bs.note }}</p>
+    <p class="sl-bundle__note">That's {{ each | money }} a tree, and every extra tree is {{ each | money }} too. {{ bs.note }}</p>
     <form method="post" action="{{ routes.cart_add_url }}" class="sl-bundle__form">
       <input type="hidden" name="id" value="{{ v.id }}">
       <input type="hidden" name="quantity" value="{{ qty }}">
