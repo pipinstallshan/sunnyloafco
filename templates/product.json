@@ -390,10 +390,11 @@
           },
           "block_order": [
             "group_icgrde",
+            "sl_bundle_1",
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "sl_specs_1",
-            "sl_buy_note_1", "sl_bundle_1",
+            "sl_buy_note_1",
             "buy_buttons_eYQEYi",
             "sl_badges_1",
             "sl_tabs_1"
