@@ -27,11 +27,11 @@
   >
     {%- if bs.heading != blank -%}<p class="sl-specs__title">{{ bs.heading }}</p>{%- endif -%}
     <dl class="sl-specs__list">
-      {%- if width != '' -%}<div class="sl-specs__item"><dt>{{ bs.label_width }}</dt><dd>{{ width }}</dd></div>{%- endif -%}
-      {%- if height != '' -%}<div class="sl-specs__item"><dt>{{ bs.label_height }}</dt><dd>{{ height }}</dd></div>{%- endif -%}
-      {%- if length != '' -%}<div class="sl-specs__item"><dt>{{ bs.label_length }}</dt><dd>{{ length }}</dd></div>{%- endif -%}
-      {%- if capacity != '' -%}<div class="sl-specs__item"><dt>{{ bs.label_capacity }}</dt><dd>{{ capacity }}</dd></div>{%- endif -%}
-      {%- if material != '' -%}<div class="sl-specs__item"><dt>{{ bs.label_material }}</dt><dd>{{ material }}</dd></div>{%- endif -%}
+      {%- if width != '' -%}<div class="sl-specs__item"><dt>{{ bs.label_width }}</dt><dd>{% render 'sl-spec-value', value: width %}</dd></div>{%- endif -%}
+      {%- if height != '' -%}<div class="sl-specs__item"><dt>{{ bs.label_height }}</dt><dd>{% render 'sl-spec-value', value: height %}</dd></div>{%- endif -%}
+      {%- if length != '' -%}<div class="sl-specs__item"><dt>{{ bs.label_length }}</dt><dd>{% render 'sl-spec-value', value: length %}</dd></div>{%- endif -%}
+      {%- if capacity != '' -%}<div class="sl-specs__item"><dt>{{ bs.label_capacity }}</dt><dd>{% render 'sl-spec-value', value: capacity %}</dd></div>{%- endif -%}
+      {%- if material != '' -%}<div class="sl-specs__item"><dt>{{ bs.label_material }}</dt><dd>{% render 'sl-spec-value', value: material %}</dd></div>{%- endif -%}
     </dl>
   </div>
 {%- elsif request.design_mode -%}

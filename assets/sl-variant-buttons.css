@@ -85,6 +85,10 @@ variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) 
   variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) label.variant-option__button-label:not(.variant-option__button-label--has-swatch) {
     min-height: 44px;
   }
+  /* Long labels like "Small – 30 × 30 cm (12 × 12 in)": two per row. */
+  variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])):has(input[value*="("]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
