@@ -2680,17 +2680,31 @@ html.sl-menu-locked {
 }
 
 @media screen and (max-width: 899px) {
+  /* Phones and small tablets: the photo spans the full content width so it
+     reads as the hero, not a thumbnail. Slightly less tall than 4:5 so the
+     headline still peeks in on the first screen. */
   .sl-hero--split .sl-hero__visual {
-    width: min(78%, 320px);
+    width: 100%;
+    max-width: 560px;
   }
 
   .sl-hero--split .sl-hero__frame {
     max-height: none;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 4.4;
+    border-radius: 18px;
   }
 
+  .sl-hero--split .sl-hero__frame img {
+    object-position: 50% 55%;
+  }
+
+  /* The offset backdrop and big glow look muddy at this size. */
   .sl-hero--split .sl-hero__visual::before {
-    inset: 12px -12px -12px 12px;
+    content: none;
+  }
+
+  .sl-hero--split .sl-hero__glow {
+    opacity: 0.45;
   }
 }
 
