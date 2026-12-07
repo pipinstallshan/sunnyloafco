@@ -359,7 +359,7 @@
               },
               "blocks": {}
             },
-            "sl_bundle_1": {"type": "sl-bundle-offer", "settings": {"product": "sunny-climb-cactus-cat-tree-floor-to-ceiling", "quantity": 2, "bundle_price": "169.98", "tag": "Bundle & save", "heading": "Buy 2 or more trees", "note": "The discount comes off automatically in your cart.", "button_label": "Add 2 to cart", "padding-block-start": 0, "padding-block-end": 0}, "blocks": {}},
+            "sl_bundle_1": {"type": "sl-bundle-offer", "settings": {"product": "sunny-climb-cactus-cat-tree-floor-to-ceiling", "deal_each": "84.99", "deal_min": 2, "tiers": 3, "popular": 2, "popular_label": "Most popular", "heading": "Bundle & save", "note": "The bundle price comes off automatically in your cart.", "padding-block-start": 0, "padding-block-end": 0}, "blocks": {}},
             "sl_buy_note_1": {
               "type": "sl-buy-note",
               "settings": {
@@ -394,8 +394,8 @@
             "variant_picker_R3rGDr",
             "sl_specs_1",
             "sl_buy_note_1",
-            "buy_buttons_eYQEYi",
             "sl_bundle_1",
+            "buy_buttons_eYQEYi",
             "sl_badges_1",
             "sl_tabs_1"
           ]
