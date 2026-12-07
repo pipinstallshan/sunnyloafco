@@ -1,0 +1,76 @@
+{%- doc -%}
+  Sunny Loaf product card extras, rendered after the card's native blocks (title, price).
+  Adds: spec line (custom.card_spec metafield), colour dots / style chip, and a "from" marker
+  when variant prices differ. CSS lives in assets/sl-cards.css (ordering is done in CSS).
+
+  @param {object} product - The product object
+{%- enddoc -%}
+{%- if product != blank and product.id != blank -%}
+  {%- liquid
+    assign sl_spec = product.metafields.custom.card_spec.value | strip
+    assign sl_dots_html = ''
+    assign sl_chip = ''
+    assign sl_option = null
+    for option in product.options_with_values
+      assign oname = option.name | downcase
+      if oname == 'color' or oname == 'colour' or oname == 'style'
+        if option.values.size > 1 and sl_option == null
+          assign sl_option = option
+        endif
+      endif
+    endfor
+  -%}
+  {%- capture sl_dots -%}
+    {%- if sl_option != null -%}
+      {%- assign oname = sl_option.name | downcase -%}
+      {%- if oname == 'style' -%}
+        <span class="sl-card-chip">{{ sl_option.values.size }} styles</span>
+      {%- else -%}
+        {%- assign shown = 0 -%}
+        {%- for value in sl_option.values -%}
+          {%- if shown < 5 -%}
+            {%- assign hex = '' -%}
+            {%- assign vname = value | downcase | strip -%}
+            {%- case vname -%}
+              {%- when 'gray' or 'grey' %}{% assign hex = '#9A9B9B' %}
+              {%- when 'black' %}{% assign hex = '#1F1F1F' %}
+              {%- when 'beige' %}{% assign hex = '#D4C3A3' %}
+              {%- when 'white' %}{% assign hex = '#FFFBF3' %}
+              {%- when 'brown' %}{% assign hex = '#7A4314' %}
+              {%- when 'green' %}{% assign hex = '#5F8A4B' %}
+              {%- when 'red' %}{% assign hex = '#B5442F' %}
+              {%- when 'yellow' %}{% assign hex = '#E5B33A' %}
+              {%- when 'pink' %}{% assign hex = '#E4A5A5' %}
+              {%- when 'blue' %}{% assign hex = '#5B84A8' %}
+              {%- when 'orange' %}{% assign hex = '#D9822B' %}
+            {%- endcase -%}
+            {%- if hex != '' -%}
+              <span class="sl-card-dot" style="--sl-dot: {{ hex }}" title="{{ value | escape }}"></span>
+            {%- else -%}
+              {%- assign dot_variant = product.variants | where: 'option1', value | first -%}
+              {%- if dot_variant.featured_image != blank -%}
+                <span class="sl-card-dot sl-card-dot--image" title="{{ value | escape }}">{{ dot_variant.featured_image | image_url: width: 48 | image_tag: width: 16, height: 16, loading: 'lazy', alt: '' }}</span>
+              {%- else -%}
+                <span class="sl-card-dot" title="{{ value | escape }}"></span>
+              {%- endif -%}
+            {%- endif -%}
+            {%- assign shown = shown | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if sl_option.values.size > 5 -%}
+          <span class="sl-card-more">+{{ sl_option.values.size | minus: 5 }}</span>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endcapture -%}
+  <div class="sl-card-meta">
+    {%- if sl_spec != blank -%}
+      <p class="sl-card-spec">{{ sl_spec | escape }}</p>
+    {%- endif -%}
+    {%- assign sl_dots_trim = sl_dots | strip -%}
+    {%- if sl_dots_trim != blank -%}
+      <div class="sl-card-dots">{{ sl_dots_trim }}</div>
+    {%- endif -%}
+    {%- if product.price_varies -%}<span class="sl-card-from" hidden></span>{%- endif -%}
+  </div>
+{%- endif -%}

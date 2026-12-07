@@ -9,7 +9,7 @@
           {%- if s.image != blank -%}
             {{ s.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: shop.name | escape }}
           {%- else -%}
-            <img src="{{ 'lockup-stacked-tagline.png' | asset_url }}" width="520" height="419" alt="{{ shop.name | escape }}" loading="lazy">
+            <img src="{{ 'lockup-stacked.png' | asset_url }}" width="520" height="419" alt="{{ shop.name | escape }}" loading="lazy">
           {%- endif -%}
         </div>
       </div>

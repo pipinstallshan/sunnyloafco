@@ -1,0 +1,148 @@
+/* Sunny Loaf: product card extras (second-image crossfade, spec line, colour dots / style chip,
+   "From" price marker, New / Bundle badges). Markup comes from snippets/sl-card-extras.liquid and
+   snippets/sl-card-gallery-extras.liquid. Palette: Toasted Crust #7A4314, Wheatfield #F3D89A,
+   Loaf Charcoal #2A231C, Warm Milk #F8F1E3. */
+
+/* ---------- Second image: crossfade on hover (mouse/trackpad only) ---------- */
+.card-gallery .sl-card-hover {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-gallery .sl-card-hover__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-gallery:hover .sl-card-hover,
+  product-card:focus-within .card-gallery .sl-card-hover {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-gallery .sl-card-hover {
+    transition-duration: 0.01s;
+  }
+}
+
+/* ---------- Badges: one pill at most, brand colours ---------- */
+.sl-card-badge {
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  box-shadow: 0 1px 2px rgb(42 35 28 / 0.12);
+}
+
+.sl-card-badge--new {
+  background: #7a4314;
+  color: #fff8ec;
+}
+
+.sl-card-badge--bundle {
+  background: #f3d89a;
+  color: #2a231c;
+}
+
+/* ---------- Card text stack: title, spec, dots, price pinned to the bottom ---------- */
+.product-card__content > .contents > .text-block {
+  order: 1;
+}
+
+.product-card__content .sl-card-meta {
+  display: contents;
+}
+
+.product-card__content .sl-card-spec {
+  order: 2;
+  margin: -4px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgb(42 35 28 / 0.68);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-wrap: pretty;
+}
+
+.product-card__content .sl-card-dots {
+  order: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+  margin: 0;
+}
+
+.product-card__content > product-price {
+  order: 4;
+  margin-top: auto;
+}
+
+/* ---------- Colour dots ---------- */
+.sl-card-dot {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--sl-dot, #e8d5a8);
+  box-shadow: inset 0 0 0 1px rgb(42 35 28 / 0.22);
+  overflow: hidden;
+}
+
+.sl-card-dot--image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sl-card-more {
+  font-size: 12px;
+  line-height: 1;
+  color: rgb(42 35 28 / 0.68);
+}
+
+/* ---------- Style chip (when dots would be busy) ---------- */
+.sl-card-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgb(243 216 154 / 0.5);
+  box-shadow: inset 0 0 0 1px rgb(122 67 20 / 0.18);
+  color: #2a231c;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+/* ---------- "From" marker when variants have different prices ---------- */
+.product-card__content:has(.sl-card-from) product-price .price bdi::before {
+  content: 'From ';
+  text-transform: none;
+  font-weight: 400;
+  letter-spacing: 0;
+  opacity: 0.72;
+}
+
+@media screen and (max-width: 749px) {
+  .product-card__content .sl-card-spec {
+    font-size: 12px;
+  }
+
+  .sl-card-badge {
+    font-size: 11px;
+  }
+}
