@@ -16,7 +16,7 @@
           "type": "text",
           "name": "t:names.title",
           "settings": {
-            "text": "<h1>{{ closest.collection.title }}</h1>",
+            "text": "<h1>{{ closest.collection.title }}<\/h1>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -232,7 +232,7 @@
     "sl_collection_hero": {
       "type": "sl-collection-hero",
       "settings": {
-        "all_eyebrow": "Catalog",
+        "all_eyebrow": "",
         "all_title": "Everything in the shop",
         "all_intro": "Cat trees, beds, toys, and a mat for the litter box.",
         "eyebrow": "Shop by spot",
