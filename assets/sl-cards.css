@@ -51,18 +51,46 @@
   color: #2a231c;
 }
 
-/* ---------- Card text stack: title, spec, dots, price pinned to the bottom ---------- */
-.product-card__content > .contents > .text-block {
-  order: 1;
-}
-
+/* ---------- Card text stack ----------
+   Layout (grid, so rows line up across a grid row):
+     image
+     title
+     spec line
+     price  ·  colour dots / "10 styles"   <- pinned to the bottom of the card
+   Cards in a row share a height, so prices sit on one line even when titles wrap differently. */
 .product-card__content .sl-card-meta {
   display: contents;
 }
 
-.product-card__content .sl-card-spec {
-  order: 2;
-  margin: -4px 0 0;
+.product-card__content.product-card__content:has(.sl-card-meta) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  align-items: start;
+  column-gap: 10px;
+  row-gap: 4px;
+}
+
+.product-card__content:has(.sl-card-meta) > .card-gallery {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin-bottom: 6px;
+}
+
+.product-card__content:has(.sl-card-meta) > .contents > .text-block {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+}
+
+.product-card__content:has(.sl-card-meta) > .contents > .text-block :is(p, h3, a, span) {
+  text-wrap: balance;
+}
+
+.product-card__content:has(.sl-card-meta) .sl-card-spec {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin: 0;
   font-size: 13px;
   line-height: 1.4;
   color: rgb(42 35 28 / 0.68);
@@ -74,19 +102,25 @@
   text-wrap: pretty;
 }
 
-.product-card__content .sl-card-dots {
-  order: 3;
+.product-card__content:has(.sl-card-meta) > product-price {
+  grid-column: 1;
+  grid-row: 4;
+  align-self: end;
+  width: auto;
+  margin-top: 4px;
+}
+
+.product-card__content:has(.sl-card-meta) .sl-card-dots {
+  grid-column: 2;
+  grid-row: 4;
+  align-self: end;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  min-height: 20px;
+  min-height: 0;
   margin: 0;
-}
-
-.product-card__content > product-price {
-  order: 4;
-  margin-top: auto;
+  padding-bottom: 1px;
 }
 
 /* ---------- Colour dots ---------- */
@@ -115,17 +149,19 @@
   color: rgb(42 35 28 / 0.68);
 }
 
-/* ---------- Style chip (when dots would be busy) ---------- */
+/* ---------- Style chip (when dots would be busy): plain text next to the price ---------- */
 .sl-card-chip {
   display: inline-flex;
   align-items: center;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgb(243 216 154 / 0.5);
-  box-shadow: inset 0 0 0 1px rgb(122 67 20 / 0.18);
-  color: #2a231c;
-  font-size: 12px;
-  line-height: 1.2;
+  color: rgb(42 35 28 / 0.62);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.sl-card-chip::before {
+  content: '·';
+  margin-right: 8px;
+  color: rgb(42 35 28 / 0.4);
 }
 
 /* ---------- "From" marker when variants have different prices ---------- */
@@ -138,70 +174,11 @@
 }
 
 @media screen and (max-width: 749px) {
-  .product-card__content .sl-card-spec {
+  .product-card__content:has(.sl-card-meta) .sl-card-spec {
     font-size: 12px;
   }
 
   .sl-card-badge {
     font-size: 11px;
   }
-}
-
-/* ---------- Tidier text stack (Dec 2026) ----------
-   Price and "10 styles" / colour dots share one line; no empty row is
-   reserved on cards without options; titles break into even lines so
-   "– 6-Pack" doesn't hang on its own. */
-.product-card__content:has(.sl-card-meta) {
-  flex-flow: row wrap;
-  align-items: center;
-  align-content: flex-start;
-  column-gap: 10px;
-}
-
-.product-card__content:has(.sl-card-meta) > * {
-  flex: 0 0 100%;
-}
-
-.product-card__content:has(.sl-card-meta) > .contents,
-.product-card__content:has(.sl-card-meta) > .sl-card-meta {
-  flex: none;
-}
-
-.product-card__content:has(.sl-card-meta) > .contents > .text-block,
-.product-card__content:has(.sl-card-meta) .sl-card-spec {
-  flex: 0 0 100%;
-  min-width: 0;
-}
-
-.product-card__content:has(.sl-card-meta) > .contents > .text-block :is(p, h3, a, span) {
-  text-wrap: balance;
-}
-
-.product-card__content:has(.sl-card-meta) > product-price {
-  order: 3;
-  flex: 0 0 auto;
-  margin-top: 2px;
-}
-
-.product-card__content:has(.sl-card-meta) .sl-card-dots {
-  order: 4;
-  flex: 1 1 auto;
-  min-height: 0;
-  margin-top: 2px;
-}
-
-.product-card__content .sl-card-chip {
-  padding: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  color: rgb(42 35 28 / 0.62);
-  font-size: 13px;
-  line-height: 1.3;
-}
-
-.product-card__content .sl-card-chip::before {
-  content: '·';
-  margin-right: 8px;
-  color: rgb(42 35 28 / 0.4);
 }
