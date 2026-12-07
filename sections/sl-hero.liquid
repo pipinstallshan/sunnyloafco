@@ -113,12 +113,43 @@
           {%- if s.image == blank and s.theme_image != blank -%}
             <img
               src="{{ s.theme_image | asset_url }}"
-              width="1280"
-              height="1600"
+              width="834"
+              height="1112"
               alt="{{ s.theme_image_alt | default: shop.name | escape }}"
               loading="eager"
               fetchpriority="high"
             >
+            {%- if s.theme_video != blank -%}
+              {%- comment -%}
+                Quiet looping clip layered over the photo. The photo stays as the
+                poster and fallback (low power mode, reduced motion, slow loads).
+                The src is only set by JS when motion is allowed, so visitors who
+                asked for reduced motion never download it.
+              {%- endcomment -%}
+              <video
+                class="sl-hero__video"
+                data-src="{{ s.theme_video | asset_url }}"
+                {% if s.theme_video_mobile != blank %}data-src-mobile="{{ s.theme_video_mobile | asset_url }}"{% endif %}
+                muted
+                loop
+                playsinline
+                preload="none"
+                disablepictureinpicture
+                aria-hidden="true"
+                tabindex="-1"
+              ></video>
+              <script>
+                (function () {
+                  var v = document.currentScript.previousElementSibling;
+                  if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                  var small = v.dataset.srcMobile && window.matchMedia('(max-width: 749px)').matches;
+                  v.src = small ? v.dataset.srcMobile : v.dataset.src;
+                  v.addEventListener('playing', function () { v.classList.add('is-playing'); }, { once: true });
+                  var p = v.play();
+                  if (p && p.catch) p.catch(function () {});
+                })();
+              </script>
+            {%- endif -%}
           {%- elsif hero_img != blank -%}
             {{
               hero_img
@@ -311,6 +342,8 @@
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "text", "id": "theme_image", "label": "Or: image file in the theme", "info": "Split layout. File name from the theme's assets folder, e.g. sl-hero-loaf.jpg. Used when no image is uploaded above." },
     { "type": "text", "id": "theme_image_alt", "label": "Alt text for the theme image" },
+    { "type": "text", "id": "theme_video", "label": "Looping video file in the theme", "info": "Split layout with a theme image. MP4 file name from the theme's assets folder, e.g. sl-hero-loop.mp4. Plays silently over the image; the image shows while it loads and for visitors who turn off motion." },
+    { "type": "text", "id": "theme_video_mobile", "label": "Smaller video file for phones", "info": "Optional. Same clip, smaller file, used on screens under 750px wide." },
     { "type": "product", "id": "product", "label": "Or use a product photo" },
     { "type": "range", "id": "product_image", "label": "Product photo number", "min": 1, "max": 10, "step": 1, "default": 1 },
     { "type": "image_picker", "id": "mobile_image", "label": "Mobile image", "info": "Text-over-photo layout only. Optional." },
