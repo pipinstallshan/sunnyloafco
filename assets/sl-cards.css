@@ -34,19 +34,19 @@
 }
 
 /* ---------- Badges: one pill at most, brand colours ---------- */
-.sl-card-badge {
+.product-badges .sl-card-badge {
   font-size: 12px;
   line-height: 1.2;
   letter-spacing: 0.01em;
   box-shadow: 0 1px 2px rgb(42 35 28 / 0.12);
 }
 
-.sl-card-badge--new {
+.product-badges .sl-card-badge.sl-card-badge--new {
   background: #7a4314;
   color: #fff8ec;
 }
 
-.sl-card-badge--bundle {
+.product-badges .sl-card-badge.sl-card-badge--bundle {
   background: #f3d89a;
   color: #2a231c;
 }
