@@ -146,3 +146,62 @@
     font-size: 11px;
   }
 }
+
+/* ---------- Tidier text stack (Dec 2026) ----------
+   Price and "10 styles" / colour dots share one line; no empty row is
+   reserved on cards without options; titles break into even lines so
+   "– 6-Pack" doesn't hang on its own. */
+.product-card__content:has(.sl-card-meta) {
+  flex-flow: row wrap;
+  align-items: center;
+  align-content: flex-start;
+  column-gap: 10px;
+}
+
+.product-card__content:has(.sl-card-meta) > * {
+  flex: 0 0 100%;
+}
+
+.product-card__content:has(.sl-card-meta) > .contents,
+.product-card__content:has(.sl-card-meta) > .sl-card-meta {
+  flex: none;
+}
+
+.product-card__content:has(.sl-card-meta) > .contents > .text-block,
+.product-card__content:has(.sl-card-meta) .sl-card-spec {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.product-card__content:has(.sl-card-meta) > .contents > .text-block :is(p, h3, a, span) {
+  text-wrap: balance;
+}
+
+.product-card__content:has(.sl-card-meta) > product-price {
+  order: 3;
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.product-card__content:has(.sl-card-meta) .sl-card-dots {
+  order: 4;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 2px;
+}
+
+.product-card__content .sl-card-chip {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: rgb(42 35 28 / 0.62);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.product-card__content .sl-card-chip::before {
+  content: '·';
+  margin-right: 8px;
+  color: rgb(42 35 28 / 0.4);
+}
