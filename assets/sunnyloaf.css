@@ -2673,6 +2673,15 @@ html.sl-menu-locked {
   width: min(100%, 420px);
 }
 
+/* Desktop: the hero clip fills its column, but never taller than the
+   first screen (4:5 frame, so width = available height x 0.8). */
+@media screen and (min-width: 900px) {
+  .sl-hero--split .sl-hero__visual {
+    width: min(100%, 640px, calc((100svh - 190px) * 0.8));
+    min-width: min(100%, 420px);
+  }
+}
+
 .sl-hero--split .sl-hero__visual::before {
   content: '';
   position: absolute;
