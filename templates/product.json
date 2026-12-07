@@ -364,7 +364,7 @@
               "settings": {
                 "heading": "Before you buy",
                 "product_1": "sunny-climb-cactus-cat-tree-floor-to-ceiling",
-                "note_1": "<p>Measure from floor to ceiling first. This tree fits rooms 225–255 cm high (about 7.4–8.4 ft).</p>",
+                "note_1": "<p>Measure from floor to ceiling first. This tree fits rooms 210–274 cm high (82.7–107.8 in, about 6.9–9.0 ft).</p>",
                 "product_2": "sunny-lounge-raised-cat-sofa-bed",
                 "note_2": "<p>It's about 54.5 x 44 x 27 cm. Measure the spot you have in mind before you order.</p>",
                 "padding-block-start": 0,
@@ -658,7 +658,7 @@
             "product_image_number": 3,
             "heading": "Somewhere to climb that isn't your bookshelf.",
             "emoji": "🌵",
-            "text": "<p>Sisal posts for scratching, perches to stop on, and a hammock near the top. Indoor cats get a whole climbing spot from the floor up to the ceiling.</p>",
+            "text": "<p>Sisal posts for scratching, a hammock, a condo, and a ramp. Indoor cats get a whole climbing spot from the floor up to the ceiling.</p>",
             "theme_image": "sl-story-tree-1.jpg"
           }
         },
@@ -669,7 +669,7 @@
             "product_image_number": 2,
             "heading": "Fits your ceiling, snug and steady.",
             "emoji": "📏",
-            "text": "<p>The pole adjusts from 225 to 255 cm (about 7.4–8.4 ft) and presses up against the ceiling. Measure your room first and it'll sit snug in the space you have.</p>",
+            "text": "<p>The pole adjusts from 210 to 274 cm (82.7–107.8 in, about 6.9–9.0 ft) and presses up against the ceiling. Measure your room first and it'll sit snug in the space you have.</p>",
             "theme_image": "sl-story-tree-2.jpg"
           }
         },
