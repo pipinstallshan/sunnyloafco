@@ -1,29 +1,37 @@
 /* Sunny Loaf: text option buttons (Style A, Size M, ...).
-   Soft rounded chips instead of the theme's sliding pill, which slid across
-   rows and left a hard black ring after a click. Colour swatches (the
-   fieldset with a "Black" option) keep their own look in sl-color-swatches.css. */
+   Flat, calm chips like the ones pet brands such as Wild One and Tuft + Paw
+   use: thin border when unselected; a light honey tint, a darker border and
+   bold text when chosen. No shadows, lifts or outer rings, and equal-width
+   columns that start from the left. Colour swatches (the fieldset with a
+   "Black" option) keep their own look in sl-color-swatches.css. */
 
 variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) {
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  justify-content: start;
+  gap: 8px;
+}
+
+variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) legend {
+  grid-column: 1 / -1;
 }
 
 variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) label.variant-option__button-label:not(.variant-option__button-label--has-swatch) {
   min-height: 46px;
-  padding: 10px 20px;
-  border: 1.5px solid rgb(122 67 20 / 0.18);
-  border-radius: 999px;
-  background: #fffaf1;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid rgb(42 35 28 / 0.2);
+  border-radius: 10px;
+  background: #fffdf8;
   color: #2a231c;
   font-weight: 500;
-  letter-spacing: 0.01em;
   overflow: visible;
-  box-shadow: 0 1px 2px rgb(42 35 28 / 0.05);
+  box-shadow: none;
+  transform: none;
   transition:
-    background-color 0.18s ease,
-    border-color 0.18s ease,
-    color 0.18s ease,
-    box-shadow 0.18s ease,
-    transform 0.18s ease;
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 /* Drop the theme's fake border and sliding pill. */
@@ -36,72 +44,51 @@ variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) 
 }
 
 variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) label.variant-option__button-label:not(.variant-option__button-label--has-swatch):hover {
-  border-color: rgb(122 67 20 / 0.5);
-  background: #fff4dd;
+  border-color: rgb(122 67 20 / 0.6);
+  background: #fffdf8;
   color: #2a231c;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgb(122 67 20 / 0.12);
 }
 
-variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) label.variant-option__button-label:not(.variant-option__button-label--has-swatch):active {
-  transform: translateY(0) scale(0.97);
-}
-
-/* Selected: warm honey fill with a brown edge, and a little pop. */
+/* Selected: light honey tint, darker edge, bold text. The 1px box-shadow
+   thickens the border without nudging the text. */
 variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) label.variant-option__button-label:not(.variant-option__button-label--has-swatch):has(:checked),
 variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) label.variant-option__button-label:not(.variant-option__button-label--has-swatch):has(:checked):hover {
   border-color: #7a4314;
-  background: #f6d27f;
+  background: #fbe6b3;
   color: #3a2410;
   font-weight: 600;
-  transform: none;
-  box-shadow: 0 3px 0 #7a4314;
-  animation: sl-chip-pop 0.28s ease;
+  box-shadow: inset 0 0 0 1px #7a4314;
 }
 
-@keyframes sl-chip-pop {
-  0% { transform: scale(0.94); }
-  60% { transform: scale(1.04); }
-  100% { transform: scale(1); }
-}
-
-/* Keyboard focus: soft honey ring instead of the hard black outline. */
+/* No ring after a mouse click; keyboard users get a thin offset outline
+   on buttons they move to that aren't already the chosen one. */
 variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) label.variant-option__button-label:not(.variant-option__button-label--has-swatch):has(:focus-visible) {
   outline: none;
-  box-shadow:
-    0 0 0 3px #fffaf1,
-    0 0 0 5px rgb(122 67 20 / 0.55);
 }
-variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) label.variant-option__button-label:not(.variant-option__button-label--has-swatch):has(:checked):has(:focus-visible) {
-  box-shadow:
-    0 3px 0 #7a4314,
-    0 0 0 3px #fffaf1,
-    0 0 0 5px rgb(122 67 20 / 0.55);
+variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) label.variant-option__button-label:not(.variant-option__button-label--has-swatch):not(:has(:checked)):has(:focus-visible) {
+  outline: 2px solid #7a4314;
+  outline-offset: 2px;
 }
 
-/* Sold out: dashed and faded, still clickable to see it. */
+/* Sold out: faded and crossed out. */
 variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) label.variant-option__button-label:not(.variant-option__button-label--has-swatch):has([data-option-available='false']) {
-  border: 1.5px dashed rgb(122 67 20 / 0.25);
+  border-style: dashed;
   background: transparent;
   color: rgb(42 35 28 / 0.45);
-  box-shadow: none;
   text-decoration: line-through;
 }
 
 @media screen and (max-width: 749px) {
   variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) {
-    gap: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
   }
   variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) label.variant-option__button-label:not(.variant-option__button-label--has-swatch) {
     min-height: 44px;
-    padding: 8px 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   variant-picker fieldset.variant-option--buttons:not(:has(input[value="Black"])) label.variant-option__button-label:not(.variant-option__button-label--has-swatch) {
     transition: none;
-    animation: none !important;
-    transform: none !important;
   }
 }
