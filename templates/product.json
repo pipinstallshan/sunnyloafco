@@ -376,7 +376,13 @@
                 "product_5": "sunny-kick-catnip-cactus-toys-5-pack",
                 "note_5": "<p>The cacti range from about 9 to 16 cm. They're filled with catnip, not cotton, so put them away between games to keep the scent fresh.</p>",
                 "product_6": "sunny-kick-catnip-plush-mice-6-pack",
-                "note_6": "<p>Each mouse is about 11 cm long including the tail. Colours are mixed and can vary. Check the rope tails now and then and replace any mouse that's coming apart.</p>"
+                "note_6": "<p>Each mouse is about 11 cm long including the tail. Colours are mixed and can vary. Check the rope tails now and then and replace any mouse that's coming apart.</p>",
+                "product_7": "sunny-climb-cactus-cat-tree-twin-post-plant",
+                "note_7": "<p>Measure from floor to ceiling first. This tree fits rooms 230–252 cm high (90.5–100.4 in, about 7.5–8.3 ft) and holds up to 45 lb (20.5 kg) in total.</p>",
+                "product_8": "sunny-climb-cactus-cat-tree-twin-post-condo",
+                "note_8": "<p>Measure from floor to ceiling first. This tree fits rooms 216–285 cm high (85.1–112.2 in, about 7.1–9.4 ft).</p>",
+                "product_9": "sunny-climb-cactus-cat-tree-single-hammock",
+                "note_9": "<p>Measure from floor to ceiling first. This tree fits rooms 229–275 cm high (90–108 in, about 7.5–9.0 ft), and it takes up very little floor space.</p>"
               },
               "blocks": {}
             }
@@ -782,7 +788,13 @@
             "emoji": "🧺",
             "text": "<p>Beige, grey, cream and blue, each about 11 cm with the tail. Keep a few in a basket and hand out a fresh one when the old favourite goes under the sofa.</p>"
           }
-        }
+        },
+        "twinplant_1": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-twin-post-plant", "product_image_number": 1, "theme_image": "sl-story-twinplant-1.jpg", "heading": "A hammock for every nap.", "emoji": "😴", "text": "<p>Two woven hammocks, one up high and one halfway, so the sleepy cat and the nosy cat both get a spot in the sun.</p>"}},
+        "twinplant_2": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-twin-post-plant", "product_image_number": 1, "theme_image": "sl-story-twinplant-2.jpg", "heading": "Scratch here, not the sofa.", "emoji": "🐾", "text": "<p>Sisal wraps run up both posts, and there's a scratching ramp at the bottom with the condo right above it for a hideaway.</p>"}},
+        "twincondo_1": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-twin-post-condo", "product_image_number": 1, "theme_image": "sl-story-twincondo-1.jpg", "heading": "A hideaway halfway up.", "emoji": "🌵", "text": "<p>The soft condo sits in the middle of the tree, high enough to feel safe and low enough for older cats to reach.</p>"}},
+        "twincondo_2": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-twin-post-condo", "product_image_number": 1, "theme_image": "sl-story-twincondo-2.jpg", "heading": "Room for two.", "emoji": "🧡", "text": "<p>Two posts, two hammocks and plenty of platforms, so cats who share a home don't have to share a perch.</p>"}},
+        "hammock_1": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-single-hammock", "product_image_number": 1, "theme_image": "sl-story-hammock-1.jpg", "heading": "The best seat by the window.", "emoji": "☀️", "text": "<p>A woven hammock right at the top, where the light comes in. Most cats claim it on day one.</p>"}},
+        "hammock_2": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-single-hammock", "product_image_number": 1, "theme_image": "sl-story-hammock-2.jpg", "heading": "Something to bat at.", "emoji": "🧶", "text": "<p>A pom-pom toy hangs from one of the platforms for a quick game between naps. The single post fits a small corner.</p>"}}
       },
       "block_order": [
         "tree_1",
@@ -796,7 +808,13 @@
         "cactus_1",
         "cactus_2",
         "mice_1",
-        "mice_2"
+        "mice_2",
+        "twinplant_1",
+        "twinplant_2",
+        "twincondo_1",
+        "twincondo_2",
+        "hammock_1",
+        "hammock_2"
       ],
       "settings": {
         "color_scheme": "light",

@@ -9,7 +9,7 @@
   assign current_id = p.id | append: ''
   assign note = blank
   if current_id != ''
-    for i in (1..8)
+    for i in (1..12)
       assign pk = 'product_' | append: i
       assign nk = 'note_' | append: i
       assign pid = bs[pk].id | append: ''
@@ -53,6 +53,14 @@
     { "type": "richtext", "id": "note_7", "label": "Note for product 7" },
     { "type": "product", "id": "product_8", "label": "Product 8" },
     { "type": "richtext", "id": "note_8", "label": "Note for product 8" },
+    { "type": "product", "id": "product_9", "label": "Product 9" },
+    { "type": "richtext", "id": "note_9", "label": "Note for product 9" },
+    { "type": "product", "id": "product_10", "label": "Product 10" },
+    { "type": "richtext", "id": "note_10", "label": "Note for product 10" },
+    { "type": "product", "id": "product_11", "label": "Product 11" },
+    { "type": "richtext", "id": "note_11", "label": "Note for product 11" },
+    { "type": "product", "id": "product_12", "label": "Product 12" },
+    { "type": "richtext", "id": "note_12", "label": "Note for product 12" },
     { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 0 },
     { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 0 }
   ],
