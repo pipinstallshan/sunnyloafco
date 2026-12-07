@@ -185,15 +185,17 @@
 
 /* ---------- Bundle deal line (e.g. "Buy 2: $169.99 $189.98") ---------- */
 .product-card__content:has(.sl-card-meta) .sl-card-bundle {
-  grid-column: 1 / -1;
-  grid-row: 5;
+  grid-column: 2;
+  grid-row: 4;
+  align-self: end;
   justify-self: start;
-  margin: 2px 0 0;
-  padding: 3px 10px;
+  margin: 0 0 1px;
+  padding: 3px 9px;
+  white-space: nowrap;
   border-radius: 999px;
   background: #fbe6b3;
   color: #3a2410;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.3;
 }
 
