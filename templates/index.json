@@ -29,7 +29,7 @@
         "feature_3": "Tracking on every order",
         "feature_3_icon": "paw",
         "product": "sunny-climb-cactus-cat-tree-floor-to-ceiling",
-        "product_image": 3,
+        "product_image": 3, "theme_image": "sl-hero-loaf.jpg", "theme_image_alt": "A ginger cat loafing on a plush raised cat sofa bed in a sunbeam, with a green cactus cat tree behind",
         "overlay_opacity": 40,
         "show_glow": true,
         "focal_x": 70,

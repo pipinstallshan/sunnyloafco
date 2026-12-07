@@ -110,7 +110,16 @@
       {{ hero_content }}
       <div class="sl-hero__visual">
         <div class="sl-hero__frame">
-          {%- if hero_img != blank -%}
+          {%- if s.image == blank and s.theme_image != blank -%}
+            <img
+              src="{{ s.theme_image | asset_url }}"
+              width="1280"
+              height="1600"
+              alt="{{ s.theme_image_alt | default: shop.name | escape }}"
+              loading="eager"
+              fetchpriority="high"
+            >
+          {%- elsif hero_img != blank -%}
             {{
               hero_img
               | image_url: width: 840
@@ -300,6 +309,8 @@
       "content": "Upload an image, or pick a product to use one of its photos until you have your own lifestyle shots."
     },
     { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "theme_image", "label": "Or: image file in the theme", "info": "Split layout. File name from the theme's assets folder, e.g. sl-hero-loaf.jpg. Used when no image is uploaded above." },
+    { "type": "text", "id": "theme_image_alt", "label": "Alt text for the theme image" },
     { "type": "product", "id": "product", "label": "Or use a product photo" },
     { "type": "range", "id": "product_image", "label": "Product photo number", "min": 1, "max": 10, "step": 1, "default": 1 },
     { "type": "image_picker", "id": "mobile_image", "label": "Mobile image", "info": "Text-over-photo layout only. Optional." },
