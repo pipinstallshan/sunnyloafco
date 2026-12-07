@@ -1,0 +1,136 @@
+{%- doc -%}
+  "Buy 2 and save" box on the product page. Shows only on the chosen product.
+  The saving itself comes from an automatic discount in Shopify admin
+  (Discounts); keep the bundle price here in step with that discount.
+{%- enddoc -%}
+{%- liquid
+  assign bs = block.settings
+  assign p = product
+  assign show = false
+  if p != blank and bs.product != blank and bs.product.id == p.id and bs.bundle_price != blank
+    assign show = true
+  endif
+  if show
+    assign qty = bs.quantity
+    assign v = p.selected_or_first_available_variant
+    assign regular_total = v.price | times: qty
+    assign bundle_total = bs.bundle_price | strip | remove: '$' | remove: ',' | times: 100 | round
+    assign saving = regular_total | minus: bundle_total
+    assign each = bundle_total | divided_by: qty
+    if saving <= 0
+      assign show = false
+    endif
+  endif
+-%}
+{%- if show -%}
+  <div class="sl-bundle spacing-style" style="{% render 'spacing-style', settings: bs %}" {{ block.shopify_attributes }}>
+    <div class="sl-bundle__top">
+      <span class="sl-bundle__tag">{{ bs.tag }}</span>
+      <span class="sl-bundle__save">Save {{ saving | money }}</span>
+    </div>
+    <p class="sl-bundle__title">{{ bs.heading }}</p>
+    <p class="sl-bundle__price">
+      <span class="sl-bundle__now">{{ bundle_total | money }}</span>
+      <s class="sl-bundle__was"><span class="visually-hidden">Regular price </span>{{ regular_total | money }}</s>
+    </p>
+    <p class="sl-bundle__note">{{ each | money }} each. {{ bs.note }}</p>
+    <form method="post" action="{{ routes.cart_add_url }}" class="sl-bundle__form">
+      <input type="hidden" name="id" value="{{ v.id }}">
+      <input type="hidden" name="quantity" value="{{ qty }}">
+      <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
+      <button type="submit" class="button sl-bundle__button"{% unless v.available %} disabled{% endunless %}>
+        {%- if v.available -%}{{ bs.button_label }}{%- else -%}Sold out{%- endif -%}
+      </button>
+    </form>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="sl-editor-note" {{ block.shopify_attributes }}>Bundle offer: pick the product and bundle price.</div>
+{%- endif -%}
+
+{% stylesheet %}
+  .sl-bundle {
+    display: grid;
+    gap: 6px;
+    padding: 16px 18px;
+    border: 1.5px solid rgb(122 67 20 / 0.35);
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff6e0, #fbe6b3);
+  }
+  .sl-bundle__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .sl-bundle__tag {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7a4314;
+  }
+  .sl-bundle__save {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #b5442f;
+    color: #fff8ec;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .sl-bundle__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: #2a231c;
+  }
+  .sl-bundle__price {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+  }
+  .sl-bundle__now {
+    font-size: 24px;
+    font-weight: 700;
+    color: #b5442f;
+  }
+  .sl-bundle__was {
+    font-size: 15px;
+    color: rgb(42 35 28 / 0.5);
+    text-decoration-thickness: 1px;
+  }
+  .sl-bundle__note {
+    margin: 0;
+    font-size: 13px;
+    color: rgb(42 35 28 / 0.7);
+  }
+  .sl-bundle__form {
+    margin-top: 6px;
+  }
+  .sl-bundle__button {
+    width: 100%;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Bundle offer",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Show on this product" },
+    { "type": "range", "id": "quantity", "label": "How many in the bundle", "min": 2, "max": 5, "step": 1, "default": 2 },
+    {
+      "type": "text",
+      "id": "bundle_price",
+      "label": "Bundle price (total)",
+      "info": "e.g. 169.99. Must match the automatic discount set up in Shopify admin → Discounts."
+    },
+    { "type": "text", "id": "tag", "label": "Small label", "default": "Bundle & save" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Buy 2 trees" },
+    { "type": "text", "id": "note", "label": "Note under the price", "default": "The discount comes off automatically in your cart." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add 2 to cart" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 0 }
+  ],
+  "presets": [{ "name": "Bundle offer" }]
+}
+{% endschema %}
