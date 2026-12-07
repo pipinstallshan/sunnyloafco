@@ -3266,6 +3266,15 @@ product-recommendations .resource-list--grid {
   justify-content: start;
 }
 
+/* Phones: two cards per row, like the catalog, instead of one tall card. */
+@media screen and (max-width: 749px) {
+  product-recommendations .resource-list--grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 12px;
+    row-gap: 24px;
+  }
+}
+
 product-recommendations .product-card__content {
   transition: translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
