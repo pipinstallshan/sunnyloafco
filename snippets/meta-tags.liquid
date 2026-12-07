@@ -19,10 +19,16 @@
 >
 
 {%- liquid
+  assign default_description = 'Cactus cat trees, a raised plush sofa, and everyday cat toys. Free US shipping on orders over $49, tracking on every order, 30-day returns.'
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: shop.name
+  assign og_description = page_description | default: shop.description | default: default_description
+
+  if request.page_type == 'index'
+    assign og_title = 'Cat trees, beds, and toys | Sunny Loaf Co.'
+    assign og_description = default_description
+  endif
 
   if request.page_type == 'product'
     assign og_type = 'product'
@@ -104,10 +110,14 @@
 >
 
 <title>
-  {{ page_title }}
-  {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-  {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-  {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  {%- if request.page_type == 'index' -%}
+    {{ og_title | escape }}
+  {%- else -%}
+    {{ page_title }}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  {%- endif -%}
 </title>
 
 <link
@@ -115,9 +125,9 @@
   href="{{ canonical_url }}"
 >
 
-{% if page_description %}
+{% if request.page_type == 'index' or page_description %}
   <meta
     name="description"
-    content="{{ page_description | escape }}"
+    content="{{ og_description | escape }}"
   >
 {% endif %}
