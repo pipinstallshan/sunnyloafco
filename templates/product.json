@@ -12,23 +12,42 @@
     "main": {
       "type": "product-information",
       "blocks": {
+        "disclosures": {
+          "type": "disclosures",
+          "settings": {
+            "heading": "Disclosures",
+            "heading_preset": "h4",
+            "open_by_default": false,
+            "icon": "caret",
+            "disclosure_heading_preset": "h5",
+            "text_color": "",
+            "dividers": true,
+            "divider_color": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
         "media-gallery": {
           "type": "_product-media-gallery",
           "static": true,
           "settings": {
-            "media_presentation": "grid",
+            "media_presentation": "carousel",
             "media_columns": "two",
             "image_gap": 4,
             "large_first_image": false,
-            "icons_style": "arrow",
-            "slideshow_controls_style": "counter",
+            "icons_style": "chevron",
+            "slideshow_controls_style": "thumbnails",
             "slideshow_mobile_controls_style": "dots",
-            "thumbnail_position": "right",
-            "thumbnail_width": 44,
-            "aspect_ratio": "adapt",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 64,
+            "thumbnail_radius": 10,
+            "aspect_ratio": "1",
             "constrain_to_viewport": true,
-            "media_fit": "contain",
-            "media_radius": 0,
+            "media_fit": "cover",
+            "media_radius": 18,
             "extend_media": false,
             "zoom": true,
             "video_loop": false,
@@ -53,11 +72,13 @@
             "gap": 28,
             "sticky_details_desktop": true,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 24,
             "padding-block-end": 24,
@@ -84,6 +105,7 @@
                 "height": "fit",
                 "custom_height": 100,
                 "background_media": "none",
+                "background_color": "",
                 "video_position": "cover",
                 "background_image_position": "cover",
                 "toggle_overlay": false,
@@ -93,6 +115,7 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 0,
                 "link": "",
                 "open_in_new_tab": false,
@@ -118,6 +141,7 @@
                     "letter_spacing": "normal",
                     "case": "none",
                     "wrap": "pretty",
+                    "text_color": "",
                     "background": false,
                     "background_color": "#00000026",
                     "corner_radius": 0,
@@ -128,12 +152,21 @@
                   },
                   "blocks": {}
                 },
+                "sl_rating_1": {
+                  "type": "sl-rating",
+                  "settings": {
+                    "show_manual_fallback": true,
+                    "padding-block-start": 4,
+                    "padding-block-end": 0
+                  },
+                  "blocks": {}
+                },
                 "price_tVjtKg": {
                   "type": "price",
                   "settings": {
                     "show_sale_price_first": true,
                     "show_installments": true,
-                    "show_tax_info": true,
+                    "show_tax_info": false,
                     "type_preset": "paragraph",
                     "width": "100%",
                     "alignment": "left",
@@ -142,17 +175,45 @@
                     "line_height": "normal",
                     "letter_spacing": "normal",
                     "case": "none",
+                    "text_color": "",
                     "padding-block-start": 4,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
                   },
                   "blocks": {}
+                },
+                "sl_delivery_1": {
+                  "type": "sl-delivery",
+                  "settings": {
+                    "shipping_text": "Free US shipping on orders over $49",
+                    "show_window": true,
+                    "window_prefix": "Arrives about",
+                    "processing_min": 1,
+                    "processing_max": 3,
+                    "transit_min": 5,
+                    "transit_max": 10,
+                    "padding-block-start": 4,
+                    "padding-block-end": 0
+                  },
+                  "blocks": {}
+                },
+                "sl_breadcrumb_1": {
+                  "type": "sl-breadcrumb",
+                  "settings": {
+                    "catalog_label": "Catalog",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
+                "sl_breadcrumb_1",
                 "text_xpVMaM",
-                "price_tVjtKg"
+                "sl_rating_1",
+                "price_tVjtKg",
+                "sl_delivery_1"
               ]
             },
             "divider_VJhene": {
@@ -172,7 +233,16 @@
               "type": "variant-picker",
               "settings": {
                 "variant_style": "buttons",
-                "show_swatches": false,
+                "show_swatches": true,
+                "option_label_text_color": "",
+                "variant_style_class": "default",
+                "custom_variant_background": "{{ settings.color_palette.background }}",
+                "custom_variant_text": "{{ settings.color_palette.foreground }}",
+                "custom_variant_border": "{{ settings.color_palette.foreground }}",
+                "selected_variant_style_class": "default",
+                "custom_selected_variant_background": "{{ settings.color_palette.foreground }}",
+                "custom_selected_variant_text": "{{ settings.color_palette.background }}",
+                "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
                 "alignment": "left",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
@@ -181,12 +251,42 @@
               },
               "blocks": {}
             },
+            "sl_specs_1": {
+              "type": "sl-spec-strip",
+              "settings": {
+                "heading": "Dimensions",
+                "label_width": "Width",
+                "label_height": "Height",
+                "label_length": "Length",
+                "label_capacity": "Holds up to",
+                "label_material": "Material",
+                "padding-block-start": 4,
+                "padding-block-end": 4
+              },
+              "blocks": {}
+            },
             "buy_buttons_eYQEYi": {
               "type": "buy-buttons",
               "settings": {
                 "stacking": true,
+                "text_color": "",
                 "show_pickup_availability": false,
+                "show_physical_stores": true,
                 "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -196,14 +296,24 @@
                 "quantity": {
                   "type": "quantity",
                   "static": true,
-                  "settings": {},
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
                   "blocks": {}
                 },
                 "add-to-cart": {
                   "type": "add-to-cart",
                   "static": true,
                   "settings": {
-                    "style_class": "button"
+                    "style_class": "button",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}"
                   },
                   "blocks": {}
                 },
@@ -216,28 +326,64 @@
               },
               "block_order": []
             },
-            "text_aEtTtq": {
-              "type": "text",
-              "name": "t:names.product_description",
+            "sl_badges_1": {
+              "type": "sl-trust-badges",
               "settings": {
-                "text": "{{ closest.product.description }}",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
+                "columns": 2,
+                "icon_1": "shipping",
+                "badge_1": "Ships from the US with tracking",
+                "icon_2": "returns",
+                "badge_2": "30-day returns",
+                "icon_3": "secure",
+                "badge_3": "Secure checkout",
+                "icon_4": "support",
+                "badge_4": "Friendly email support",
+                "padding-block-start": 8,
+                "padding-block-end": 0
+              },
+              "blocks": {}
+            },
+            "sl_tabs_1": {
+              "type": "sl-product-tabs",
+              "settings": {
+                "open_first": true,
+                "features_use_description": true,
+                "features_title": "Features",
+                "features": "<ul><li>Materials, sizes, and what's included are listed in the description</li><li>Measure the spot in your home before you order</li><li>Questions? Email hello@sunnyloafco.com</li></ul>",
+                "details_title": "Details & care",
+                "details": "<p>Care depends on the product. The description lists anything specific, such as a washable cover. If it does not, spot-clean with a damp cloth and let it dry fully before use.</p><p>Sizes are approximate. Questions about a product or its care? Email <a href=\"mailto:hello@sunnyloafco.com\">hello@sunnyloafco.com</a>.</p>",
+                "shipping_title": "Shipping & returns",
+                "shipping": "<p>Free standard shipping on US orders over $49. For orders of $49 or under, the shipping cost shows at checkout before you pay. Orders usually process in 1 to 3 business days, then delivery typically takes about 5 to 10 business days. You get a tracking number by email when your order ships. These times are estimates, not guarantees.</p><p>You have 30 days from delivery to start a return. If something arrives damaged or wrong, email us within 7 days of delivery with photos. Read the full <a href=\"/policies/shipping-policy\">Shipping policy</a> and <a href=\"/policies/refund-policy\">Refund policy</a>.</p>",
+                "padding-block-start": 8,
+                "padding-block-end": 0
+              },
+              "blocks": {}
+            },
+            "sl_bundle_1": {"type": "sl-bundle-offer", "settings": {"product": "sunny-climb-cactus-cat-tree-floor-to-ceiling", "deal_each": "84.99", "deal_min": 2, "tiers": 3, "popular": 2, "popular_label": "Most popular", "heading": "Bundle & save", "note": "The bundle price comes off automatically in your cart.", "padding-block-start": 0, "padding-block-end": 0}, "blocks": {}},
+            "sl_buy_note_1": {
+              "type": "sl-buy-note",
+              "settings": {
+                "heading": "Before you buy",
+                "product_1": "sunny-climb-cactus-cat-tree-floor-to-ceiling",
+                "note_1": "<p>Measure from floor to ceiling first. This tree fits rooms 210–274 cm high (82.7–107.8 in, about 6.9–9.0 ft).</p>",
+                "product_2": "sunny-lounge-raised-cat-sofa-bed",
+                "note_2": "<p>It's about 54.5 x 44 x 27 cm. Measure the spot you have in mind before you order.</p>",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "product_3": "sunny-kick-crinkle-fish-kicker-toys-3-pack",
+                "note_3": "<p>Each fish is about 25 × 10 cm. They're filled with catnip and crinkle paper, so tidy them away after play and replace any that get torn.</p>",
+                "product_4": "sunny-step-double-layer-honeycomb-litter-mat",
+                "note_4": "<p>Measure the floor in front of the litter box and pick the size that covers where your cat steps out. The litter box and litter aren't included.</p>",
+                "product_5": "sunny-kick-catnip-cactus-toys-5-pack",
+                "note_5": "<p>The cacti range from about 9 to 16 cm. They're filled with catnip, not cotton, so put them away between games to keep the scent fresh.</p>",
+                "product_6": "sunny-kick-catnip-plush-mice-6-pack",
+                "note_6": "<p>Each mouse is about 11 cm long including the tail. Colours are mixed and can vary. Check the rope tails now and then and replace any mouse that's coming apart.</p>",
+                "product_7": "sunny-climb-cactus-cat-tree-twin-post-plant",
+                "note_7": "<p>Measure from floor to ceiling first. This tree fits rooms 230–252 cm high (90.5–100.4 in, about 7.5–8.3 ft) and holds up to 45 lb (20.5 kg) in total.</p>",
+                "product_8": "sunny-climb-cactus-cat-tree-twin-post-condo",
+                "note_8": "<p>Measure from floor to ceiling first. This tree fits rooms 216–285 cm high (85.1–112.2 in, about 7.1–9.4 ft).</p>",
+                "product_9": "sunny-climb-cactus-cat-tree-single-hammock",
+                "note_9": "<p>Measure from floor to ceiling first. This tree fits rooms 229–275 cm high (90–108 in, about 7.5–9.0 ft), and it takes up very little floor space.</p>"
               },
               "blocks": {}
             }
@@ -246,17 +392,13 @@
             "group_icgrde",
             "divider_VJhene",
             "variant_picker_R3rGDr",
+            "sl_specs_1",
+            "sl_buy_note_1",
+            "sl_bundle_1",
             "buy_buttons_eYQEYi",
-            "text_aEtTtq"
+            "sl_badges_1",
+            "sl_tabs_1"
           ]
-        },
-        "disclosures": {
-          "type": "disclosures",
-          "settings": {
-            "padding-block-start": 0,
-            "padding-block-end": 0
-          },
-          "blocks": {}
         }
       },
       "block_order": [
@@ -265,11 +407,24 @@
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
-        "equal_columns": false,
+        "equal_columns": true,
         "limit_details_width": false,
         "gap": 48,
+        "enable_sticky_add_to_cart": true,
+        "background_color": "",
         "padding-block-start": 0,
         "padding-block-end": 0
+      }
+    },
+    "sl_reviews": {
+      "type": "sl-reviews",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "light",
+        "eyebrow": "Reviews",
+        "heading": "Customer reviews",
+        "padding_top": 56,
+        "padding_bottom": 56
       }
     },
     "product_recommendations_qggXJq": {
@@ -279,7 +434,7 @@
           "type": "text",
           "name": "t:names.header",
           "settings": {
-            "text": "<h2>You may also like </h2>",
+            "text": "<h2>You may also like</h2>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -290,6 +445,7 @@
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
+            "text_color": "",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -306,9 +462,11 @@
           "static": true,
           "settings": {
             "product_card_gap": 8,
+            "background_color": "",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 8,
@@ -320,11 +478,12 @@
               "type": "_product-card-gallery",
               "name": "t:names.product_card_media",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "portrait",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
-                "border_radius": 0,
+                "border_color": "",
+                "border_radius": 16,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -340,12 +499,13 @@
                 "max_width": "normal",
                 "alignment": "left",
                 "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
+                "font": "var(--font-heading--family)",
+                "font_size": "1.125rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -370,6 +530,7 @@
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
+                "text_color": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -403,13 +564,275 @@
         "icons_shape": "none",
         "section_width": "page-width",
         "gap": 28,
+        "background_color": "",
         "padding-block-start": 48,
         "padding-block-end": 48
+      }
+    },
+    "sl_recently_viewed": {
+      "type": "sl-recently-viewed",
+      "settings": {
+        "color_scheme": "light",
+        "heading": "Recently viewed",
+        "max_products": 4,
+        "padding_top": 48,
+        "padding_bottom": 56
+      },
+      "disabled": true
+    },
+    "17956285994f09856d": {
+      "type": "_blocks",
+      "blocks": {
+        "judge_me_reviews_review_widget_x3GtWr": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_x3GtWr"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "1796416665eaa6de99": {
+      "type": "_blocks",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "sl_story": {
+      "type": "sl-story-rows",
+      "blocks": {
+        "tree_1": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-climb-cactus-cat-tree-floor-to-ceiling",
+            "product_image_number": 3,
+            "heading": "A climbing post, floor to ceiling",
+            "emoji": "🌵",
+            "text": "<p>Sisal posts for scratching, a hammock, a condo, and a ramp. Indoor cats get a whole climbing spot from the floor up to the ceiling.</p>",
+            "theme_image": "sl-story-tree-1.jpg"
+          }
+        },
+        "tree_2": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-climb-cactus-cat-tree-floor-to-ceiling",
+            "product_image_number": 2,
+            "heading": "Fits your ceiling, snug and steady.",
+            "emoji": "📏",
+            "text": "<p>The pole adjusts from 210 to 274 cm (82.7–107.8 in, about 6.9–9.0 ft) and presses up against the ceiling. Measure your room first and it'll sit snug in the space you have.</p>",
+            "theme_image": "sl-story-tree-2.jpg"
+          }
+        },
+        "sofa_1": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-lounge-raised-cat-sofa-bed",
+            "product_image_number": 7,
+            "heading": "Raised off the floor",
+            "emoji": "☀️",
+            "text": "<p>Wooden legs raise it just off the floor, and the shaggy cover is soft to knead. The cover lifts off to wash.</p>",
+            "theme_image": "sl-story-sofa-1.jpg"
+          }
+        },
+        "sofa_2": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-lounge-raised-cat-sofa-bed",
+            "product_image_number": 5,
+            "heading": "Easy to keep fresh.",
+            "emoji": "🧺",
+            "text": "<p>The shaggy cover lifts off, so you can wash it whenever it needs it. The frame stays put and nothing needs taking apart.</p>",
+            "theme_image": "sl-story-sofa-2.jpg"
+          }
+        },
+        "fish_1": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-kick-crinkle-fish-kicker-toys-3-pack",
+            "product_image_number": 1,
+            "theme_image": "sl-story-fish-1.jpg",
+            "heading": "Made for bunny kicks",
+            "emoji": "🐟",
+            "text": "<p>A plush fish long enough to wrap their paws around and give a proper bunny kick. Crinkle paper rustles inside, and each one is filled with catnip.</p>"
+          }
+        },
+        "fish_2": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-kick-crinkle-fish-kicker-toys-3-pack",
+            "product_image_number": 2,
+            "theme_image": "sl-story-fish-2.jpg",
+            "heading": "One of each colour.",
+            "emoji": "🎨",
+            "text": "<p>Red, yellow and green, each about 25 × 10 cm. Leave one out and tuck two away, then swap them in when the first one stops being exciting.</p>"
+          }
+        },
+        "mat_1": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-step-double-layer-honeycomb-litter-mat",
+            "product_image_number": 1,
+            "theme_image": "sl-story-mat-1.jpg",
+            "heading": "Litter stays by the box.",
+            "emoji": "🐾",
+            "text": "<p>Cats carry litter out between their toes. The honeycomb top catches it as they step off, so it ends up in the mat instead of down the hallway. The soft foam is easy on paws and won't slide about.</p>"
+          }
+        },
+        "mat_2": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-step-double-layer-honeycomb-litter-mat",
+            "product_image_number": 2,
+            "theme_image": "sl-story-mat-2.jpg",
+            "heading": "Fold it, pour it back.",
+            "emoji": "🧹",
+            "text": "<p>Litter falls through the holes and sits on the solid layer underneath. Fold the mat in half over the box and tip it back in. When it needs a proper clean, rinse it off and let it dry.</p>"
+          }
+        },
+        "cactus_1": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-kick-catnip-cactus-toys-5-pack",
+            "product_image_number": 2,
+            "theme_image": "sl-story-cactus-1.jpg",
+            "heading": "Soft enough to kick and carry",
+            "emoji": "🌵",
+            "text": "<p>Each cactus is soft enough to hug and sized for a bunny kick. They're filled with catnip, not cotton.</p>"
+          }
+        },
+        "cactus_2": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-kick-catnip-cactus-toys-5-pack",
+            "product_image_number": 3,
+            "theme_image": "sl-story-cactus-2.jpg",
+            "heading": "Five to choose from.",
+            "emoji": "🧡",
+            "text": "<p>Dark green, green, light green, orange and yellow, from about 9 to 16 cm. Line them up, toss one across the floor, or leave a couple out and save the rest for later.</p>"
+          }
+        },
+        "mice_1": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-kick-catnip-plush-mice-6-pack",
+            "product_image_number": 2,
+            "theme_image": "sl-story-mice-1.jpg",
+            "heading": "The classic chase.",
+            "emoji": "🐭",
+            "text": "<p>Small enough to bat across the floor and chase down the hall. The braided rope tail gives them something to grab, and the catnip inside keeps the game going.</p>"
+          }
+        },
+        "mice_2": {
+          "type": "row",
+          "settings": {
+            "only_product": "sunny-kick-catnip-plush-mice-6-pack",
+            "product_image_number": 3,
+            "theme_image": "sl-story-mice-2.jpg",
+            "heading": "Six mice, mixed colours.",
+            "emoji": "🧺",
+            "text": "<p>Beige, grey, cream and blue, each about 11 cm with the tail. Keep a few in a basket and hand out a fresh one when the old favourite goes under the sofa.</p>"
+          }
+        },
+        "twinplant_1": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-twin-post-plant", "product_image_number": 1, "theme_image": "sl-story-twinplant-1.jpg", "heading": "A hammock for every nap.", "emoji": "😴", "text": "<p>Two woven hammocks, one up high and one halfway, so two cats don't have to share a seat.</p>"}},
+        "twinplant_2": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-twin-post-plant", "product_image_number": 1, "theme_image": "sl-story-twinplant-2.jpg", "heading": "Scratch here, not the sofa.", "emoji": "🐾", "text": "<p>Sisal wraps run up both posts, and there's a scratching ramp at the bottom with the condo right above it for a hideaway.</p>"}},
+        "twincondo_1": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-twin-post-condo", "product_image_number": 1, "theme_image": "sl-story-twincondo-1.jpg", "heading": "A hideaway halfway up.", "emoji": "🌵", "text": "<p>The soft condo sits in the middle of the tree, high enough to feel safe and low enough for older cats to reach.</p>"}},
+        "twincondo_2": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-twin-post-condo", "product_image_number": 1, "theme_image": "sl-story-twincondo-2.jpg", "heading": "Room for two.", "emoji": "🧡", "text": "<p>Two posts, two hammocks and plenty of platforms, so cats who share a home don't have to share a perch.</p>"}},
+        "hammock_1": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-single-hammock", "product_image_number": 1, "theme_image": "sl-story-hammock-1.jpg", "heading": "The best seat by the window.", "emoji": "☀️", "text": "<p>A woven hammock near the top of the post, next to the upper platforms.</p>"}},
+        "hammock_2": {"type": "row", "settings": {"only_product": "sunny-climb-cactus-cat-tree-single-hammock", "product_image_number": 1, "theme_image": "sl-story-hammock-2.jpg", "heading": "Something to bat at.", "emoji": "🧶", "text": "<p>A pom-pom toy hangs from one of the platforms for a quick game between naps. The single post fits a small corner.</p>"}}
+      },
+      "block_order": [
+        "tree_1",
+        "tree_2",
+        "sofa_1",
+        "sofa_2",
+        "fish_1",
+        "fish_2",
+        "mat_1",
+        "mat_2",
+        "cactus_1",
+        "cactus_2",
+        "mice_1",
+        "mice_2",
+        "twinplant_1",
+        "twinplant_2",
+        "twincondo_1",
+        "twincondo_2",
+        "hammock_1",
+        "hammock_2"
+      ],
+      "settings": {
+        "color_scheme": "light",
+        "start_side": "left",
+        "padding_top": 56,
+        "padding_bottom": 56
       }
     }
   },
   "order": [
     "main",
-    "product_recommendations_qggXJq"
+    "sl_story",
+    "sl_reviews",
+    "product_recommendations_qggXJq",
+    "sl_recently_viewed",
+    "17956285994f09856d",
+    "1796416665eaa6de99"
   ]
 }

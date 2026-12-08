@@ -17,7 +17,7 @@
         "announcement_BxgCk9": {
           "type": "_announcement",
           "settings": {
-            "text": "Welcome to our store",
+            "text": "Free US shipping on orders over $49",
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",
@@ -39,7 +39,8 @@
         "padding-block-start": 15,
         "padding-block-end": 15,
         "divider_color": "{{ settings.color_palette.color3 }}"
-      }
+      },
+      "disabled": true
     },
     "header_section": {
       "type": "header",
@@ -99,9 +100,59 @@
         "enable_transparent_header_product": false,
         "enable_transparent_header_collection": false
       }
+    },
+    "sl_marquee": {
+      "type": "sl-announcement-marquee",
+      "blocks": {
+        "msg_shipping": {
+          "type": "message",
+          "settings": {
+            "emoji": "📦",
+            "text": "Free US shipping on orders over $49",
+            "link": ""
+          }
+        },
+        "msg_tracking": {
+          "type": "message",
+          "settings": {
+            "emoji": "🐾",
+            "text": "Tracking on every order",
+            "link": ""
+          }
+        },
+        "msg_returns": {
+          "type": "message",
+          "settings": {
+            "emoji": "😺",
+            "text": "30-day easy returns",
+            "link": ""
+          }
+        },
+        "msg_delivery": {
+          "type": "message",
+          "settings": {
+            "emoji": "☀️",
+            "text": "Ships in 1–3 business days",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "msg_shipping",
+        "msg_tracking",
+        "msg_returns",
+        "msg_delivery"
+      ],
+      "settings": {
+        "background_color": "#2A231C",
+        "text_color": "#F8F1E3",
+        "duration": 60,
+        "padding": 10
+      }
     }
   },
   "order": [
+    "sl_marquee",
     "header_announcements_9jGBFp",
     "header_section"
   ]

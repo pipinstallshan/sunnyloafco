@@ -11,7 +11,7 @@
       "@theme/component": "{{ 'component.js' | asset_url }}",
       "@theme/dialog": "{{ 'dialog.js' | asset_url }}",
       "@theme/events": "{{ 'events.js' | asset_url }}",
-      "@shopify/events": "https://cdn.shopify.com/storefront/standard-events.js",
+      "@shopify/events": "{{ 'sl-standard-events.js' | asset_url }}",
       "@theme/view-event-elements": "{{ 'view-event-elements.js' | asset_url }}",
       "@theme/focus": "{{ 'focus.js' | asset_url }}",
       "@theme/morph": "{{ 'morph.js' | asset_url }}",
@@ -318,3 +318,11 @@
     },
   };
 </script>
+
+{% render 'sl-variant-prices' %}
+{{ 'sl-color-swatches.css' | asset_url | stylesheet_tag }}
+{{ 'sl-variant-buttons.css' | asset_url | stylesheet_tag }}
+{{ 'sl-cards.css' | asset_url | stylesheet_tag }}
+{{ 'sl-card-price.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sl-instant-price.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'sl-qty-limit.js' | asset_url }}" defer="defer"></script>

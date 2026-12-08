@@ -1,0 +1,299 @@
+{%- doc -%}
+  "Bundle & save" picker on the product page: Buy 1 / Buy 2 / Buy 3 cards.
+  Picking a card sets the quantity on the page's own Add to cart, so the
+  normal cart drawer keeps working. Shows only on the chosen product.
+
+  The lower price itself comes from an automatic discount in Shopify admin
+  (Discounts). Keep "Deal price each" and "Deal starts at" in step with it.
+{%- enddoc -%}
+{%- liquid
+  assign bs = block.settings
+  assign p = product
+  assign show = false
+  if p != blank and bs.product != blank and bs.product.id == p.id and bs.deal_each != blank
+    assign show = true
+  endif
+  if show
+    assign v = p.selected_or_first_available_variant
+    assign unit = v.price
+    assign deal_unit = bs.deal_each | strip | remove: '$' | remove: ',' | times: 100 | round
+    assign deal_min = bs.deal_min
+    assign tiers = bs.tiers
+    if deal_unit >= unit
+      assign show = false
+    endif
+  endif
+-%}
+{%- if show -%}
+  <div class="sl-tiers spacing-style" style="{% render 'spacing-style', settings: bs %}" data-sl-tiers {{ block.shopify_attributes }}>
+    <p class="sl-tiers__title"><span>{{ bs.heading }}</span></p>
+    <div class="sl-tiers__list" role="radiogroup" aria-label="{{ bs.heading | escape }}">
+      {%- for q in (1..tiers) -%}
+        {%- liquid
+          assign regular = unit | times: q
+          assign total = regular
+          if q >= deal_min
+            assign total = deal_unit | times: q
+          endif
+          assign saving = regular | minus: total
+          assign pct = saving | times: 100 | divided_by: regular
+          assign popular = false
+          if q == bs.popular
+            assign popular = true
+          endif
+          assign input_id = 'SlTier-' | append: block.id | append: '-' | append: q
+        -%}
+        <label class="sl-tier{% if popular %} sl-tier--popular{% endif %}" for="{{ input_id }}">
+          <input
+            type="radio"
+            class="sl-tier__radio"
+            id="{{ input_id }}"
+            name="sl-tier-{{ block.id }}"
+            value="{{ q }}"
+            {% if q == 1 %}checked{% endif %}
+          >
+          {%- if popular -%}<span class="sl-tier__flag">{{ bs.popular_label }}</span>{%- endif -%}
+          <span class="sl-tier__dot" aria-hidden="true"></span>
+          <span class="sl-tier__body">
+            <span class="sl-tier__name">
+              Buy {{ q }}
+              {%- if saving > 0 %} <span class="sl-tier__save">Save {{ saving | money }}</span>{% endif -%}
+            </span>
+            <span class="sl-tier__sub">
+              {%- if saving > 0 -%}
+                {{ total | divided_by: q | money }} each · you save {{ pct }}%
+              {%- else -%}
+                Standard price
+              {%- endif -%}
+            </span>
+          </span>
+          <span class="sl-tier__price">
+            <span class="sl-tier__now">{{ total | money }}</span>
+            {%- if saving > 0 -%}
+              <s class="sl-tier__was"><span class="visually-hidden">Regular price </span>{{ regular | money }}</s>
+            {%- endif -%}
+          </span>
+        </label>
+      {%- endfor -%}
+    </div>
+    {%- if bs.note != blank -%}<p class="sl-tiers__note">{{ bs.note }}</p>{%- endif -%}
+  </div>
+
+  <script>
+    (() => {
+      const root = document.currentScript.previousElementSibling;
+      if (!root || root.dataset.slReady) return;
+      root.dataset.slReady = '1';
+      const scope = root.closest('.product-details') || document;
+      const findQty = () => scope.querySelector('quantity-selector-component');
+      const radios = [...root.querySelectorAll('.sl-tier__radio')];
+
+      const setQty = (q) => {
+        const qs = findQty();
+        if (!qs) return;
+        if (typeof qs.setValue === 'function') qs.setValue(String(q));
+        const input = qs.querySelector('input[name="quantity"]');
+        if (input) {
+          input.value = String(q);
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      };
+
+      radios.forEach((r) => r.addEventListener('change', () => r.checked && setQty(r.value)));
+
+      // If the shopper uses the - / + buttons, keep the cards in step.
+      const syncFromQty = () => {
+        const input = findQty()?.querySelector('input[name="quantity"]');
+        if (!input) return;
+        const q = String(parseInt(input.value, 10));
+        radios.forEach((r) => (r.checked = q === r.value));
+      };
+      scope.addEventListener('click', (e) => {
+        if (e.target.closest('.quantity-minus, .quantity-plus')) setTimeout(syncFromQty, 0);
+      });
+      scope.addEventListener('focusout', (e) => {
+        if (e.target.matches('input[name="quantity"]')) setTimeout(syncFromQty, 0);
+      });
+    })();
+  </script>
+{%- elsif request.design_mode -%}
+  <div class="sl-editor-note" {{ block.shopify_attributes }}>Bundle offer: pick the product and the deal price.</div>
+{%- endif -%}
+
+{% stylesheet %}
+  .sl-tiers {
+    display: grid;
+    gap: 10px;
+    margin-block: 6px 4px;
+  }
+  .sl-tiers__title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2a231c;
+  }
+  .sl-tiers__title::before,
+  .sl-tiers__title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgb(42 35 28 / 0.2);
+  }
+  .sl-tiers__list {
+    display: grid;
+    gap: 12px;
+  }
+  .sl-tier {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 1.5px solid rgb(42 35 28 / 0.18);
+    border-radius: 12px;
+    background: #fffdf8;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .sl-tier:hover {
+    border-color: rgb(122 67 20 / 0.55);
+  }
+  .sl-tier:has(.sl-tier__radio:checked) {
+    border-color: #7a4314;
+    background: #fff4dd;
+    box-shadow: 0 0 0 1px #7a4314, 0 4px 14px rgb(122 67 20 / 0.12);
+  }
+  .sl-tier__radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sl-tier:has(.sl-tier__radio:focus-visible) {
+    outline: 2px solid #7a4314;
+    outline-offset: 3px;
+  }
+  .sl-tier__dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid rgb(42 35 28 / 0.35);
+    background: #fff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .sl-tier:has(.sl-tier__radio:checked) .sl-tier__dot {
+    border-color: #7a4314;
+    box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 11px #7a4314;
+  }
+  .sl-tier__body {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .sl-tier__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #2a231c;
+  }
+  .sl-tier__save {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #7a4314;
+    color: #fff8ec;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .sl-tier__sub {
+    font-size: 13px;
+    color: rgb(42 35 28 / 0.68);
+  }
+  .sl-tier__price {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    text-align: right;
+  }
+  .sl-tier__now {
+    font-size: 19px;
+    font-weight: 700;
+    color: #2a231c;
+  }
+  .sl-tier:has(.sl-tier__was) .sl-tier__now {
+    color: #b5442f;
+  }
+  .sl-tier__was {
+    font-size: 14px;
+    color: rgb(42 35 28 / 0.5);
+    text-decoration-thickness: 1px;
+  }
+  .sl-tier__flag {
+    position: absolute;
+    top: -11px;
+    right: 14px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: #7a4314;
+    color: #fff8ec;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .sl-tiers__note {
+    margin: 0;
+    font-size: 13px;
+    color: rgb(42 35 28 / 0.68);
+  }
+  @media screen and (max-width: 749px) {
+    .sl-tier {
+      gap: 10px;
+      padding: 12px 14px;
+    }
+    .sl-tier__name {
+      font-size: 16px;
+    }
+    .sl-tier__now {
+      font-size: 17px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sl-tier,
+    .sl-tier__dot {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Bundle offer",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Show on this product" },
+    {
+      "type": "text",
+      "id": "deal_each",
+      "label": "Deal price each",
+      "info": "e.g. 84.99. Must match the automatic discount in Shopify admin → Discounts."
+    },
+    { "type": "range", "id": "deal_min", "label": "Deal starts at", "min": 2, "max": 5, "step": 1, "default": 2 },
+    { "type": "range", "id": "tiers", "label": "Cards to show (Buy 1 to Buy N)", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "range", "id": "popular", "label": "\"Most popular\" card", "min": 1, "max": 4, "step": 1, "default": 2 },
+    { "type": "text", "id": "popular_label", "label": "Most popular label", "default": "Most popular" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Bundle & save" },
+    { "type": "text", "id": "note", "label": "Note under the cards", "default": "The bundle price comes off automatically in your cart." },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 0 }
+  ],
+  "presets": [{ "name": "Bundle offer" }]
+}
+{% endschema %}

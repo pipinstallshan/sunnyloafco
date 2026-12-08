@@ -1,0 +1,18 @@
+{%- doc -%}
+  Prints a spec value, moving a trailing "(...)" conversion onto its own
+  smaller line, so "21.5 in (54.5 cm)" never breaks in the middle on phones.
+
+  @param {string} value - e.g. "21.5 in (54.5 cm)"
+{%- enddoc -%}
+{%- liquid
+  if value contains ' ('
+    assign main = value | split: ' (' | first
+    assign rest = value | remove_first: main | remove_first: ' ('
+    echo main | escape
+    echo '<span class="sl-specs__alt">('
+    echo rest | escape
+    echo '</span>'
+  else
+    echo value | escape
+  endif
+-%}

@@ -16,7 +16,7 @@
           "type": "text",
           "name": "t:names.title",
           "settings": {
-            "text": "<h1>{{ closest.collection.title }}</h1>",
+            "text": "<h1>{{ closest.collection.title }}<\/h1>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -93,7 +93,8 @@
         "border_radius": 0,
         "padding-block-start": 48,
         "padding-block-end": 48
-      }
+      },
+      "disabled": true
     },
     "main": {
       "type": "main-collection",
@@ -123,7 +124,7 @@
           "type": "_product-card",
           "static": true,
           "settings": {
-            "product_card_gap": 4,
+            "product_card_gap": 8,
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
@@ -137,11 +138,11 @@
             "card-gallery": {
               "type": "_product-card-gallery",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "portrait",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
-                "border_radius": 0,
+                "border_radius": 16,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -157,8 +158,8 @@
                 "max_width": "normal",
                 "alignment": "left",
                 "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
+                "font": "var(--font-heading--family)",
+                "font_size": "1.125rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
@@ -216,21 +217,87 @@
       },
       "settings": {
         "layout_type": "grid",
-        "product_card_size": "medium",
+        "product_card_size": "large",
         "mobile_product_card_size": "small",
         "product_grid_width": "centered",
-        "full_width_on_mobile": true,
-        "columns_gap_horizontal": 16,
-        "columns_gap_vertical": 24,
+        "full_width_on_mobile": false,
+        "columns_gap_horizontal": 28,
+        "columns_gap_vertical": 40,
         "padding-inline-start": 0,
         "padding-inline-end": 0,
         "padding-block-start": 0,
-        "padding-block-end": 32
+        "padding-block-end": 72
+      }
+    },
+    "sl_collection_hero": {
+      "type": "sl-collection-hero",
+      "settings": {
+        "all_eyebrow": "",
+        "all_title": "Everything in the shop",
+        "all_intro": "Cat trees, beds, toys, and a mat for the litter box.",
+        "eyebrow": "Shop by spot",
+        "fallback_intro": "Cosy, sturdy pieces for cats who like a good spot.",
+        "show_count": true,
+        "show_chips": true,
+        "padding_top": 56,
+        "padding_bottom": 28
+      }
+    },
+    "sl_trust": {
+      "type": "sl-trust",
+      "blocks": {
+        "t1": {
+          "type": "item",
+          "settings": {
+            "icon": "shipping",
+            "title": "Free US shipping",
+            "text": "On orders over $49, tracked all the way."
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "icon": "returns",
+            "title": "30-day returns",
+            "text": "Changed your mind? Send it back."
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "icon": "secure",
+            "title": "Secure checkout",
+            "text": "Encrypted, trusted payment."
+          }
+        },
+        "t4": {
+          "type": "item",
+          "settings": {
+            "icon": "support",
+            "title": "Friendly support",
+            "text": "Real replies within one business day."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "settings": {
+        "color_scheme": "accent",
+        "heading": "",
+        "padding_top": 16,
+        "padding_bottom": 64,
+        "style": "card"
       }
     }
   },
   "order": [
+    "sl_collection_hero",
     "section",
-    "main"
+    "main",
+    "sl_trust"
   ]
 }
