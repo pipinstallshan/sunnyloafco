@@ -48,6 +48,8 @@
       data-state="{{ pop_state }}"
       data-delay="{{ settings.sl_popup_delay | default: 20 }}"
       data-snooze="{{ settings.sl_popup_snooze_days | default: 21 }}"
+      data-success-heading="{{ settings.sl_popup_success_heading | escape }}"
+      data-success-text="{{ settings.sl_popup_success_text | escape }}"
       hidden
     >
       <button type="button" class="sl-pop__close" data-sl-pop-close aria-label="Close">
@@ -94,7 +96,7 @@
       if (!pop) return;
       const KEY = 'slSignupPop';
       const START = 'slSignupPopStart';
-      const state = pop.dataset.state;
+      let state = pop.dataset.state;
       const delay = (parseInt(pop.dataset.delay, 10) || 20) * 1000;
       const snoozeDays = parseInt(pop.dataset.snooze, 10) || 21;
 
@@ -120,7 +122,36 @@
         if (e.key === 'Escape' && !pop.hidden) close();
       });
 
-      // Just signed up through this card: confirm it, then stay away.
+      // Signed up without a reload (assets/sl-signup.js). From this card: swap
+      // it to the success message. From another form: just stay away.
+      document.addEventListener('sl:signup-success', (e) => {
+        save({ subscribed: true });
+        if (e.target.id !== 'SlPopupForm') {
+          if (!pop.hidden) close(false);
+          return;
+        }
+        state = 'success';
+        const make = (cls, text, id) => {
+          const el = document.createElement('p');
+          el.className = cls;
+          el.textContent = text;
+          if (id) el.id = id;
+          return el;
+        };
+        const closeBtn = pop.querySelector('[data-sl-pop-close]');
+        const eyebrow = pop.querySelector('.sl-pop__eyebrow');
+        pop.replaceChildren(
+          closeBtn,
+          ...(eyebrow ? [eyebrow] : []),
+          make('sl-pop__title', pop.dataset.successHeading, 'SlPopupTitle'),
+          make('sl-pop__text', pop.dataset.successText),
+          make('sl-pop__fine', "Can't see it? Check your spam or promotions folder.")
+        );
+        pop.setAttribute('aria-live', 'polite');
+        closeBtn.focus({ preventScroll: true });
+      });
+
+      // Just signed up through this card (normal submit): confirm it, then stay away.
       if (state === 'success') {
         save({ subscribed: true });
         if (location.search.includes('customer_posted=true')) {

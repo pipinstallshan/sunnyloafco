@@ -12,7 +12,7 @@
           {%- if s.subhead != blank -%}<p class="sl-subheading">{{ s.subhead }}</p>{%- endif -%}
         </div>
         <div class="sl-signup__form">
-          {%- form 'customer' -%}
+          {%- form 'customer', data-sl-success: s.success_text -%}
             <input type="hidden" name="contact[tags]" value="newsletter, sunny-side">
             {%- if form.posted_successfully? -%}
               <p class="sl-form-message">{{ s.success_text }}</p>

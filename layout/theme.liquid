@@ -163,6 +163,11 @@
 
     {% render 'sl-signup-popup' %}
 
+    <script src="{{ 'sl-signup.js' | asset_url }}" defer
+      data-success-heading="{{ settings.sl_popup_success_heading | escape }}"
+      data-success="{{ settings.sl_popup_success_text | escape }}"
+    ></script>
+
     {% if settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add-modal' %}
     {% endif %}

@@ -1242,6 +1242,44 @@
   color: var(--sl-butter);
 }
 
+/* Sign-up done in place (assets/sl-signup.js), no reload. */
+.sl-signup-done {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1.5px dashed currentColor;
+  border-radius: var(--sl-radius-sm, 12px);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  outline: none;
+  animation: sl-signup-in 0.3s ease both;
+}
+
+.sl-signup-done strong {
+  font-family: var(--font-heading--family);
+  font-size: 1.125rem;
+}
+
+@keyframes sl-signup-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+form[aria-busy='true'] [type='submit'],
+form[aria-busy='true'] button {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* Horizon locks html/body with overflow: hidden on desktop and scrolls inside
+   .page-wrapper. A "#form" jump could still scroll the locked page, leaving a
+   blank screen with no way back. clip looks the same but can never scroll. */
+@media (min-width: 990px) {
+  html:has(.page-wrapper),
+  html:has(.page-wrapper) body {
+    overflow: clip;
+  }
+}
+
 .sl-signup__fineprint {
   margin: 10px 0 0;
   font-size: 0.8125rem;
