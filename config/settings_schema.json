@@ -231,13 +231,7 @@
         "type": "textarea",
         "id": "sl_popup_text",
         "label": "Text",
-        "default": "Join the list for new arrivals and the odd cat-approved tip. Your code shows up right away."
-      },
-      {
-        "type": "text",
-        "id": "sl_popup_code",
-        "label": "Discount code",
-        "default": "WELCOME5"
+        "default": "Join the list for new arrivals and the odd cat-approved tip. We'll email your code once you confirm your address."
       },
       {
         "type": "text",
@@ -249,13 +243,13 @@
         "type": "text",
         "id": "sl_popup_success_heading",
         "label": "Heading after signing up",
-        "default": "You're on the list"
+        "default": "Check your inbox"
       },
       {
         "type": "text",
         "id": "sl_popup_success_text",
         "label": "Text after signing up",
-        "default": "Use this code at checkout for 5% off your first order."
+        "default": "We've sent you a quick email to confirm it's really you. Tap the link inside and your 5% code will follow."
       },
       {
         "type": "text",

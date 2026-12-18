@@ -241,10 +241,10 @@
         "wave_height": 64,
         "eyebrow": "",
         "heading": "5% off your first order",
-        "subhead": "Join the list and your code shows up right away. After that, just the odd email when something new lands.",
+        "subhead": "Join the list and confirm your email, and we'll send your code. After that, just the odd email when something new lands.",
         "placeholder": "you@example.com",
         "button_label": "Get my code",
-        "success_text": "You're on the list. Use WELCOME5 at checkout for 5% off your first order.",
+        "success_text": "Almost there. Check your inbox and confirm your email, then your 5% code will follow.",
         "fineprint": "By subscribing you agree to receive marketing emails from Sunny Loaf Co."
       }
     },

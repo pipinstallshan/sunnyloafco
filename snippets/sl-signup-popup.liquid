@@ -6,7 +6,10 @@
   - Appears after the set delay (timed across pages in this visit), or when a
     desktop visitor heads for the browser bar, whichever comes first.
   - Never on the cart page, never for subscribed customers, and once closed it
-    stays away for the snooze period. After signing up it shows the code.
+    stays away for the snooze period.
+  - After signing up it does NOT show the code: the shopper confirms their
+    email (double opt-in) and the code arrives by email, so only real,
+    confirmed addresses get it.
   Settings: Theme settings > Email sign-up offer.
 {%- enddoc -%}
 {%- liquid
@@ -19,6 +22,14 @@
   endif
 -%}
 {%- if show -%}
+  <script>
+    // Shopify adds #SlPopupForm after a sign-up. The card is fixed in place,
+    // so jumping to it scrolls the page into empty space. Drop the hash
+    // before the browser acts on it.
+    if (location.hash === '#SlPopupForm') {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  </script>
   {%- form 'customer', id: 'SlPopupForm', class: 'sl-pop__form' -%}
     {%- liquid
       assign pop_state = 'idle'
@@ -47,11 +58,7 @@
         <p class="sl-pop__eyebrow">{{ settings.sl_popup_eyebrow }}</p>
         <p class="sl-pop__title" id="SlPopupTitle">{{ settings.sl_popup_success_heading }}</p>
         <p class="sl-pop__text">{{ settings.sl_popup_success_text }}</p>
-        <div class="sl-pop__code">
-          <span class="sl-pop__code-value" data-sl-pop-code>{{ settings.sl_popup_code }}</span>
-          <button type="button" class="button sl-pop__copy" data-sl-pop-copy>Copy</button>
-        </div>
-        <p class="sl-pop__fine" aria-live="polite" data-sl-pop-status>{{ settings.sl_popup_fineprint }}</p>
+        <p class="sl-pop__fine">Can't see it? Check your spam or promotions folder.</p>
       {%- else -%}
         <p class="sl-pop__eyebrow">{{ settings.sl_popup_eyebrow }}</p>
         <p class="sl-pop__title" id="SlPopupTitle">{{ settings.sl_popup_heading }}</p>
@@ -113,26 +120,13 @@
         if (e.key === 'Escape' && !pop.hidden) close();
       });
 
-      // Just signed up (or the form had an error): show it straight away.
+      // Just signed up through this card: confirm it, then stay away.
       if (state === 'success') {
         save({ subscribed: true });
+        if (location.search.includes('customer_posted=true')) {
+          history.replaceState(null, '', location.pathname);
+        }
         open();
-        const copy = pop.querySelector('[data-sl-pop-copy]');
-        const code = pop.querySelector('[data-sl-pop-code]').textContent.trim();
-        const status = pop.querySelector('[data-sl-pop-status]');
-        copy?.addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText(code);
-            copy.textContent = 'Copied';
-            if (status) status.textContent = 'Code copied. Paste it at checkout.';
-          } catch (e) {
-            const range = document.createRange();
-            range.selectNodeContents(pop.querySelector('[data-sl-pop-code]'));
-            const sel = window.getSelection();
-            sel.removeAllRanges();
-            sel.addRange(range);
-          }
-        });
         return;
       }
       if (state === 'error') { open(); return; }

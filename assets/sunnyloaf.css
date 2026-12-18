@@ -4350,29 +4350,6 @@ sticky-add-to-cart .sticky-add-to-cart__button:not([disabled]):hover {
   opacity: 0.7;
 }
 
-.sl-pop__code {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 6px 6px 14px;
-  border: 1.5px dashed var(--sl-butter);
-  border-radius: var(--sl-radius-sm);
-  background: var(--sl-warm-white);
-}
-
-.sl-pop__code-value {
-  flex: 1;
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  user-select: all;
-}
-
-.sl-pop__copy {
-  min-height: 38px;
-  padding-inline: 16px;
-}
-
 @media screen and (max-width: 749px) {
   .sl-pop {
     left: 10px;
