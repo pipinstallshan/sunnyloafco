@@ -6,8 +6,11 @@
  * of every sign-up form on the page (the corner card, the home section and the
  * footer), posts it in the background and shows the result in place.
  *
- * If Shopify answers with its bot check (/challenge), the form is submitted the
- * normal way instead, so a sign-up is never lost.
+ * Shopify's hCaptcha bot check stays in charge: it stops the first submit,
+ * gets a token, then calls form.submit(); that call is caught here and sent in
+ * the background with the token. If Shopify still wants a visible captcha it
+ * answers with /challenge, and the browser goes there just like a normal
+ * submit would.
  *
  * Messages come from the data attributes on the script tag
  * (Theme settings > Email sign-up offer), or from data-sl-success on a form.
@@ -96,15 +99,14 @@
         showSuccess(form);
         return;
       }
-      if (url.includes('/challenge') || res.status === 400 || res.status === 403 || res.status === 429) {
-        // Shopify wants a bot check we can't do in the background (or the
-        // token was refused): hand over to the normal submit so the sign-up
-        // still goes through.
-        form.dataset.slNative = '1';
-        nativeSubmit.call(form);
+      if (url.includes('/challenge')) {
+        // Shopify wants a visible captcha. Go to its challenge page, exactly
+        // where a normal submit would have landed; Shopify finishes the
+        // sign-up from there. (Re-submitting would reuse a spent token.)
+        window.location.assign(url);
         return;
       }
-      showError(form, MSG.error);
+      showError(form, res.status === 400 || res.status === 403 || res.status === 429 ? MSG.network : MSG.error);
     } catch (e) {
       showError(form, MSG.network);
     } finally {
