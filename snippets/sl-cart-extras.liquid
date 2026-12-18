@@ -92,7 +92,12 @@
             <span class="sl-gift__price"><s>{{ gift_variant.price | money }}</s> Free</span>
           </p>
         </div>
-        <product-form-component data-product-id="{{ gift_product.id }}">
+        <product-form-component
+          data-product-id="{{ gift_product.id }}"
+          data-quantity-default="1"
+          on:submit="/handleSubmit"
+        >
+          <div class="visually-hidden" aria-live="assertive" role="status" aria-atomic="true" ref="liveRegion"></div>
           {%- form 'product', gift_product, data-type: 'add-to-cart-form' -%}
             <input type="hidden" name="id" value="{{ gift_variant.id }}" ref="variantId">
             <button type="submit" name="add" class="button sl-gift__add">
@@ -137,7 +142,12 @@
               <a class="sl-upsell__name" href="{{ up.url }}">{{ up.title }}</a>
               <span class="sl-upsell__price">{{ up_variant.price | money }}</span>
             </div>
-            <product-form-component data-product-id="{{ up.id }}">
+            <product-form-component
+          data-product-id="{{ up.id }}"
+          data-quantity-default="1"
+          on:submit="/handleSubmit"
+        >
+          <div class="visually-hidden" aria-live="assertive" role="status" aria-atomic="true" ref="liveRegion"></div>
               {%- form 'product', up, data-type: 'add-to-cart-form' -%}
                 <input type="hidden" name="id" value="{{ up_variant.id }}" ref="variantId">
                 <button type="submit" name="add" class="button-secondary sl-upsell__add" aria-label="Add {{ up.title | escape }} to cart">

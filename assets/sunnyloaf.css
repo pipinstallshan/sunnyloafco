@@ -1584,6 +1584,15 @@ media-gallery slideshow-slide,
 }
 
 /* ---------- Cart drawer: free shipping + upsell ---------- */
+.sl-ship-bar,
+.sl-gift,
+.sl-gift-done,
+.sl-upsell {
+  align-self: stretch;
+  width: 100%;
+  box-sizing: border-box;
+}
+
 .sl-ship-bar {
   margin: 0 0 4px;
   padding: 12px 14px;
@@ -1604,6 +1613,7 @@ media-gallery slideshow-slide,
 }
 
 .sl-ship-bar__fill {
+  display: block;
   height: 100%;
   width: var(--sl-progress, 0%);
   border-radius: inherit;
@@ -4395,4 +4405,12 @@ sticky-add-to-cart .sticky-add-to-cart__button:not([disabled]):hover {
   .sl-pop {
     transition: none;
   }
+}
+
+/* Cart page: extras sit under the product list, capped to a readable width. */
+.sl-cart-page-extras {
+  display: grid;
+  gap: 4px;
+  max-width: 560px;
+  margin-top: 24px;
 }
