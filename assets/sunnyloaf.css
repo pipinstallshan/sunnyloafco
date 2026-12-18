@@ -4414,3 +4414,10 @@ sticky-add-to-cart .sticky-add-to-cart__button:not([disabled]):hover {
   max-width: 560px;
   margin-top: 24px;
 }
+
+/* Keep the sign-up card out of the way while the cart, menu or search is open. */
+html:has(dialog[open]) .sl-pop {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
