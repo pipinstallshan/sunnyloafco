@@ -9,7 +9,16 @@
   style="--sl-columns: {{ bs.columns }}; {% render 'spacing-style', settings: bs %}"
   {{ block.shopify_attributes }}
 >
-  {%- assign badges = bs.badge_1 | append: '||' | append: bs.badge_2 | append: '||' | append: bs.badge_3 | append: '||' | append: bs.badge_4 | split: '||' -%}
+  {%- liquid
+    # Shipping badge depends on the product: items tagged ships-from-us keep the US wording,
+    # everything else shows the standard processing and delivery times.
+    assign ship_p = closest.product | default: product
+    assign badge_1 = bs.badge_1
+    unless ship_p.tags contains 'ships-from-us'
+      assign badge_1 = 'Tracked delivery in about 7–14 business days'
+    endunless
+  -%}
+  {%- assign badges = badge_1 | append: '||' | append: bs.badge_2 | append: '||' | append: bs.badge_3 | append: '||' | append: bs.badge_4 | split: '||' -%}
   {%- assign icons = bs.icon_1 | append: '||' | append: bs.icon_2 | append: '||' | append: bs.icon_3 | append: '||' | append: bs.icon_4 | split: '||' -%}
   {%- for badge in badges -%}
     {%- assign label = badge | strip -%}

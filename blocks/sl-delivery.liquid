@@ -5,8 +5,16 @@
 {%- enddoc -%}
 {%- liquid
   assign bs = block.settings
-  assign early = bs.processing_min | plus: bs.transit_min
-  assign late = bs.processing_max | plus: bs.transit_max
+  # Items tagged ships-from-us use the block's delivery days; everything else uses 7-14 business days.
+  assign ship_p = closest.product | default: product
+  assign transit_min = bs.transit_min
+  assign transit_max = bs.transit_max
+  unless ship_p.tags contains 'ships-from-us'
+    assign transit_min = 7
+    assign transit_max = 14
+  endunless
+  assign early = bs.processing_min | plus: transit_min
+  assign late = bs.processing_max | plus: transit_max
   if late < early
     assign late = early
   endif

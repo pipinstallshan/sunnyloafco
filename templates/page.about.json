@@ -26,7 +26,7 @@
     "faq": {
       "type": "sl-faq",
       "blocks": {
-        "f1": { "type": "qa", "settings": { "question": "How long does shipping take?", "answer": "<p>Please allow 1&ndash;3 business days to process, then typically 5&ndash;10 business days for delivery. Shipping is free in the US on orders over $49, and you'll get tracking by email when it ships.</p>", "open": false } },
+        "f1": { "type": "qa", "settings": { "question": "How long does shipping take?", "answer": "<p>Most orders are processed in 1 to 3 business days, then delivered in about 7 to 14 business days with tracking. A few items ship from our US fulfillment partner and usually arrive sooner; each product page shows its own delivery estimate. Shipping is free in the US on orders over $49, and you'll get tracking by email when it ships.</p>", "open": false } },
         "f2": { "type": "qa", "settings": { "question": "How can I reach you?", "answer": "<p>Email hello@sunnyloafco.com and we'll reply within one business day.</p>", "open": false } }
       },
       "block_order": ["f1", "f2"],

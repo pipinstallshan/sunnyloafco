@@ -26,7 +26,14 @@
   {%- if bs.shipping != blank -%}
     <details class="sl-faq__item">
       <summary><span>{{ bs.shipping_title }}</span><span class="sl-faq__icon" aria-hidden="true"></span></summary>
-      <div class="sl-faq__answer sl-rte rte">{{ bs.shipping }}</div>
+      {%- liquid
+        # Items tagged ships-from-us keep the block's shipping text; everything else gets 7-14 business day delivery.
+        assign shipping = bs.shipping
+        unless p.tags contains 'ships-from-us'
+          assign shipping = shipping | replace: 'about 5 to 10 business days', 'about 7 to 14 business days'
+        endunless
+      -%}
+      <div class="sl-faq__answer sl-rte rte">{{ shipping }}</div>
     </details>
   {%- endif -%}
 </div>
