@@ -72,6 +72,9 @@
     box.focus({ preventScroll: true });
   };
 
+  const RETURN_KEY = 'slSignupReturn';
+  const signupForms = () => [...document.forms].filter(isSignupForm);
+
   const TOKEN_FIELDS = ['h-captcha-response', 'g-recaptcha-response', 'recaptcha-v3-token'];
   const nativeSubmit = HTMLFormElement.prototype.submit;
 
@@ -100,10 +103,24 @@
         return;
       }
       if (url.includes('/challenge')) {
-        // Shopify wants a visible captcha. Go to its challenge page, exactly
-        // where a normal submit would have landed; Shopify finishes the
-        // sign-up from there. (Re-submitting would reuse a spent token.)
-        window.location.assign(url);
+        // Shopify wants its "not a robot" page. It refuses to be shown inside
+        // another page, so the browser has to go there (re-submitting would
+        // reuse a spent token). Remember where we were so the way back lands
+        // on this form with its confirmation, not at the top of the page.
+        const forms = signupForms();
+        try {
+          sessionStorage.setItem(
+            RETURN_KEY,
+            JSON.stringify({ path: location.pathname, index: forms.indexOf(form), t: Date.now() })
+          );
+        } catch (e) {}
+        let next = url;
+        try {
+          const u = new URL(url);
+          u.searchParams.set('return_path', location.pathname + location.search);
+          next = u.toString();
+        } catch (e) {}
+        window.location.assign(next);
         return;
       }
       showError(form, res.status === 400 || res.status === 403 || res.status === 429 ? MSG.network : MSG.error);
@@ -143,4 +160,45 @@
     }
     return nativeSubmit.call(this);
   };
+
+  // Back from a sign-up that left the page (Shopify's "not a robot" page, or a
+  // plain submit when this script couldn't help). On wide screens the theme
+  // scrolls inside .page-wrapper, so the browser's own #form jump does
+  // nothing and the visitor would land at the top. Bring them back to the
+  // form they used and show the confirmation there.
+  const posted = location.search.includes('customer_posted=true');
+  const hash = location.hash.slice(1);
+
+  const restore = () => {
+    let saved = null;
+    try {
+      saved = JSON.parse(sessionStorage.getItem(RETURN_KEY) || 'null');
+      sessionStorage.removeItem(RETURN_KEY);
+    } catch (e) {}
+    const fresh = saved && saved.path === location.pathname && Date.now() - saved.t < 15 * 60 * 1000;
+
+    const pop = document.getElementById('SlPopup');
+    const popSuccess = pop?.dataset.state === 'success';
+    if (!fresh && !posted && !popSuccess) return;
+
+    const forms = signupForms();
+    let form = fresh ? forms[saved.index] : null;
+    if (!form && hash) {
+      const el = document.getElementById(hash);
+      form = el instanceof HTMLFormElement ? el : el?.closest?.('form') || null;
+    }
+    if (!form || form.id === 'SlPopupForm') return; // the corner card confirms itself
+
+    // It was a page form: confirm it there, and keep the corner card out of the way.
+    if (popSuccess && !pop.hidden) pop.querySelector('[data-sl-pop-close]')?.click();
+    showSuccess(form);
+    const target = form.isConnected ? form : document.body;
+    const scroll = () => target.scrollIntoView({ block: 'center' });
+    scroll();
+    // Images above may still be loading and push it down; settle once more.
+    if (document.readyState !== 'complete') window.addEventListener('load', scroll, { once: true });
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restore);
+  else restore();
 })();
