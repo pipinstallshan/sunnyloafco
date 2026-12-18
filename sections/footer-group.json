@@ -80,7 +80,7 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<p>Get 10% off your first order, then the odd email when something new lands. Unsubscribe anytime.</p>",
+                "text": "<p>Get 5% off your first order, then the odd email when something new lands. Unsubscribe anytime.</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
