@@ -94,7 +94,8 @@
     const top = isPage ? 0 : box.getBoundingClientRect().top;
     const r = el.getBoundingClientRect();
     const view = isPage ? window.innerHeight : box.clientHeight;
-    box.scrollTop += r.top - top - Math.max(0, (view - r.height) / 2);
+    // Instant, not the theme's smooth scroll: no flying past the whole page.
+    box.scrollTo({ top: box.scrollTop + r.top - top - Math.max(0, (view - r.height) / 2), behavior: 'instant' });
     if (!isPage && (window.scrollX || window.scrollY)) window.scrollTo(0, 0);
   };
 
