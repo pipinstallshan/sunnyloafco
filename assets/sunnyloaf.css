@@ -4254,6 +4254,7 @@ sticky-add-to-cart .sticky-add-to-cart__button:not([disabled]):hover {
   bottom: 20px;
   z-index: 40;
   width: min(380px, calc(100vw - 40px));
+  overflow: hidden;
   padding: 22px 22px 18px;
   border: 1px solid var(--sl-line);
   border-radius: var(--sl-radius);
@@ -4275,7 +4276,6 @@ sticky-add-to-cart .sticky-add-to-cart__button:not([disabled]):hover {
   position: absolute;
   inset: 0 0 auto;
   height: 5px;
-  border-radius: var(--sl-radius) var(--sl-radius) 0 0;
   background: linear-gradient(90deg, var(--sl-butter), var(--sl-crust));
 }
 
@@ -4328,12 +4328,12 @@ sticky-add-to-cart .sticky-add-to-cart__button:not([disabled]):hover {
 }
 
 .sl-pop__input {
-  flex: 1 1 180px;
+  flex: 1 1 100%;
   min-height: 46px;
 }
 
 .sl-pop__submit {
-  flex: 0 0 auto;
+  flex: 1 1 100%;
   min-height: 46px;
   padding-inline: 18px;
 }
