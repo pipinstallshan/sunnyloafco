@@ -69,14 +69,11 @@
     box.focus({ preventScroll: true });
   };
 
-  document.addEventListener('submit', async (event) => {
-    const form = event.target;
-    if (!isSignupForm(form) || form.dataset.slNative === '1') return;
-    if (!window.fetch || !window.FormData) return;
+  const TOKEN_FIELDS = ['h-captcha-response', 'g-recaptcha-response', 'recaptcha-v3-token'];
+  const nativeSubmit = HTMLFormElement.prototype.submit;
 
-    event.preventDefault();
+  const send = async (form) => {
     if (form.dataset.slBusy === '1') return;
-
     const button = form.querySelector('[type="submit"], button:not([type])');
     const input = form.querySelector('input[name="contact[email]"]');
     form.dataset.slBusy = '1';
@@ -95,23 +92,53 @@
       });
       const url = res.url || '';
 
-      if (url.includes('/challenge')) {
-        // Shopify wants a bot check: hand over to the normal submit.
-        form.dataset.slNative = '1';
-        HTMLFormElement.prototype.submit.call(form);
-        return;
-      }
       if (res.ok && url.includes('customer_posted=true')) {
         showSuccess(form);
+        return;
+      }
+      if (url.includes('/challenge') || res.status === 400 || res.status === 403 || res.status === 429) {
+        // Shopify wants a bot check we can't do in the background (or the
+        // token was refused): hand over to the normal submit so the sign-up
+        // still goes through.
+        form.dataset.slNative = '1';
+        nativeSubmit.call(form);
         return;
       }
       showError(form, MSG.error);
     } catch (e) {
       showError(form, MSG.network);
     } finally {
+      // Captcha tokens are single use: clear them so a retry gets a fresh one.
+      for (const name of TOKEN_FIELDS) {
+        const field = form.elements[name];
+        if (field && 'value' in field) field.value = '';
+      }
       delete form.dataset.slBusy;
       form.removeAttribute('aria-busy');
       button?.removeAttribute('disabled');
     }
+  };
+
+  // Plain submit (no bot check on this form, or the check already passed).
+  // If Shopify's hCaptcha has stopped the submit to fetch a token, step aside:
+  // it calls form.submit() once it has the token, which is caught below.
+  document.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (!isSignupForm(form) || form.dataset.slNative === '1') return;
+    if (!window.fetch || !window.FormData) return;
+    if (event.defaultPrevented) return;
+    event.preventDefault();
+    send(form);
   });
+
+  // hCaptcha (and Shopify's form script) finish with form.submit(), which
+  // would reload the page. For sign-up forms, send it in the background with
+  // the token it just added instead.
+  HTMLFormElement.prototype.submit = function () {
+    if (isSignupForm(this) && this.dataset.slNative !== '1' && window.fetch && window.FormData) {
+      send(this);
+      return;
+    }
+    return nativeSubmit.call(this);
+  };
 })();

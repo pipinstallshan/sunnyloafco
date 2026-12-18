@@ -1264,6 +1264,10 @@
   from { opacity: 0; transform: translateY(4px); }
 }
 
+footer .sl-form-message--error {
+  color: var(--sl-butter);
+}
+
 form[aria-busy='true'] [type='submit'],
 form[aria-busy='true'] button {
   opacity: 0.6;

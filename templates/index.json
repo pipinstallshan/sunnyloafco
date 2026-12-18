@@ -244,7 +244,7 @@
         "subhead": "Join the list and confirm your email, and we'll send your code. After that, just the odd email when something new lands.",
         "placeholder": "you@example.com",
         "button_label": "Get my code",
-        "success_text": "Almost there. Check your inbox and confirm your email, then your 5% code will follow.",
+        "success_text": "We've sent you a quick email. Tap the link inside to confirm and your 5% code will follow.",
         "fineprint": "By subscribing you agree to receive marketing emails from Sunny Loaf Co."
       }
     },
