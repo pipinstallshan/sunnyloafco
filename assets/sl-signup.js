@@ -73,7 +73,42 @@
   };
 
   const RETURN_KEY = 'slSignupReturn';
-  const signupForms = () => [...document.forms].filter(isSignupForm);
+  // Every newsletter form on the page, including ones already showing their
+  // server-rendered "thanks" (those have no email field left).
+  const signupForms = () =>
+    [...document.forms].filter(
+      (f) =>
+        f.querySelector('input[name="form_type"]')?.value === 'customer' &&
+        !f.querySelector('input[name="customer[password]"]')
+    );
+
+  // On wide screens the theme locks the page and scrolls inside .page-wrapper.
+  const scroller = () => {
+    const pw = document.querySelector('.page-wrapper');
+    if (pw && /(auto|scroll)/.test(getComputedStyle(pw).overflowY) && pw.scrollHeight > pw.clientHeight) return pw;
+    return document.scrollingElement || document.documentElement;
+  };
+  const scrollToCenter = (el) => {
+    const box = scroller();
+    const isPage = box === document.scrollingElement || box === document.documentElement;
+    const top = isPage ? 0 : box.getBoundingClientRect().top;
+    const r = el.getBoundingClientRect();
+    const view = isPage ? window.innerHeight : box.clientHeight;
+    box.scrollTop += r.top - top - Math.max(0, (view - r.height) / 2);
+    if (!isPage && (window.scrollX || window.scrollY)) window.scrollTo(0, 0);
+  };
+
+  // The locked page itself must never scroll (a #link jump or scrollIntoView
+  // can still push it, leaving a blank strip or a blank screen). Put it back.
+  window.addEventListener(
+    'scroll',
+    () => {
+      if ((window.scrollX || window.scrollY) && scroller() !== (document.scrollingElement || document.documentElement)) {
+        window.scrollTo(0, 0);
+      }
+    },
+    { passive: true }
+  );
 
   const TOKEN_FIELDS = ['h-captcha-response', 'g-recaptcha-response', 'recaptcha-v3-token'];
   const nativeSubmit = HTMLFormElement.prototype.submit;
@@ -192,11 +227,11 @@
     // It was a page form: confirm it there, and keep the corner card out of the way.
     if (popSuccess && !pop.hidden) pop.querySelector('[data-sl-pop-close]')?.click();
     showSuccess(form);
-    const target = form.isConnected ? form : document.body;
-    const scroll = () => target.scrollIntoView({ block: 'center' });
+    const scroll = () => scrollToCenter(form);
     scroll();
-    // Images above may still be loading and push it down; settle once more.
+    // Images and sections above may still be settling and push it down.
     if (document.readyState !== 'complete') window.addEventListener('load', scroll, { once: true });
+    setTimeout(scroll, 700);
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restore);
