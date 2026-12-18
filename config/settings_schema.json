@@ -135,6 +135,136 @@
       },
       {
         "type": "header",
+        "content": "Free gift with purchase"
+      },
+      {
+        "type": "paragraph",
+        "content": "When the cart holds a product from the chosen collection, the cart offers the gift with an \"Add free\" button. The $0 price comes from a Buy X get Y automatic discount in Discounts; keep the two in step."
+      },
+      {
+        "type": "checkbox",
+        "id": "sl_gift_enabled",
+        "label": "Offer a free gift in the cart",
+        "default": false
+      },
+      {
+        "type": "collection",
+        "id": "sl_gift_collection",
+        "label": "Qualifying collection"
+      },
+      {
+        "type": "product",
+        "id": "sl_gift_product",
+        "label": "Gift product"
+      },
+      {
+        "type": "text",
+        "id": "sl_gift_flag",
+        "label": "Tag",
+        "default": "Free gift"
+      },
+      {
+        "type": "text",
+        "id": "sl_gift_heading",
+        "label": "Heading",
+        "default": "Your cat tree comes with a gift"
+      },
+      {
+        "type": "text",
+        "id": "sl_gift_button",
+        "label": "Button label",
+        "default": "Add free"
+      },
+      {
+        "type": "text",
+        "id": "sl_gift_added_text",
+        "label": "Message once the gift is in the cart",
+        "default": "Your free gift is in the cart"
+      },
+      {
+        "type": "header",
+        "content": "Email sign-up offer"
+      },
+      {
+        "type": "paragraph",
+        "content": "A small, delayed sign-up card. It shows once, waits a few weeks after someone closes it, never appears on the cart page, and stays out of the way on phones. Create the matching discount code in Discounts."
+      },
+      {
+        "type": "checkbox",
+        "id": "sl_popup_enabled",
+        "label": "Show the sign-up card",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "sl_popup_delay",
+        "label": "Wait before showing",
+        "min": 5,
+        "max": 60,
+        "step": 5,
+        "unit": "s",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "sl_popup_snooze_days",
+        "label": "After closing, wait this long before showing again",
+        "min": 1,
+        "max": 60,
+        "step": 1,
+        "unit": "d",
+        "default": 21
+      },
+      {
+        "type": "text",
+        "id": "sl_popup_eyebrow",
+        "label": "Small label",
+        "default": "For first orders"
+      },
+      {
+        "type": "text",
+        "id": "sl_popup_heading",
+        "label": "Heading",
+        "default": "Take 10% off your first order"
+      },
+      {
+        "type": "textarea",
+        "id": "sl_popup_text",
+        "label": "Text",
+        "default": "Join the list for new arrivals and the odd cat-approved tip. Your code shows up right away."
+      },
+      {
+        "type": "text",
+        "id": "sl_popup_code",
+        "label": "Discount code",
+        "default": "WELCOME10"
+      },
+      {
+        "type": "text",
+        "id": "sl_popup_button",
+        "label": "Button label",
+        "default": "Get my code"
+      },
+      {
+        "type": "text",
+        "id": "sl_popup_success_heading",
+        "label": "Heading after signing up",
+        "default": "You're on the list"
+      },
+      {
+        "type": "text",
+        "id": "sl_popup_success_text",
+        "label": "Text after signing up",
+        "default": "Use this code at checkout for 10% off your first order."
+      },
+      {
+        "type": "text",
+        "id": "sl_popup_fineprint",
+        "label": "Fine print",
+        "default": "One use per customer. Unsubscribe anytime."
+      },
+      {
+        "type": "header",
         "content": "Menu drawer"
       },
       {

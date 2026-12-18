@@ -240,11 +240,11 @@
         "waves_bottom": true,
         "wave_height": 64,
         "eyebrow": "",
-        "heading": "The occasional email",
-        "subhead": "Now and then, when we add something new. Unsubscribe anytime.",
+        "heading": "10% off your first order",
+        "subhead": "Join the list and your code shows up right away. After that, just the odd email when something new lands.",
         "placeholder": "you@example.com",
-        "button_label": "Keep me posted",
-        "success_text": "You're on the list.",
+        "button_label": "Get my code",
+        "success_text": "You're on the list. Use WELCOME10 at checkout for 10% off your first order.",
         "fineprint": "By subscribing you agree to receive marketing emails from Sunny Loaf Co."
       }
     },

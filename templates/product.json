@@ -359,6 +359,7 @@
               },
               "blocks": {}
             },
+            "sl_gift_1": {"type": "sl-gift-offer", "settings": {"heading": "Free plush mice with this tree", "text": "Add the tree to your cart and we'll offer the mice there at $0.", "padding-block-start": 0, "padding-block-end": 0}, "blocks": {}},
             "sl_bundle_1": {"type": "sl-bundle-offer", "settings": {"product": "sunny-climb-cactus-cat-tree-floor-to-ceiling", "deal_each": "84.99", "deal_min": 2, "tiers": 3, "popular": 2, "popular_label": "Most popular", "heading": "Bundle & save", "note": "The bundle price comes off automatically in your cart.", "padding-block-start": 0, "padding-block-end": 0}, "blocks": {}},
             "sl_buy_note_1": {
               "type": "sl-buy-note",
@@ -395,6 +396,7 @@
             "sl_specs_1",
             "sl_buy_note_1",
             "sl_bundle_1",
+            "sl_gift_1",
             "buy_buttons_eYQEYi",
             "sl_badges_1",
             "sl_tabs_1"

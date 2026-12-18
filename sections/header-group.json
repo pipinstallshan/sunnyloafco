@@ -104,6 +104,22 @@
     "sl_marquee": {
       "type": "sl-announcement-marquee",
       "blocks": {
+        "msg_winter": {
+          "type": "message",
+          "settings": {
+            "emoji": "❄️",
+            "text": "Winter cozy: free plush mice with any cat tree",
+            "link": "shopify://collections/cat-trees"
+          }
+        },
+        "msg_welcome": {
+          "type": "message",
+          "settings": {
+            "emoji": "✉️",
+            "text": "10% off your first order when you join our list",
+            "link": ""
+          }
+        },
         "msg_shipping": {
           "type": "message",
           "settings": {
@@ -138,7 +154,9 @@
         }
       },
       "block_order": [
+        "msg_winter",
         "msg_shipping",
+        "msg_welcome",
         "msg_tracking",
         "msg_returns",
         "msg_delivery"
