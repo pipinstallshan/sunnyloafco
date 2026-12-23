@@ -1264,6 +1264,37 @@
   from { opacity: 0; transform: translateY(4px); }
 }
 
+/* Page opened by the "Confirm my email" button (built in sl-signup.js) */
+.sl-confirmed-page {
+  padding: 56px 20px 72px;
+  text-align: center;
+}
+
+.sl-confirmed-page [hidden] {
+  display: none !important;
+}
+
+.sl-confirmed {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  max-width: 34rem;
+  margin: 0 auto 32px;
+}
+
+.sl-confirmed > * {
+  margin: 0;
+}
+
+.sl-confirmed__hint {
+  font-size: 0.9375rem;
+  opacity: 0.75;
+}
+
+.sl-confirmed .button {
+  margin-top: 8px;
+}
+
 footer .sl-form-message--error {
   color: var(--sl-butter);
 }

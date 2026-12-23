@@ -235,6 +235,38 @@
     setTimeout(scroll, 700);
   };
 
+  // The page Shopify opens from the "Confirm my email" button. Its text is
+  // fixed ("Thank you for subscribing to our mailing list") and never mentions
+  // the code, so say what happens next. Shopify's unsubscribe link stays.
+  const confirmedPage = () => {
+    if (!location.pathname.endsWith('/account/subscribe')) return;
+    const main = document.getElementById('MainContent');
+    const thanks = [...(main?.querySelectorAll('p, div, h1, h2') || [])].find(
+      (el) => !el.children.length && /thank you for subscribing/i.test(el.textContent)
+    );
+    if (!thanks) return;
+
+    const add = (parent, tag, cls, text) => {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      el.textContent = text;
+      parent.append(el);
+      return el;
+    };
+    const panel = document.createElement('div');
+    panel.className = 'sl-confirmed';
+    add(panel, 'h1', 'sl-heading', "You're confirmed");
+    add(panel, 'p', '', 'Your 5% off code is on its way in a separate email. It usually lands within a few minutes.');
+    add(panel, 'p', 'sl-confirmed__hint', "Can't see it? Look in your spam or promotions folder for an email from Sunny Loaf Co.");
+    add(panel, 'a', 'button', 'Shop while you wait').href = '/collections/all';
+
+    main.querySelectorAll('h1').forEach((h) => { h.hidden = true; });
+    thanks.hidden = true;
+    main.prepend(panel);
+    main.classList.add('sl-confirmed-page');
+  };
+  confirmedPage();
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restore);
   else restore();
 })();

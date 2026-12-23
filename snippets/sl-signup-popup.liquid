@@ -162,6 +162,12 @@
       }
       if (state === 'error') { open(); return; }
 
+      // On the page the confirmation link opens, they have just subscribed.
+      if (location.pathname.endsWith('/account/subscribe')) {
+        save({ subscribed: true });
+        return;
+      }
+
       if (saved.subscribed) return;
       if (saved.until && Date.now() < saved.until) return;
 
