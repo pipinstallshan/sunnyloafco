@@ -31,6 +31,52 @@
   endif
 %}
 
+{%- comment -%}
+  Sunny Loaf: limit of 2 per product on discounted items.
+  A product counts as discounted when any variant has a compare-at price above its price,
+  or when it carries the `limit-2` tag (use that tag for items discounted by a code or automatic discount).
+{%- endcomment -%}
+{%- liquid
+  assign sl_limit = 0
+  if product.tags contains 'limit-2'
+    assign sl_limit = 2
+  else
+    for sl_v in product.variants
+      if sl_v.compare_at_price > sl_v.price
+        assign sl_limit = 2
+        break
+      endif
+    endfor
+  endif
+
+  assign sl_max = variant.quantity_rule.max
+  assign sl_cart_qty = cart | item_count_for_variant: variant.id
+  if sl_limit > 0
+    assign sl_others = 0
+    assign sl_all = 0
+    for sl_item in cart.items
+      if sl_item.product.id == product.id
+        assign sl_all = sl_all | plus: sl_item.quantity
+        if sl_item.variant.id != variant.id
+          assign sl_others = sl_others | plus: sl_item.quantity
+        endif
+      endif
+    endfor
+    if line_index != null
+      assign sl_cap = sl_limit | minus: sl_others
+      if sl_cap < 1
+        assign sl_cap = 1
+      endif
+    else
+      assign sl_cap = sl_limit
+      assign sl_cart_qty = sl_all
+    endif
+    if sl_max == blank or sl_cap < sl_max
+      assign sl_max = sl_cap
+    endif
+  endif
+-%}
+
 <div
   class="quantity-selector-wrapper{% if wrapper_class %} {{ wrapper_class }}{% endif %}"
   ref="quantitySelectorWrapper"
@@ -64,7 +110,7 @@
       type="number"
       name="{% if line_index %}updates[]{% else %}quantity{% endif %}"
       value="{{ in_cart_quantity | default: variant.quantity_rule.min | default: 1 }}"
-      data-cart-quantity="{{ cart | item_count_for_variant: variant.id }}"
+      data-cart-quantity="{{ sl_cart_qty }}"
       min="{{ min_quantity }}"
       data-min="{{ variant.quantity_rule.min | default: 1 }}"
       on:blur="/setQuantity"
@@ -75,8 +121,8 @@
       {% if line_index %}
         data-cart-line="{{ line_index | plus: 1 }}"
       {% endif %}
-      {% if variant.quantity_rule.max %}
-        max="{{ variant.quantity_rule.max }}"
+      {% if sl_max %}
+        max="{{ sl_max }}"
       {% endif %}
       step="{{ variant.quantity_rule.increment | default: 1 }}"
       {% if can_update_quantity == false or variant.available == false %}
@@ -99,6 +145,10 @@
       </span>
     </button>
   </{{ component_name }}>
+
+  {%- if sl_limit > 0 -%}
+    <p class="sl-qty-limit" data-sl-qty-limit>Limit {{ sl_limit }} per customer</p>
+  {%- endif -%}
 
   {%- if line_index == null -%}
     {%- liquid
@@ -177,6 +227,15 @@
     @media screen and (min-width: 750px) {
       gap: var(--gap-sm);
     }
+  }
+
+  .sl-qty-limit {
+    flex: 1 0 100%;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--color-foreground);
+    opacity: 0.7;
   }
 
   .price-per-item {

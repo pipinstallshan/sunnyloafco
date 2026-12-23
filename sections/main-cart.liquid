@@ -47,6 +47,9 @@
 
       <div class="cart-page__items">
         {%- content_for 'block', id: 'cart-page-items', type: '_cart-products' %}
+        {%- unless cart.empty? -%}
+          <div class="sl-cart-page-extras">{% render 'sl-cart-extras' %}</div>
+        {%- endunless -%}
       </div>
 
       {%- unless cart.empty? -%}

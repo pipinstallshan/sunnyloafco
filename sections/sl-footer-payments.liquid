@@ -1,0 +1,130 @@
+{%- comment -%}
+  Payment icons row, shown as the last row of the footer.
+  Icons come from the store's enabled payment methods (Settings → Payments),
+  so they update automatically when methods are turned on or off.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign payment_types = shop.enabled_payment_types
+-%}
+{%- if payment_types.size > 0 or request.design_mode -%}
+  <div
+    class="sl-footer-payments"
+    style="--slfp-bg: {{ s.background_color }}; --slfp-pad-top: {{ s.padding_top }}px; --slfp-pad-bottom: {{ s.padding_bottom }}px; --slfp-height: {{ s.icon_height }}px;"
+    {{ section.shopify_attributes }}
+  >
+    {%- if payment_types.size > 0 -%}
+      <span class="visually-hidden">{{ 'blocks.payment_methods' | t }}</span>
+      <ul class="sl-footer-payments__list" role="list">
+        {%- for type in payment_types -%}
+          <li class="sl-footer-payments__item">
+            {{- type | payment_type_svg_tag: class: 'sl-footer-payments__icon' -}}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="sl-footer-payments__note">
+        Payment icons appear here once payment methods are enabled in Settings → Payments.
+      </p>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .sl-footer-payments {
+    background: var(--slfp-bg);
+    padding: var(--slfp-pad-top) 16px var(--slfp-pad-bottom);
+  }
+
+  .sl-footer-payments__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 640px;
+    list-style: none;
+  }
+
+  .sl-footer-payments__item {
+    display: flex;
+  }
+
+  .sl-footer-payments__icon {
+    display: block;
+    width: auto;
+    height: var(--slfp-height);
+    aspect-ratio: 38 / 24;
+  }
+
+  .sl-footer-payments__note {
+    margin: 0;
+    text-align: center;
+    font-size: 0.75rem;
+    color: rgb(248 241 227 / 0.7);
+  }
+
+  @media screen and (max-width: 749px) {
+    .sl-footer-payments__list {
+      gap: 6px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Payment icons",
+  "tag": "div",
+  "class": "sl-footer-payments-section",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows the payment methods enabled in Settings → Payments."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#2A231C"
+    },
+    {
+      "type": "range",
+      "id": "icon_height",
+      "label": "Icon height",
+      "min": 20,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    }
+  ],
+  "presets": [
+    {
+      "name": "Payment icons"
+    }
+  ]
+}
+{% endschema %}

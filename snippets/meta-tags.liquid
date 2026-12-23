@@ -19,10 +19,29 @@
 >
 
 {%- liquid
+  assign default_description = 'Cactus cat trees, a raised plush sofa, and everyday cat toys. Free US shipping on orders over $49, tracking on every order, 30-day returns.'
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: shop.name
+  assign og_description = page_description | default: shop.description | default: default_description
+
+  if request.page_type == 'index'
+    assign og_title = 'Cat trees, beds, and toys | Sunny Loaf Co.'
+    assign og_description = default_description
+  endif
+
+  # Pages Shopify gives no title or description of their own.
+  assign sl_title = blank
+  if request.page_type == 'collection' and collection.handle == 'all'
+    assign sl_title = 'Shop all cat trees, beds, and toys | Sunny Loaf Co.'
+    assign og_description = 'Every cactus cat tree, cat bed, and toy in the shop, with real sizes and prices. Free US shipping on orders over $49 and 30-day returns.'
+  elsif request.page_type == 'page' and page.handle == 'contact'
+    assign sl_title = 'Contact us | Sunny Loaf Co.'
+    assign og_description = 'Questions about sizing, an order, or a return? Send Sunny Loaf Co. a message and we will get back to you.'
+  endif
+  if sl_title != blank
+    assign og_title = sl_title
+  endif
 
   if request.page_type == 'product'
     assign og_type = 'product'
@@ -104,10 +123,14 @@
 >
 
 <title>
-  {{ page_title }}
-  {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-  {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-  {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  {%- if request.page_type == 'index' or sl_title != blank -%}
+    {{ og_title | escape }}
+  {%- else -%}
+    {{ page_title }}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  {%- endif -%}
 </title>
 
 <link
@@ -115,9 +138,9 @@
   href="{{ canonical_url }}"
 >
 
-{% if page_description %}
+{% if request.page_type == 'index' or sl_title != blank or page_description %}
   <meta
     name="description"
-    content="{{ page_description | escape }}"
+    content="{{ og_description | escape }}"
   >
 {% endif %}

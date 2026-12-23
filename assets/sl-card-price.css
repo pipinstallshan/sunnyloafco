@@ -1,0 +1,79 @@
+/* Sunny Loaf: bigger, bolder prices on product cards, and a clear sale look
+   when a product has a compare-at ("was") price: the new price first in
+   toasted brown, the old price after it, smaller, greyed and struck through.
+   The product page gets the same struck-through old price. */
+
+/* ---------- Product cards ---------- */
+.product-card__content product-price {
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.product-card__content product-price [ref='priceContainer'] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+}
+
+.product-card__content product-price .price {
+  order: 1;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #7a4314;
+}
+
+.product-card__content product-price .compare-at-price {
+  order: 2;
+  font-size: 14px;
+  font-weight: 400;
+  color: rgb(42 35 28 / 0.5);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* On sale: the new price turns a warm red so the saving reads at a glance. */
+.product-card__content product-price:has(.compare-at-price) .price {
+  color: #b5442f;
+}
+
+@media screen and (max-width: 749px) {
+  .product-card__content product-price,
+  .product-card__content product-price .price {
+    font-size: 17px;
+  }
+
+  .product-card__content product-price .compare-at-price {
+    font-size: 13px;
+  }
+}
+
+/* ---------- Product page ---------- */
+.product-information product-price [ref='priceContainer'],
+.product-details product-price [ref='priceContainer'] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+}
+
+.product-information product-price .price,
+.product-details product-price .price {
+  order: 1;
+}
+
+.product-information product-price .compare-at-price,
+.product-details product-price .compare-at-price {
+  order: 2;
+  font-size: 0.6em;
+  font-weight: 400;
+  color: rgb(42 35 28 / 0.5);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.product-information product-price:has(.compare-at-price) .price,
+.product-details product-price:has(.compare-at-price) .price {
+  color: #b5442f;
+}

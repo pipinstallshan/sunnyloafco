@@ -1,0 +1,200 @@
+{%- doc -%}
+  Delayed, non-blocking email sign-up card (first-order discount).
+  - Desktop: small card in the bottom-left corner, no dark overlay.
+  - Phones: a compact sheet along the bottom edge that leaves the page usable
+    (no full-screen interstitial).
+  - Appears after the set delay (timed across pages in this visit), or when a
+    desktop visitor heads for the browser bar, whichever comes first.
+  - Never on the cart page, never for subscribed customers, and once closed it
+    stays away for the snooze period.
+  - After signing up it does NOT show the code: the shopper confirms their
+    email (double opt-in) and the code arrives by email, so only real,
+    confirmed addresses get it.
+  Settings: Theme settings > Email sign-up offer.
+{%- enddoc -%}
+{%- liquid
+  assign show = settings.sl_popup_enabled
+  if template.name == 'cart' or template.name == 'password' or template.name == 'gift_card'
+    assign show = false
+  endif
+  if customer and customer.accepts_marketing
+    assign show = false
+  endif
+-%}
+{%- if show -%}
+  <script>
+    // Shopify adds #SlPopupForm after a sign-up. The card is fixed in place,
+    // so jumping to it scrolls the page into empty space. Drop the hash
+    // before the browser acts on it.
+    if (location.hash === '#SlPopupForm') {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  </script>
+  {%- form 'customer', id: 'SlPopupForm', class: 'sl-pop__form' -%}
+    {%- liquid
+      assign pop_state = 'idle'
+      if form.posted_successfully?
+        assign pop_state = 'success'
+      elsif form.errors
+        assign pop_state = 'error'
+      endif
+    -%}
+    <div
+      class="sl-pop"
+      id="SlPopup"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="SlPopupTitle"
+      data-state="{{ pop_state }}"
+      data-delay="{{ settings.sl_popup_delay | default: 20 }}"
+      data-snooze="{{ settings.sl_popup_snooze_days | default: 21 }}"
+      data-success-heading="{{ settings.sl_popup_success_heading | escape }}"
+      data-success-text="{{ settings.sl_popup_success_text | escape }}"
+      hidden
+    >
+      <button type="button" class="sl-pop__close" data-sl-pop-close aria-label="Close">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+
+      {%- if pop_state == 'success' -%}
+        <p class="sl-pop__eyebrow">{{ settings.sl_popup_eyebrow }}</p>
+        <p class="sl-pop__title" id="SlPopupTitle">{{ settings.sl_popup_success_heading }}</p>
+        <p class="sl-pop__text">{{ settings.sl_popup_success_text }}</p>
+        <p class="sl-pop__fine">Can't see it? Check your spam or promotions folder.</p>
+      {%- else -%}
+        <p class="sl-pop__eyebrow">{{ settings.sl_popup_eyebrow }}</p>
+        <p class="sl-pop__title" id="SlPopupTitle">{{ settings.sl_popup_heading }}</p>
+        <p class="sl-pop__text">{{ settings.sl_popup_text }}</p>
+        <input type="hidden" name="contact[tags]" value="newsletter, first-order-offer">
+        <div class="sl-pop__row">
+          <label class="sl-visually-hidden" for="SlPopupEmail">Email</label>
+          <input
+            id="SlPopupEmail"
+            class="sl-input sl-pop__input"
+            type="email"
+            name="contact[email]"
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="off"
+            placeholder="you@example.com"
+            required
+            {% if pop_state == 'error' %}aria-invalid="true" aria-describedby="SlPopupError"{% endif %}
+          >
+          <button type="submit" class="button sl-pop__submit">{{ settings.sl_popup_button }}</button>
+        </div>
+        {%- if pop_state == 'error' -%}
+          <p class="sl-pop__error" id="SlPopupError">Please check your email address and try again.</p>
+        {%- endif -%}
+        <p class="sl-pop__fine">{{ settings.sl_popup_fineprint }}</p>
+      {%- endif -%}
+    </div>
+  {%- endform -%}
+
+  <script>
+    (() => {
+      const pop = document.getElementById('SlPopup');
+      if (!pop) return;
+      const KEY = 'slSignupPop';
+      const START = 'slSignupPopStart';
+      let state = pop.dataset.state;
+      const delay = (parseInt(pop.dataset.delay, 10) || 20) * 1000;
+      const snoozeDays = parseInt(pop.dataset.snooze, 10) || 21;
+
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+      const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
+
+      const open = () => {
+        if (!pop.hidden) return;
+        pop.hidden = false;
+        requestAnimationFrame(() => pop.classList.add('is-open'));
+      };
+      const close = (remember = true) => {
+        pop.classList.remove('is-open');
+        setTimeout(() => (pop.hidden = true), 250);
+        if (remember && state !== 'success') {
+          save({ until: Date.now() + snoozeDays * 864e5 });
+        }
+      };
+
+      pop.querySelector('[data-sl-pop-close]').addEventListener('click', () => close());
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !pop.hidden) close();
+      });
+
+      // Signed up without a reload (assets/sl-signup.js). From this card: swap
+      // it to the success message. From another form: just stay away.
+      document.addEventListener('sl:signup-success', (e) => {
+        save({ subscribed: true });
+        if (e.target.id !== 'SlPopupForm') {
+          if (!pop.hidden) close(false);
+          return;
+        }
+        state = 'success';
+        const make = (cls, text, id) => {
+          const el = document.createElement('p');
+          el.className = cls;
+          el.textContent = text;
+          if (id) el.id = id;
+          return el;
+        };
+        const closeBtn = pop.querySelector('[data-sl-pop-close]');
+        const eyebrow = pop.querySelector('.sl-pop__eyebrow');
+        pop.replaceChildren(
+          closeBtn,
+          ...(eyebrow ? [eyebrow] : []),
+          make('sl-pop__title', pop.dataset.successHeading, 'SlPopupTitle'),
+          make('sl-pop__text', pop.dataset.successText),
+          make('sl-pop__fine', "Can't see it? Check your spam or promotions folder.")
+        );
+        pop.setAttribute('aria-live', 'polite');
+        closeBtn.focus({ preventScroll: true });
+      });
+
+      // Just signed up through this card (normal submit): confirm it, then stay away.
+      if (state === 'success') {
+        save({ subscribed: true });
+        if (location.search.includes('customer_posted=true')) {
+          history.replaceState(null, '', location.pathname);
+        }
+        open();
+        return;
+      }
+      if (state === 'error') { open(); return; }
+
+      // On the page the confirmation link opens, they have just subscribed.
+      if (location.pathname.endsWith('/account/subscribe')) {
+        save({ subscribed: true });
+        return;
+      }
+
+      if (saved.subscribed) return;
+      if (saved.until && Date.now() < saved.until) return;
+
+      // Time the delay across pages within this visit.
+      let start = parseInt(sessionStorage.getItem(START) || '0', 10);
+      if (!start) {
+        start = Date.now();
+        try { sessionStorage.setItem(START, String(start)); } catch (e) {}
+      }
+      // Wait while the cart, menu or search panel is open.
+      const cartOpen = () => !!document.querySelector('dialog[open]');
+      const tryOpen = () => {
+        if (cartOpen()) { setTimeout(tryOpen, 4000); return; }
+        open();
+      };
+      setTimeout(tryOpen, Math.max(0, delay - (Date.now() - start)));
+
+      // Desktop: also when the pointer heads for the browser bar (after a few seconds).
+      if (window.matchMedia('(pointer: fine)').matches) {
+        const onLeave = (e) => {
+          if (e.clientY <= 0 && Date.now() - start > 5000) {
+            document.removeEventListener('mouseout', onLeave);
+            tryOpen();
+          }
+        };
+        document.addEventListener('mouseout', onLeave);
+      }
+    })();
+  </script>
+{%- endif -%}

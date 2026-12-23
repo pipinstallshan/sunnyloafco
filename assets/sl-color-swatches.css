@@ -1,0 +1,73 @@
+/* Sunny Loaf: color swatches for the Color option (Gray / Black / Beige).
+   Size stays as text buttons. Selected ring is a light + dark double outline
+   so it stays visible on both the black and the beige swatches. */
+
+variant-picker fieldset.variant-option:has(input[value="Gray"]):has(input[value="Black"]) {
+  --sl-swatch-size: var(--variant-picker-swatch-width, 34px);
+  --sl-swatch-radius: var(--variant-picker-swatch-radius, 50%);
+}
+
+variant-picker fieldset.variant-option:has(input[value="Gray"]):has(input[value="Black"]) label.variant-option__button-label {
+  position: relative;
+  width: var(--sl-swatch-size);
+  height: var(--sl-swatch-size);
+  min-width: var(--sl-swatch-size);
+  min-height: var(--sl-swatch-size);
+  padding: 0;
+  flex: 0 0 auto;
+  border: 1px solid rgb(42 35 28 / 0.22);
+  border-radius: var(--sl-swatch-radius);
+  overflow: visible;
+  background-clip: padding-box;
+  box-sizing: border-box;
+}
+
+variant-picker fieldset.variant-option:has(input[value="Gray"]):has(input[value="Black"]) label.variant-option__button-label:has(input[value="Gray"]) {
+  background-color: #9A9B9B;
+}
+variant-picker fieldset.variant-option:has(input[value="Gray"]):has(input[value="Black"]) label.variant-option__button-label:has(input[value="Black"]) {
+  background-color: #1F1F1F;
+}
+variant-picker fieldset.variant-option:has(input[value="Gray"]):has(input[value="Black"]) label.variant-option__button-label:has(input[value="Beige"]) {
+  background-color: #D4C3A3;
+}
+
+variant-picker fieldset.variant-option:has(input[value="Gray"]):has(input[value="Black"]) label.variant-option__button-label .variant-option__button-label__pill,
+variant-picker fieldset.variant-option:has(input[value="Gray"]):has(input[value="Black"]) label.variant-option__button-label .variant-option__button-label__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+variant-picker fieldset.variant-option:has(input[value="Gray"]):has(input[value="Black"]) label.variant-option__button-label:has(:checked) {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 0 4px var(--color-selected-variant-border, #7A4314);
+}
+
+variant-picker fieldset.variant-option:has(input[value="Gray"]):has(input[value="Black"]) label.variant-option__button-label:hover {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 0 4px var(--color-variant-hover-border, rgb(42 35 28 / 0.55));
+}
+
+variant-picker fieldset.variant-option:has(input[value="Gray"]):has(input[value="Black"]) label.variant-option__button-label:has(:checked):hover {
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 0 4px var(--color-selected-variant-border, #7A4314);
+}
+
+variant-picker fieldset.variant-option:has(input[value="Gray"]):has(input[value="Black"]) label.variant-option__button-label:focus-within {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 0 4px var(--color-selected-variant-border, #7A4314);
+}

@@ -34,18 +34,63 @@
     {% endif %}
 
     {% paginate search.results by products_per_page %}
-      {% if search.results_count > 0 %}
-        {% content_for 'block', type: 'filters', id: 'filters', results: search, results_size: search.results_count %}
-        {% assign products = search.results | where: 'object_type', 'product' %}
+      {%- comment -%}
+        Sunny Loaf: Shopify pads search results with loosely related products.
+        Keep only products that contain every search word; if none do, say so
+        and show the rest as suggestions instead of pretending they matched.
+      {%- endcomment -%}
+      {%- liquid
+        assign sl_match_ids = ','
+        assign sl_match_count = 0
+        assign sl_raw_products = search.results | where: 'object_type', 'product'
+        for p in sl_raw_products
+          capture hit
+            render 'sl-search-match', product: p, terms: search.terms
+          endcapture
+          if hit == '1'
+            assign sl_match_ids = sl_match_ids | append: p.id | append: ','
+            assign sl_match_count = sl_match_count | plus: 1
+          endif
+        endfor
+        assign sl_suggest_mode = false
+        if search.performed and sl_match_count == 0
+          assign sl_suggest_mode = true
+        endif
+      -%}
+      {%- if search.performed -%}
+        <div class="sl-search-status{% if sl_suggest_mode %} sl-search-status--empty{% endif %}">
+          {%- if sl_suggest_mode -%}
+            <p class="sl-search-status__title">No matches for &ldquo;{{ search.terms | escape }}&rdquo;</p>
+            <p class="sl-search-status__text">Check the spelling or try a simpler word like &ldquo;tree&rdquo; or &ldquo;bed&rdquo;. Here's what we have:</p>
+          {%- else -%}
+            <p class="sl-search-status__title">{{ sl_match_count }} {% if sl_match_count == 1 %}result{% else %}results{% endif %} for &ldquo;{{ search.terms | escape }}&rdquo;</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {% if search.results_count > 0 and sl_suggest_mode == false %}
+        {% content_for 'block', type: 'filters', id: 'filters', results: search, results_size: sl_match_count %}
+        {% assign products = sl_raw_products %}
+      {% elsif sl_suggest_mode and search.results_count > 0 %}
+        {% assign products = sl_raw_products %}
+        {% assign title = 'You might like' %}
       {% else %}
         {% assign collection = settings.empty_state_collection | default: collections.all %}
         {% assign default_title = 'content.search_results_resource_products' | t %}
         {% assign title = settings.empty_state_collection.title | default: default_title %}
+        {% if sl_suggest_mode %}{% assign title = 'You might like' %}{% endif %}
         {% assign products = collection.products %}
       {% endif %}
 
       {% capture children %}
         {% for product in products %}
+          {%- liquid
+            if search.performed and sl_suggest_mode == false
+              assign sl_key = ',' | append: product.id | append: ','
+              unless sl_match_ids contains sl_key
+                continue
+              endunless
+            endif
+          -%}
           <li
             id="{{ section.id }}-{{ product.id }}"
             class="product-grid__item product-grid__item--{{ forloop.index0 }}"

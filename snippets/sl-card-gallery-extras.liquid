@@ -1,0 +1,34 @@
+{%- doc -%}
+  Sunny Loaf: rendered inside a product card's image gallery.
+  - Hover image: the second product image, crossfaded in on hover (desktop pointers only; see assets/sl-cards.css).
+  - Badge: one honest badge at most. "Bundle" for products tagged bundle, "New" for products tagged new-arrival.
+    Sold-out and native sale badges are rendered by Horizon and take priority.
+
+  @param {object} product - The product object
+{%- enddoc -%}
+{%- if product != blank and product.id != blank -%}
+  {%- assign sl_second = product.media | where: 'media_type', 'image' | reject: 'id', product.featured_media.id | first -%}
+  {%- if sl_second != blank -%}
+    <span class="sl-card-hover" aria-hidden="true">
+      {{- sl_second | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 750px) 33vw, 50vw', loading: 'lazy', decoding: 'async', alt: '', class: 'sl-card-hover__img' -}}
+    </span>
+  {%- endif -%}
+  {%- assign sl_on_sale = false -%}
+  {%- if product.compare_at_price > product.price -%}{%- assign sl_on_sale = true -%}{%- endif -%}
+  {%- if product.available and sl_on_sale == false -%}
+    {%- assign sl_badge = '' -%}
+    {%- if product.tags contains 'bundle' -%}
+      {%- assign sl_badge = 'Bundle' -%}
+    {%- elsif product.tags contains 'new-arrival' -%}
+      {%- assign sl_badge = 'New' -%}
+    {%- endif -%}
+    {%- if sl_badge != '' -%}
+      <div
+        class="product-badges product-badges--{{ settings.badge_position }} sl-card-badge-wrap"
+        style="--badge-border-radius: {{ settings.badge_corner_radius }}px; --badge-font-family: var(--font-{{ settings.badge_font_family }}--family); --badge-font-weight: var(--font-{{ settings.badge_font_family }}--weight); --badge-text-transform: {{ settings.badge_text_transform }};"
+      >
+        <div class="product-badges__badge product-badges__badge--rectangle sl-card-badge sl-card-badge--{{ sl_badge | downcase }}">{{ sl_badge }}</div>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

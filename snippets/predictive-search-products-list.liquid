@@ -6,6 +6,7 @@
   @param {string[]} [order_ids] - array of product ids
   @param {number} [limit] - limit of products to display
   @param {string} [products_test_id] - a playwright test id, used to differentiate empty state from 'real' search results
+  @param {string} [match_terms] - Only list products that contain every word of this search (Sunny Loaf).
 {%- enddoc -%}
 {%- liquid
   assign recently_viewed_title_text = 'content.recently_viewed_products' | t
@@ -93,6 +94,10 @@
         assign limit = limit | default: 8
       %}
       {% for product in products limit: limit %}
+        {%- if match_terms != blank -%}
+          {%- capture sl_hit -%}{% render 'sl-search-match', product: product, terms: match_terms %}{%- endcapture -%}
+          {%- if sl_hit != '1' -%}{%- continue -%}{%- endif -%}
+        {%- endif -%}
         <li
           class="predictive-search-results__card predictive-search-results__card--product"
           ref="resultsItems[]"

@@ -1,0 +1,44 @@
+{%- doc -%}
+  Prints "1" when the product contains every word of the search, else nothing.
+  Shopify's search pads results with loosely related products; this keeps only
+  real matches. It checks the title, type, tags, collection names and
+  description, and ignores case and a trailing "s" ("beds" matches "bed").
+
+  Usage: {%- capture hit -%}{% render 'sl-search-match', product: p, terms: search.terms %}{%- endcapture -%}
+
+  @param {object} product - Product to test.
+  @param {string} terms - The search text.
+{%- enddoc -%}
+{%- liquid
+  assign hay = product.title | append: ' ' | append: product.type | append: ' ' | append: product.vendor
+  assign tag_str = product.tags | join: ' '
+  assign hay = hay | append: ' ' | append: tag_str
+  for c in product.collections
+    assign hay = hay | append: ' ' | append: c.title
+  endfor
+  assign desc = product.description | strip_html
+  assign hay = hay | append: ' ' | append: desc | downcase
+
+  assign words = terms | downcase | replace: '-', ' ' | replace: ',', ' ' | replace: '"', ' ' | split: ' '
+  assign all_found = true
+  assign counted = 0
+  for w in words
+    assign word = w | strip
+    if word.size < 2 or word == 'and' or word == 'or' or word == 'the' or word == 'for'
+      continue
+    endif
+    assign counted = counted | plus: 1
+    assign last = word | slice: -1
+    if last == 's' and word.size > 3
+      assign word = word | remove_last: 's'
+    endif
+    unless hay contains word
+      assign all_found = false
+      break
+    endunless
+  endfor
+  if counted == 0
+    assign all_found = false
+  endif
+-%}
+{%- if all_found -%}1{%- endif -%}

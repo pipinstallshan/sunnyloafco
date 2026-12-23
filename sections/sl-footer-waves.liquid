@@ -1,0 +1,58 @@
+{%- comment -%}
+  Animated waves that lead into the footer. The front layer matches the
+  footer colour so it blends straight into it. Wave markup and styles are
+  shared via snippets/sl-waves.liquid.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+-%}
+<div
+  class="sl-footer-waves"
+  {% if s.background_color != blank %}style="background: {{ s.background_color }};"{% endif %}
+  {{ section.shopify_attributes }}
+>
+  {%- render 'sl-waves', color: s.wave_color, height: s.height, position: 'static' -%}
+</div>
+
+{% schema %}
+{
+  "name": "Footer waves",
+  "tag": "div",
+  "class": "sl-footer-waves-section",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Animated waves that lead into the footer. Place this section first in the footer."
+    },
+    {
+      "type": "color",
+      "id": "wave_color",
+      "label": "Wave color",
+      "info": "Match the footer background so the waves blend into it.",
+      "default": "#2A231C"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background behind waves",
+      "info": "Leave empty to show the page background."
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Wave height",
+      "min": 40,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer waves"
+    }
+  ]
+}
+{% endschema %}
